@@ -46,7 +46,7 @@
   const hs = $('#hs');
   if (hs) hs.innerHTML = HS.map(([f, e, m], i) => `<li style="--i:${i}"><b lang="fa">${f}</b><span>${e}</span><i>${m}</i></li>`).join('');
   const nd = $('#nzDays'); if (nd) nd.textContent = fa(Girih.daysToNowruz());
-  $$('.sabzeh').forEach(s => { let b = ''; for (let i = 0; i < 46; i++) { const x = 2 + i * 2.1 + Math.random(), h = 14 + Math.random() * 22, bend = (Math.random() - .5) * 8; b += `<path d="M${x} 40 Q${x + bend / 2} ${40 - h / 2} ${x + bend} ${40 - h}" />`; } s.innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none">${b}</svg>`; });
+  $$('.sabzeh').forEach(s => { let b = ''; for (let i = 0; i < 70; i++) { const x = 1 + i * 1.4 + Math.random(), h = 14 + Math.random() * 22, bend = (Math.random() - .5) * 8; b += `<path d="M${x} 40 Q${x + bend / 2} ${40 - h / 2} ${x + bend} ${40 - h}" />`; } s.innerHTML = `<svg viewBox="0 0 100 40" preserveAspectRatio="none">${b}</svg>`; });
 
   function setNowruz(on, animate) {
     document.body.classList.toggle('nowruz', on);
