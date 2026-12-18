@@ -139,7 +139,7 @@ footer .links a { display: block; border-bottom: 1px solid #cfc6b6; }
 .note b { font: 700 11px var(--label); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); font-style: normal; display: block; margin-bottom: 4px; }
 
 /* ---------- writing index ---------- */
-.intro { padding: 44px 0 20px; }
+.intro { padding-top: 44px; padding-bottom: 20px; }
 .intro p { grid-column: 1 / span 7; font: 400 30px/1.25 var(--display); margin: 0; }
 .intro .meta { grid-column: 10 / span 3; align-self: end; line-height: 1.8; }
 .dept { padding-top: 10px; }
