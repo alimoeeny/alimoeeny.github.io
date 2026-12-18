@@ -691,6 +691,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
     on: () => setOn(true), off: () => setOn(false),
     comments: () => JSON.parse(JSON.stringify(db.comments)),
     markdown: () => md(db.comments.filter(c => c.status === 'open')),
-    selectorFor: sel, config: CFG
+    selectorFor: sel, snapshot: snap, config: CFG
   };
 })();

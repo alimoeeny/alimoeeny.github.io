@@ -77,6 +77,10 @@ await pg.evaluate(() => review.off());
 const after = await pg.evaluate(() => document.querySelector('main').getBoundingClientRect().height);
 ok(Math.abs(after - before) < 1, 'layout identical when off');
 ok(await pg.evaluate(() => !document.getElementById('review-root').shadowRoot.querySelector('.mk')), 'no markers when off');
+// block-aware text snapshot, immune to text-transform
+await pg.goto(url('index.html?seed=1005'));
+ok(await pg.evaluate(() => review.snapshot(document.querySelector('#writing .sec-head')) === '۳ Writing five of fifteen All fifteen →'), 'snapshot spaces blocks: ' + await pg.evaluate(() => review.snapshot(document.querySelector('#writing .sec-head'))));
+ok(await pg.evaluate(() => review.snapshot(document.querySelector('.bio')).startsWith('Ali Moeeny, MD PhD. Physician')), 'snapshot keeps inline runs together');
 // works on a page that is not ours
 const { writeFileSync } = await import('node:fs');
 writeFileSync('/tmp/plain-review-test.html', '<!doctype html><h1>Plain page</h1><p id="x">Hello <b>world</b></p><script src="' + path.join(root, 'review.js') + '"></' + 'script>');
