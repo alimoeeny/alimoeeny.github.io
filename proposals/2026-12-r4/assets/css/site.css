@@ -163,6 +163,7 @@ body.nowruz .sabzeh path { animation: grow 1.6s var(--ease) both; animation-dela
 /* Ink only, no tile, links spelled out. Arches become hairline outlines. */
 @media print {
   @page { margin: 16mm 16mm 18mm; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   :root { --glaze: #fff; --cobalt: #000; }
   body { background: #fff !important; color: #000; font-size: 10.5pt; }
   .bar, .foot .loom, .band, .nz-chip, .no-print, .sabzeh, .skip, #review-root { display: none !important; }
@@ -170,9 +171,9 @@ body.nowruz .sabzeh path { animation: grow 1.6s var(--ease) both; animation-dela
   .arch { background: none !important; clip-path: none !important; border: .5pt solid #000; border-radius: 999px 999px 0 0 / 40% 40% 0 0; }
   .arch > .frame { display: none; }
   .arch > .panel { background: none !important; clip-path: none !important; }
-  main a[href^="http"]::after { content: " (" attr(href) ")"; font: 8pt var(--mono); color: #444; word-break: break-all; }
+  main a[href^="http"]:not(.no-url)::after { content: " (" attr(href) ")"; font: 8pt var(--mono); color: #444; word-break: break-all; }
   .foot { margin-top: 24pt; border-top: .5pt solid #000; }
-  .foot-in { display: block; padding: 8pt 0 0; font-size: 8pt; }
+  .foot-in { display: block; padding-top: 8pt; padding-bottom: 0; font-size: 8pt; }
   .foot-in > :not(.print-keep) { display: none; }
   h1, h2, h3 { break-after: avoid; } figure, blockquote, li { break-inside: avoid; }
 }

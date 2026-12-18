@@ -5,6 +5,7 @@
  *           data-repo="owner/name"                 GitHub repo the issue goes to
  *           data-labels="feedback,project:website" labels for the issue
  *           data-title="Website review"            issue title prefix
+ *           data-ignore-params="seed,nowruz"       query params that don't make a different page
  *           data-button="on|off"></script>         show the small floating button when review is off
  *
  * Turn it on with ?review (or the floating button). It stays on while you move between pages
@@ -30,6 +31,7 @@
     labels: (ds.labels || 'feedback,project:website').split(',').map(s => s.trim()).filter(Boolean),
     title: ds.title || 'Website review',
     button: ds.button !== 'off',
+    ignore: ['review', 'rv'].concat((ds.ignoreParams || '').split(',').map(s => s.trim()).filter(Boolean)),
     maxUrl: 7600            // GitHub rejects new-issue URLs somewhere past ~8 KB
   };
   const KEY = 'review.js:v1:' + CFG.repo;
@@ -49,7 +51,7 @@
   };
 
   // ------------------------------------------------------------------ page identity
-  const IGNORE_PARAMS = ['review', 'rv', 'seed', 'nowruz'];
+  const IGNORE_PARAMS = CFG.ignore;
   function pageKey(loc) {
     loc = loc || location;
     let p = decodeURIComponent(loc.pathname);

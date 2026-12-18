@@ -222,4 +222,6 @@
   .ritual, .demo, .quote, .slide, .how, .answer-sec, .then, .next { padding-top: 22pt; }
   .words { font-size: 40pt; } .js .words span { opacity: 1; }
   .next { display: none; }
+  .lis, .lis span { color: #333; } .cta { background: none; color: #000; border: .5pt solid #000; padding: 4pt 10pt; }
+  .says blockquote, .says .qq, .says cite { color: #000; }
 }
