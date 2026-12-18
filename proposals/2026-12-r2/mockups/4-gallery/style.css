@@ -1,0 +1,164 @@
+/* Direction 4 — Gallery / poster wall
+   Bricolage Grotesque (display, very heavy, tight) + Instrument Serif (italic wall labels).
+   Colour comes from Ali's own wallpapers: coral (WhatSaidWhoSaid), oxblood (Monument), midnight + pink (Mediocrity),
+   sky (Keep Calm), leaf (StringBean), the cream of the HappyPathology slide.
+   Each section is a painted "wall". Works hang framed with museum labels. Salon-hang grids, horizontal rails. */
+
+:root {
+  --cream: #ebe8df;
+  --coral: #ff7a70;
+  --oxblood: #6b0f12;
+  --midnight: #07131f;
+  --pink: #ee5a99;
+  --sky: #5ea6f4;
+  --leaf: #2f6d33;
+  --lime: #b6dc55;
+  --ink: #111;
+  --paper: #fffdf8;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --label: "Instrument Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--ink); background: var(--cream); font: 400 18px/1.5 var(--display); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+.wall { padding: 96px 64px; position: relative; transition: background-color .6s; }
+.inner { max-width: 1312px; margin: 0 auto; }
+
+/* ---------- top ---------- */
+.top { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 16px 64px; background: rgba(235, 232, 223, .92); backdrop-filter: blur(8px); font: 600 14px var(--display); letter-spacing: .02em; }
+.top .name { font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+.top nav a { margin-left: 28px; }
+.top nav a i { font: italic 400 15px var(--label); margin-right: 4px; opacity: .6; }
+.top nav a[aria-current] { border-bottom: 3px solid var(--ink); }
+
+/* ---------- wall text ---------- */
+.room { font: italic 400 22px/1 var(--label); margin-bottom: 18px; display: block; }
+.big { font: 800 clamp(64px, 10vw, 168px)/.86 var(--display); letter-spacing: -.055em; margin: 0; font-variation-settings: "opsz" 96, "wdth" 75; }
+.big.mid { font-size: clamp(48px, 6.4vw, 104px); }
+.wall-text { font-size: 24px; line-height: 1.35; max-width: 32ch; letter-spacing: -.01em; }
+
+/* ---------- framed work + museum label ---------- */
+.frame { background: var(--paper); padding: 28px; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 30px 60px -20px rgba(0,0,0,.35), 0 18px 24px -18px rgba(0,0,0,.3); transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s; }
+.frame:hover { transform: translateY(-6px) rotate(-.4deg); box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 46px 80px -24px rgba(0,0,0,.42), 0 18px 24px -18px rgba(0,0,0,.3); }
+.frame.thin { padding: 12px; }
+.mlabel { background: var(--paper); color: var(--ink); padding: 14px 16px 16px; width: 260px; font-size: 13px; line-height: 1.45; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.mlabel .t { font: italic 400 22px/1.1 var(--label); display: block; margin-bottom: 2px; }
+.mlabel .y { font-weight: 700; }
+.mlabel p { margin: 8px 0 0; }
+.mlabel .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #e0261b; margin-right: 6px; vertical-align: 0; }
+
+/* ---------- hero: Room 1 / now ---------- */
+.hero { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; align-items: center; min-height: calc(100vh - 60px); padding-top: 48px; }
+.hero .side { display: flex; flex-direction: column; gap: 32px; }
+.cta { display: inline-flex; align-items: center; gap: 12px; font: 700 16px var(--display); border-bottom: 3px solid currentColor; padding-bottom: 4px; align-self: flex-start; }
+.cta::after { content: "→"; transition: transform .3s; }
+.cta:hover::after { transform: translateX(6px); }
+
+/* ---------- rail ---------- */
+.rail-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 40px; }
+.rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(380px, 1fr); gap: 40px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 24px; }
+.rail > * { scroll-snap-align: start; }
+.tile { display: flex; flex-direction: column; gap: 18px; }
+.tile .art { aspect-ratio: 4/5; display: grid; place-items: center; padding: 48px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.tile:hover .art { transform: scale(.98) rotate(-1deg); }
+.tile .art img { max-height: 100%; object-fit: contain; }
+.tile .art .word { font: 800 120px/.85 var(--display); letter-spacing: -.06em; color: var(--paper); }
+
+/* ---------- salon hang (apps) ---------- */
+.salon { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 96px; gap: 24px; margin-top: 48px; }
+.salon a { display: grid; place-items: center; position: relative; }
+.salon a img { width: 62%; max-width: 220px; border-radius: 22%; box-shadow: 0 18px 40px -12px rgba(0,0,0,.5); transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+.salon a:hover img { transform: scale(1.06) rotate(2deg); }
+.salon .cap { position: absolute; left: 14px; bottom: 12px; font: italic 400 19px/1.1 var(--label); color: var(--paper); }
+.salon .cap b { display: block; font: 700 11px var(--display); letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.s1 { grid-column: 1 / span 4; grid-row: span 4; background: #121212; }
+.s2 { grid-column: 5 / span 3; grid-row: span 3; background: #e5291e; }
+.s3 { grid-column: 8 / span 5; grid-row: span 3; background: #f3f0e6; }
+.s3 .cap { color: var(--ink); }
+.s4 { grid-column: 5 / span 4; grid-row: span 3; background: #d7b08a; }
+.s5 { grid-column: 9 / span 4; grid-row: span 3; background: #3a0d5c; }
+.s6 { grid-column: 1 / span 4; grid-row: span 2; background: var(--paper); color: var(--ink); }
+.s6 .cap { color: var(--ink); }
+.s6 .ddx { font: 800 64px var(--display); letter-spacing: -.05em; }
+
+/* ---------- posters ---------- */
+.posters { display: grid; grid-template-columns: repeat(12, 1fr); gap: 28px; grid-auto-flow: dense; }
+.poster { grid-column: span 4; aspect-ratio: 3/4; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 30px 50px -24px rgba(0,0,0,.45); transition: transform .45s cubic-bezier(.2,.8,.2,1); position: relative; overflow: hidden; }
+.poster:hover { transform: translateY(-8px) rotate(.6deg); }
+.poster.wide { grid-column: span 8; aspect-ratio: auto; }
+.poster.img { padding: 0; background: #000; }
+.poster.img img { width: 100%; height: 100%; object-fit: cover; }
+.poster .kick { font: 700 12px var(--display); letter-spacing: .14em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.poster h3 { font: 800 48px/.9 var(--display); letter-spacing: -.045em; margin: 0; font-variation-settings: "opsz" 96; }
+.poster.wide h3 { font-size: 76px; }
+.poster q { font: italic 400 24px/1.15 var(--label); quotes: "“" "”"; }
+.p-coral { background: var(--coral); color: var(--ink); }
+.p-ox { background: var(--oxblood); color: #f4d7c8; }
+.p-mid { background: var(--midnight); color: var(--pink); }
+.p-sky { background: var(--sky); color: var(--paper); }
+.p-leaf { background: var(--leaf); color: var(--lime); }
+.p-cream { background: var(--paper); color: var(--ink); }
+.p-black { background: #000; color: var(--paper); }
+.p-pink { background: var(--pink); color: var(--midnight); }
+.p-lime { background: var(--lime); color: var(--leaf); }
+
+/* ---------- about ---------- */
+.about { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; align-items: center; }
+.about .frame img { filter: grayscale(.1); }
+.about p { font: 600 34px/1.2 var(--display); letter-spacing: -.02em; margin: 0 0 24px; }
+.about q { font: italic 400 28px/1.25 var(--label); display: block; opacity: .8; }
+.links { margin-top: 28px; display: flex; gap: 28px; flex-wrap: wrap; font-weight: 700; }
+.links a { border-bottom: 2px solid currentColor; }
+
+footer { padding: 28px 64px; display: flex; justify-content: space-between; font: italic 400 18px var(--label); background: var(--ink); color: var(--cream); }
+
+/* ---------- project page ---------- */
+.triptych { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.triptych div { aspect-ratio: 3/4; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+.triptych h3 { font: 800 clamp(48px, 5.6vw, 92px)/.85 var(--display); letter-spacing: -.05em; margin: 0; }
+.triptych p { margin: 0; font: italic 400 22px/1.2 var(--label); }
+.cols { columns: 2; column-gap: 64px; font-size: 22px; line-height: 1.45; }
+.cols p { margin: 0 0 20px; break-inside: avoid; }
+.final { font: 800 clamp(64px, 9vw, 150px)/.86 var(--display); letter-spacing: -.055em; margin: 0; }
+
+/* ---------- writing page ---------- */
+.wall-sign { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 48px; }
+.wall-sign .count { font: italic 400 26px var(--label); }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .top { padding: 12px 20px; flex-wrap: wrap; gap: 6px; }
+  .top nav a { margin: 0 14px 0 0; font-size: 13px; }
+  .top nav a i { display: none; }
+  .wall { padding: 56px 20px; }
+  .hero, .about { grid-template-columns: 1fr; gap: 32px; min-height: 0; padding-top: 24px; }
+  .frame { padding: 12px; }
+  .big { font-size: 64px; }
+  .big.mid { font-size: 48px; }
+  .wall-text { font-size: 20px; }
+  .rail { grid-auto-columns: 80%; gap: 20px; }
+  .rail-head, .wall-sign { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .tile .art { padding: 28px; }
+  .salon { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; gap: 12px; margin-top: 28px; }
+  .salon > a { grid-column: span 1 !important; grid-row: span 1 !important; }
+  .salon .cap { font-size: 16px; left: 10px; bottom: 8px; }
+  .posters { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .poster { grid-column: span 1; padding: 16px; }
+  .poster.wide { grid-column: span 2; }
+  .poster h3 { font-size: 24px; }
+  .poster.wide h3 { font-size: 40px; }
+  .poster q { font-size: 16px; }
+  .poster .kick { font-size: 9px; }
+  .about p { font-size: 24px; }
+  .about q { font-size: 21px; }
+  .triptych { grid-template-columns: 1fr 1fr; }
+  .triptych div { padding: 16px; }
+  .triptych p { font-size: 17px; }
+  .cols { columns: 1; font-size: 18px; }
+  .final { font-size: 56px; }
+  footer { padding: 20px; flex-direction: column; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
