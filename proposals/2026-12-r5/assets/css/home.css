@@ -102,6 +102,9 @@ html.nowruz .hero::after { background: radial-gradient(120% 90% at 20% 40%, rgba
 .about-strip-in { display: grid; grid-template-columns: 260px 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
 .about-strip-quote { font-size: clamp(40px, 4.8vw, 70px); margin: 12px 0 22px; }
 .about-strip-quote span { display: block; color: var(--bone); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+.about-strip-quote.ali-writes { max-width: 22ch; border-color: var(--ink); background: rgba(245, 236, 215, .35); }
+.about-strip-quote .aw-lines { color: var(--ink); }
+.hero-lede.ali-writes { margin: 0; }
 
 /* Nowruz band */
 .nowruz-in { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px 60px; align-items: center; }

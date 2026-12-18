@@ -15,7 +15,7 @@ Static files, no build step. Open from disk or any static server.
 | Pub Club | `pubclub.html` | hover the citation chips, sort the wall |
 | Writing index | `writing.html` | hover the pattern, filter by room, click a glazed star |
 | Essay | `essay.html` | the rosette fills as you read; A+ for larger text |
-| About | `about.html` | the headshot slot; Copy on each bio |
+| About | `about.html` | the headshot slot; the `[Ali writes]` slots for About text and bios |
 | 404 | `404.html` | click the gap |
 
 ## URL switches
@@ -36,6 +36,13 @@ Static files, no build step. Open from disk or any static server.
    GitHub. If it is too long for a link, the Markdown is copied for you to paste.
 
 Comments are saved in this browser (`localStorage`). Export/Import moves them between browsers.
+
+## Ali's own words
+
+Bio and About text are Ali's to write. Each spot is a marked slot (`.ali-writes`, dashed saffron
+box with the label and ghost lines at the target length): landing hero (short bio, ~40 words),
+landing About strip (teaser, ~15 words), About page (~250 words), bios (~40 and ~150 words).
+Replace the block with plain `<p>` text.
 
 ## Headshot
 

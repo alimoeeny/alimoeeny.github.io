@@ -116,6 +116,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .confirm { background: rgba(242, 165, 22, .28); border-bottom: 2px dotted var(--pom); padding: 0 .15em; }
 .confirm::after { content: " [confirm]"; font: 700 .62em var(--f-tech); color: var(--pom); letter-spacing: .06em; }
 
+/* ---------- "Ali writes" placeholders: designed slots for Ali's own bio/About text ---------- */
+.ali-writes {
+  position: relative; display: grid; gap: 12px; padding: 16px 18px 18px;
+  border: 3px dashed var(--saffron); background: rgba(242, 165, 22, .10);
+}
+.ali-writes .aw-label { margin: 0; font: 700 13px/1.3 var(--f-tech); letter-spacing: .04em; color: var(--pom); }
+.ali-writes.on-dark .aw-label { color: var(--saffron); }
+.ali-writes .aw-hint { margin: -6px 0 0; font-size: 13px; line-height: 1.4; opacity: .75; }
+.aw-lines {
+  display: block; height: calc(var(--lines, 3) * 1.65em); font-size: 1em;
+  background: repeating-linear-gradient(to bottom, currentColor 0 .62em, transparent .62em 1.65em);
+  opacity: .14;
+  -webkit-mask: linear-gradient(to right, #000 0 100%) top / 100% calc(100% - 1.65em) no-repeat, linear-gradient(to right, #000 0 62%, transparent 62%) bottom / 100% 1.65em no-repeat;
+  mask: linear-gradient(to right, #000 0 100%) top / 100% calc(100% - 1.65em) no-repeat, linear-gradient(to right, #000 0 62%, transparent 62%) bottom / 100% 1.65em no-repeat;
+}
+
 /* ---------- buttons, chips ---------- */
 .btn {
   display: inline-flex; align-items: center; gap: .5em;

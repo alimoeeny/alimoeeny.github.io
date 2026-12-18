@@ -23,11 +23,12 @@
 .f3 { background: var(--turq); } .f4 { background: var(--saffron); } .f5 { background: var(--clay); }
 .f6 { background: var(--blossom); } .f7 { background: var(--bone); grid-column: span 2; }
 
-.bio-grid { display: grid; grid-template-columns: 1fr 1.2fr 1.6fr; gap: 24px; align-items: start; }
+.bio-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 24px; align-items: start; }
 .bio { border: 3px solid var(--bone); padding: 18px 20px; box-shadow: 8px 8px 0 var(--saffron); background: rgba(15, 20, 48, .4); }
 .bio header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
 .bio p { margin: 0; font-size: 16px; line-height: 1.6; }
 .bio .chip { background: var(--bone); color: var(--ink); }
+.bio .chip[disabled] { opacity: .45; cursor: not-allowed; }
 
 .elsewhere-in { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .elsewhere-title { font-size: clamp(54px, 7vw, 100px); margin: 0; }
