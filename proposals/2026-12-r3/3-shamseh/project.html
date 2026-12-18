@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magi — Ali Moeeny — Concept 3: Shamseh</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body class="project">
+
+<header class="bar">
+  <a class="mark" href="index.html"><span class="nas" lang="fa">علی معینی</span><span class="lat">Ali Moeeny</span></a>
+  <nav>
+    <a href="index.html#now" data-fa="اکنون">Now</a><a href="project.html" aria-current="page" data-fa="ماگی">Magi</a><a href="writing.html" data-fa="نوشته‌ها">Writing</a><a href="index.html#about" data-fa="درباره">About</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fa" aria-pressed="false" lang="fa">فا</button></div>
+</header>
+
+<main class="folio-page">
+  <header class="sarlowh illum">
+    <div class="sl-med l" id="medL" aria-hidden="true"></div>
+    <div class="sl-mid">
+      <p class="sl-k"><span data-fa="اکنون">Now</span> · <span data-num="01">01</span> · Magi Medical</p>
+      <h1><span data-fa="ماگی">Magi</span></h1>
+      <p class="sl-sub" data-fa="هوش مصنوعی برای آزمایشگاه‌های بالینی">AI for clinical labs</p>
+    </div>
+    <div class="sl-med r" id="medR" aria-hidden="true"></div>
+  </header>
+
+  <div class="leaf-grid">
+    <aside class="hashiyeh" aria-label="Margin note">
+      <p><span data-fa="در حاشیه، ۱۳۹۶:">In the margin, 2017:</span> “The major obstacle here, in my opinion, is the input.” <a href="writing.html#read-agents">— Artificial Agents, Health, Life and Everything</a></p>
+    </aside>
+
+    <article class="text">
+      <p class="dropcap" data-fa="بیشتر آزمایشگاه‌های بالینی هنوز سفارش‌های کاغذی و فکسی را مثل سال ۱۹۹۶ پردازش می‌کنند: کسی فکس را می‌خواند، کسی آن را تایپ می‌کند، کسی دوباره بررسی‌اش می‌کند. برای هر سفارش.">Most clinical labs still process fax and paper orders like it’s 1996. Someone reads the fax. Someone types the data into the system. Someone double-checks it. For every order.</p>
+      <p data-fa="این روند مقیاس‌پذیر نیست: رشد یعنی استخدام آدم‌های بیشتر برای تایپ.">This workflow doesn’t scale. Growth meant hiring more people to type.</p>
+      <p data-fa="ماگی (Magi Medical) هوش مصنوعی برای آزمایشگاه‌های بالینی می‌سازد. محصولش، HappyPathology، کاغذ و فکس و PDF را به داده‌ی بالینی سازمان‌یافته تبدیل می‌کند و آن را به سامانه‌هایی می‌فرستد که آزمایشگاه همین حالا به کار می‌برد. بدون ورود دوباره. از همان اول جست‌وجوپذیر."><b>Magi</b> (Magi Medical) builds AI for clinical labs. Its product, <a href="https://happypathology.com">HappyPathology</a>, converts paper, fax and PDFs into organized clinical data, LIS-ready, and routes it to the systems the lab already uses. No re-entry. Already searchable.</p>
+
+      <ul class="roundels" id="roundels">
+        <li data-fa="بخوان.">Read.</li><li data-fa="تایپ کن.">Type.</li><li data-fa="بررسی کن.">Check.</li><li data-fa="تکرار کن.">Repeat.</li>
+      </ul>
+      <p class="better" data-fa="راه بهتری هست.">There’s a better way.</p>
+    </article>
+
+    <aside class="colophon illum">
+      <dl>
+        <div><dt data-fa="شرکت">Company</dt><dd>Magi Medical</dd></div>
+        <div><dt data-fa="محصول">Product</dt><dd><a href="https://happypathology.com">HappyPathology ↗</a></dd></div>
+        <div><dt data-fa="ورودی">Reads</dt><dd data-fa="کاغذ، فکس، PDF">Paper, fax, PDF</dd></div>
+        <div><dt data-fa="خروجی">Sends</dt><dd data-fa="داده‌ی آماده‌ی LIS">LIS-ready data</dd></div>
+        <div><dt data-fa="وضعیت">Status</dt><dd data-fa="در حال ساخت">Building</dd></div>
+      </dl>
+    </aside>
+  </div>
+
+  <section class="compare-sec">
+    <h2 class="sh"><span class="rose" data-num="1">1</span><span data-fa="پیش و پس">Before and after</span></h2>
+    <p class="sh-sub" data-fa="ستاره را بکشید.">Drag the star.</p>
+    <div class="compare illum" id="compare" style="--x:44%">
+      <div class="after" aria-label="The same order as structured data (illustrative)">
+        <table>
+          <caption data-fa="سفارش ساختاریافته (نمونه)">Structured order (illustrative)</caption>
+          <tr><th>patient</th><td>Doe, Jane · 1961-03-14</td></tr>
+          <tr><th>mrn</th><td>000-48213</td></tr>
+          <tr><th>provider</th><td>A. Example, MD</td></tr>
+          <tr><th>tests</th><td><span>CBC + diff</span><span>CMP</span><span>Lipid panel</span><span>HbA1c</span></td></tr>
+          <tr><th>dx</th><td><span>E11.9</span><span>I10</span></td></tr>
+          <tr><th>specimen</th><td>Blood · 2026-12-02 08:40</td></tr>
+          <tr class="lis"><th>→ LIS</th><td data-fa="فرستاده شد ✓">routed ✓</td></tr>
+        </table>
+      </div>
+      <div class="before"><img src="../assets/img/fax-better-way.jpg" alt="A faxed lab order (from the There's a Better Way post)"></div>
+      <div class="handle" aria-hidden="true"><span></span></div>
+      <input type="range" min="0" max="100" value="44" aria-label="Compare before and after" id="cmpRange">
+    </div>
+    <p class="note" data-fa="نمونه‌ی فرضی؛ داده‌ی واقعی بیمار نیست و خروجی واقعی محصول هم نیست.">Illustrative sample. Not real patient data, and not the product’s actual output.</p>
+  </section>
+
+  <nav class="next-folio">
+    <a class="illum" href="https://pubclub.health"><span data-fa="بعدی">Next</span><b>Pub Club ↗</b></a>
+    <a class="illum" href="writing.html#read-agents"><span data-fa="بخوانید">Read</span><b data-fa="ریشه‌ی ایده، ۲۰۱۷">Where the idea started, 2017</b></a>
+  </nav>
+</main>
+
+<footer class="foot"><p class="wrap">Concept 3 of 3 · Shamseh · project page as a manuscript folio (sarlowh header, diagonal margin note, before/after)</p></footer>
+
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const { $, $$ } = Z;
+  ['#medL', '#medR'].forEach((s, i) => $(s).innerHTML = Girih.medallion({ tiling: i ? '4.6.12' : '3.12.12', side: i ? 13 : 14, theta: 1.12, radius: 70, line: '#d9b55a', width: 2, fills: { dod: '#142a78', hex: '#1fb5a3', sq: '#0b1030', tri: '#b8323f' }, bg: '#0b1030' }));
+  // before/after
+  const cmp = $('#compare'), rng = $('#cmpRange');
+  const set = v => cmp.style.setProperty('--x', v + '%');
+  rng.addEventListener('input', () => set(rng.value));
+  let drag = false;
+  const at = e => { const r = cmp.getBoundingClientRect(); const v = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)); rng.value = v; set(v); };
+  cmp.addEventListener('pointerdown', e => { drag = true; cmp.setPointerCapture(e.pointerId); at(e); });
+  cmp.addEventListener('pointermove', e => drag && at(e));
+  cmp.addEventListener('pointerup', () => drag = false);
+  // strike the roundels in pomegranate ink when they scroll into view
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .6 });
+  io.observe($('#roundels'));
+  addEventListener('scroll', () => { if (window.__fullshot) $('#roundels').classList.add('in'); }, { passive: true });
+})();
+</script>
+</body>
+</html>

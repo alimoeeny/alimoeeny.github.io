@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing — Ali Moeeny — Concept 3: Shamseh</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="writing.css">
+</head>
+<body class="writing-page">
+
+<header class="bar">
+  <a class="mark" href="index.html"><span class="nas" lang="fa">علی معینی</span><span class="lat">Ali Moeeny</span></a>
+  <nav>
+    <a href="index.html#now" data-fa="اکنون">Now</a><a href="project.html" data-fa="ماگی">Magi</a><a href="writing.html" aria-current="page" data-fa="نوشته‌ها">Writing</a><a href="index.html#about" data-fa="درباره">About</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="fa" aria-pressed="false" lang="fa">فا</button></div>
+</header>
+
+<main class="wrap w-main">
+  <header class="w-head">
+    <p class="w-nas" lang="fa">نوشته‌ها</p>
+    <h1 data-fa="نوشته‌ها">Writing</h1>
+    <p class="w-lede" data-fa="پانزده جستار از پنجاه‌ویک، ۱۳۹۴ تا ۱۳۹۸، در سه فصل. آن‌هایی که نشان ستاره دارند را می‌توانید همین‌جا بخوانید. (متن جستارها انگلیسی است.)">Fifteen of fifty-one essays, 2015–2019, in three chapters. The ones marked with a star open in the reader, right here.</p>
+  </header>
+
+  <a class="w-latest illum" href="project.html">
+    <span class="k" data-fa="تازه‌ترین · فروردین ۱۴۰۵">Latest · April 2026</span>
+    <b>There’s a Better Way</b>
+    <em>Most clinical labs still process fax and paper orders like it’s 1996.</em>
+  </a>
+
+  <div class="chapters" id="chapters"></div>
+  <p class="archive-line"><span data-fa="۳۶ جستار دیگر در بایگانی">36 more essays in the archive</span><a href="#" data-fa="همه‌ی ۵۱ نوشته، به ترتیب سال ←">All 51, by year →</a></p>
+</main>
+
+<!-- the reader -->
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="rTitle" hidden>
+  <div class="r-scrim" data-close></div>
+  <article class="r-page" id="rPage" tabindex="-1">
+    <header class="r-top">
+      <button class="r-btn" data-close aria-label="Close" data-fa="بستن ✕">Close ✕</button>
+      <svg class="r-prog" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" class="bg"/><circle cx="22" cy="22" r="18" class="fg" id="rProg"/><path d="M22 9l3 7 7-3-3 7 7 2-7 2 3 7-7-3-3 7-3-7-7 3 3-7-7-2 7-2-3-7 7 3z" class="st"/></svg>
+    </header>
+    <div class="r-scroll" id="rScroll">
+      <p class="r-k" id="rKicker"></p>
+      <h2 id="rTitle"></h2>
+      <div class="r-rule" aria-hidden="true"></div>
+      <div class="r-body" id="rBody"></div>
+      <p class="r-note" id="rNote"></p>
+    </div>
+    <footer class="r-foot">
+      <button class="r-btn" id="rPrev" data-fa="→ قبلی">← Previous</button>
+      <span class="r-folio" id="rFolio"></span>
+      <button class="r-btn" id="rNext" data-fa="بعدی ←">Next →</button>
+    </footer>
+  </article>
+</div>
+
+<footer class="foot"><p class="wrap">Concept 3 of 3 · Shamseh · writing index + essay reader (keyboard: ← → to turn, Esc to close; arrows flip in Persian mode)</p></footer>
+
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="common.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
