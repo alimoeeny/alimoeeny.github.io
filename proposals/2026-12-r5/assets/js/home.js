@@ -101,6 +101,9 @@
     });
   }
 
+  var pg = document.querySelector('.portrait-girih');
+  if (pg) G.mount(pg, { mode: 'tile', seed: visitN + 404, tiling: '4.6.12', scale: 12, strap: 1.8, glowRadius: 90 });
+
   var yfa = document.querySelector('[data-cd-year-fa]');
   if (yfa && R5.nextTahvil) { var nt = R5.nextTahvil(Date.now()); if (nt) yfa.textContent = G.fa(nt.y); }
 })();

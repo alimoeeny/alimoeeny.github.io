@@ -86,14 +86,6 @@ html.nowruz .hero::after { background: radial-gradient(120% 90% at 20% 40%, rgba
 .at-picks a:hover b { color: var(--saffron); }
 .at-picks b { font: 400 25px/1.05 var(--f-poster); transition: color .2s; }
 .at-picks small { font: 600 11px/1 var(--f-tech); letter-spacing: .08em; opacity: .7; flex: none; }
-.archive-tip {
-  position: absolute; z-index: 3; pointer-events: none; max-width: 240px;
-  background: var(--bone); color: var(--ink); border: var(--edge); box-shadow: var(--shadow-sm);
-  padding: 8px 10px; font-size: 14px; line-height: 1.3; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s;
-}
-.archive-tip.on { opacity: 1; transform: none; }
-.archive-tip b { display: block; font: 400 19px/1.05 var(--f-poster); }
-.archive-tip small { font: 600 10px/1.2 var(--f-tech); letter-spacing: .06em; text-transform: uppercase; }
 
 /* also made */
 .also-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }

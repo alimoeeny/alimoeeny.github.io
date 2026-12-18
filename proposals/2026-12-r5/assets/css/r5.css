@@ -205,6 +205,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .portrait-slot.has-photo .portrait-label, .portrait-slot.has-photo .portrait-silhouette, .portrait-slot.has-photo .portrait-girih { display: none; }
 .portrait-sm { max-width: 260px; }
 
+/* ---------- archive pattern tooltip (landing + writing) ---------- */
+.archive-canvas { width: 100%; height: 100%; }
+.archive-tip {
+  position: absolute; z-index: 3; pointer-events: none; max-width: 240px;
+  background: var(--bone); color: var(--ink); border: var(--edge); box-shadow: var(--shadow-sm);
+  padding: 8px 10px; font-size: 14px; line-height: 1.3; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s;
+}
+.archive-tip.on { opacity: 1; transform: none; }
+.archive-tip b { display: block; font: 400 19px/1.05 var(--f-poster); }
+.archive-tip small { font: 600 10px/1.2 var(--f-tech); letter-spacing: .06em; text-transform: uppercase; }
+
 /* ---------- section scaffolding ---------- */
 .band { position: relative; padding: clamp(64px, 9vw, 120px) 0; }
 .band.dark { background: var(--night); color: var(--bone); }
