@@ -4,7 +4,7 @@ Follow-up to batch 1 (#81 / PR #82). Same front matter (`title`, `date`, `summar
 
 Conventions, as in batch 1: typos fixed silently-but-listed below; paragraphs separated properly (the originals used single line breaks or `<br />`); `<br />`, `&nbsp;` and `modified/image/layout` front matter dropped; backticks used as quote marks became italics; summaries and tags are mine. **None of the 13 essays contains an image**, so there is no alt text to write and no `images/` file added. The only embed (a YouTube iframe) became a plain link.
 
-Wording changes beyond typos: **only those marked "WORDING" below.** There are four, all small.
+Wording changes beyond typos: **only those marked "WORDING" below.** There are four, all small: the Fooled by Randomness link target (#22), the July 2019 snapshot line (#51), and title changes on #22, #40 and #51.
 
 | # | File | Original path (`_posts/posts/`) | Changes made |
 |---|---|---|---|
@@ -21,8 +21,6 @@ Wording changes beyond typos: **only those marked "WORDING" below.** There are f
 | 46 | [`essays/what-do-people-do-in-small-cities.md`](essays/what-do-people-do-in-small-cities.md) | `2017-11-13-what-do-people-do-in-small-cities.markdown` | Typos: "I grow up" to "I grew up", "fruits and vegetable" to "vegetables", "boils dow" to "boils down". |
 | 48 | [`essays/being-nice-vs-providing-good-service.md`](essays/being-nice-vs-providing-good-service.md) | `2017-11-15-being-nice-vs-providing-good-service.markdown` | Removed the `&npsp;` / `&nbsp;` spacers. Typos: "specially" to "especially", "costumers" to "customers", comma added before "especially". |
 | 51 | [`essays/podcasts-i-listen-to-summer-2019.md`](essays/podcasts-i-listen-to-summer-2019.md) | `2019-07-07-podcasts-I-listen-to-these-days-summer-2019.markdown` | Title: "Podcasts I listen to" to "Podcasts I Listen to, Summer 2019". **WORDING**: added one line, "*This is a snapshot from July 2019.*", as INDEX.md asked. The 30 Overcast links are unchanged and unchecked. |
-
-Other **WORDING** items, summarised: (1) the Fooled by Randomness link target; (2) the added July 2019 snapshot line; (3) title punctuation on #22 and the title-case/rename on #40 and #51. (Counted as four in the intro: items 1, 2, #22 title, #40/#51 titles.)
 
 ## Open questions for Ali
 
