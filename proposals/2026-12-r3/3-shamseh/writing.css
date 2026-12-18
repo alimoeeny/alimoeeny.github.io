@@ -59,7 +59,7 @@
   .ch-h h2 { font-size: 34px; } .ch-fa { font-size: 26px; }
   .chapter .manu a { grid-template-columns: 40px 1fr; }
   .reader { padding: 0; }
-  .r-page { height: 100%; outline-offset: -8px; }
+  .r-page { height: 100vh; height: 100dvh; outline-offset: -8px; }
   .r-scroll { padding: 6px 24px 20px; }
   .r-top, .r-foot { padding-left: 20px; padding-right: 20px; }
   .r-body p { font-size: 18px; }
