@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Moeeny · علی معینی — Concept 2: Kashi Arcade</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- a Persian pointed (four-centred) arch, in bounding-box units so it fits any element -->
+  <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.4 C0,0.2 0.2,0.12 0.36,0.07 C0.44,0.045 0.48,0.03 0.5,0 C0.52,0.03 0.56,0.045 0.64,0.07 C0.8,0.12 1,0.2 1,0.4 V1 Z"/></clipPath>
+  <clipPath id="arch-low" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.5 C0,0.26 0.2,0.16 0.36,0.1 C0.44,0.065 0.48,0.04 0.5,0 C0.52,0.04 0.56,0.065 0.64,0.1 C0.8,0.16 1,0.26 1,0.5 V1 Z"/></clipPath>
+</svg>
+
+<header class="bar">
+  <a class="mark" href="index.html">Ali Moeeny <span lang="fa">علی معینی</span></a>
+  <nav><a href="#arcade">Now</a><a href="project.html">Pub Club</a><a href="writing.html">Writing</a><a href="#about">About</a></nav>
+  <button class="nowruz-btn" id="nowruzBtn" aria-pressed="false"><span class="sprout" aria-hidden="true">✿</span> Nowruz mode</button>
+</header>
+
+<section class="hero">
+  <h1 class="name" aria-label="Ali Moeeny, علی معینی">
+    <span class="en" aria-hidden="true">Ali&nbsp;Moeeny</span>
+    <span class="fa" lang="fa" aria-hidden="true">علی معینی</span>
+  </h1>
+  <p class="tag"><i>Physician, neuroscientist, builder.</i> Born in Iran, building AI for medicine in the US. <b>Now:</b></p>
+
+  <div class="arcade" id="arcade">
+    <a class="arch-wrap magi" href="https://happypathology.com" data-tiling="4.8.8">
+      <div class="arch"><div class="frame"></div>
+        <div class="arch-in">
+          <span class="num" lang="fa">۱</span>
+          <span class="state">● Building</span>
+          <h2>Magi</h2>
+          <p class="sub">Magi Medical · HappyPathology</p>
+          <p class="line">AI for clinical labs. Paper and fax lab requisitions in, structured, LIS-ready data out.</p>
+          <span class="go">happypathology.com ↗</span>
+        </div>
+      </div>
+      <div class="sabzeh" aria-hidden="true"></div>
+    </a>
+    <a class="arch-wrap pub" href="project.html" data-tiling="4.6.12">
+      <div class="arch"><div class="frame"></div>
+        <div class="arch-in">
+          <span class="num" lang="fa">۲</span>
+          <span class="state">● Live</span>
+          <h2>Pub Club</h2>
+          <p class="sub">pubclub.health</p>
+          <p class="line">Ask a medical question in your own words. Get a plain answer, every claim tied to its paper.</p>
+          <span class="go">See how it answers →</span>
+        </div>
+      </div>
+      <div class="sabzeh" aria-hidden="true"></div>
+    </a>
+    <div class="arch-wrap inside" tabindex="0" data-tiling="6.6.6">
+      <div class="arch"><div class="frame"></div>
+        <div class="arch-in door">
+          <div class="leaf l"></div><div class="leaf r"></div>
+          <span class="num" lang="fa">۳</span>
+          <span class="state">● Soon</span>
+          <h2>inside</h2>
+          <p class="sub">coming soon · <span lang="fa">به زودی</span></p>
+          <span class="knock" aria-live="polite">The door isn’t open yet.</span>
+        </div>
+      </div>
+      <div class="sabzeh" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="dots" id="dots"><button class="on">Magi</button><button>Pub Club</button><button>inside</button></div>
+</section>
+
+<section class="haftsin" id="haftsin" aria-label="Nowruz">
+  <div class="hs-head"><b lang="fa">نوروز</b><span>Nowruz <span lang="fa" id="nzYear">۱۴۰۶</span> is in <b lang="fa" id="nzDays">—</b> days. The seven S’s of the haft-sin table:</span></div>
+  <ul class="hs" id="hs"></ul>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main>
+  <section class="wrap also">
+    <h2 class="sec"><span lang="fa">۲</span> Also running <i>tap or hover to turn a tile</i></h2>
+    <div class="flips">
+      <a class="flip" href="https://stringbeanradio.com"><div class="face front" style="--bg:var(--leaf)"><img src="../assets/img/stringbean.png" alt="StringBean Radio logo"><b>StringBean Radio</b></div><div class="face back"><b>StringBean Radio</b><p>Follow your favourite people rather than podcasts, whether they host or appear as a guest.</p><span>stringbeanradio.com ↗</span></div></a>
+      <a class="flip" href="https://github.com/alimoeeny/obsidian-dropbox-photo-grid"><div class="face front" style="--bg:var(--cobalt)"><img src="../assets/img/obsidian-grid.png" alt="Obsidian Dropbox Photo Grid icon"><b>Obsidian Dropbox Photo Grid</b></div><div class="face back"><b>Obsidian Dropbox Photo Grid</b><p>An Obsidian plugin that turns Dropbox images into a photo grid inside your notes. Open source.</p><span>GitHub ↗</span></div></a>
+    </div>
+  </section>
+
+  <section class="wrap shipped">
+    <h2 class="sec"><span lang="fa">۳</span> Shipped, 2011–2013 <i>five iOS apps and DrDDx</i></h2>
+    <ul class="tiles" id="apps">
+      <li><a href="http://itunes.apple.com/us/app/nihevents/id445729041"><img src="../assets/img/app-nihevents.png" alt=""><b>NIH Events</b><i>2011</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/journalclub/id443819334"><img src="../assets/img/app-journalclub.png" alt=""><b>Journal Club</b><i>2011</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/pic-tile/id448195180"><img src="../assets/img/app-pictile.png" alt=""><b>PicTile</b><i>2011</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/icyou/id543409575"><img src="../assets/img/app-iseeyou.png" alt=""><b>i See You</b><i>2012</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/dismat/id591405319"><img src="../assets/img/app-dismat.png" alt=""><b>DisMat</b><i>2013</i></a></li>
+      <li><a href="http://drddx.com"><span class="ddx">DrDDx</span><b>DrDDx</b><i>web</i></a></li>
+    </ul>
+  </section>
+
+  <section class="posters-sec" id="posters">
+    <div class="posters-pin">
+      <h2 class="sec wrap"><span lang="fa">۴</span> Writing <i>scroll sideways through five of fifteen</i> <a href="writing.html">All fifteen →</a></h2>
+      <div class="posters" id="posterTrack">
+        <a class="poster p-cobalt" href="writing.html#agents"><span class="k">Ideas · 2017</span><h3>“The major obstacle here, in my opinion, is the input.”</h3><q>Artificial Agents, Health, Life and Everything</q></a>
+        <a class="poster p-pome" href="writing.html#cruelty"><span class="k">Living · 2016</span><h3>Time is fair. Space is cruel.</h3><q>Cruelty of Time vs Cruelty of Space</q></a>
+        <a class="poster p-saffron" href="writing.html#copper"><span class="k">Brains · 2015</span><h3>As with copper in Mogadishu, so with neurons in the brain.</h3><q>after Neal Stephenson</q></a>
+        <a class="poster p-turq" href="writing.html#whatsaid"><span class="k">Living · 2017</span><h3 lang="fa" class="fa-h">ببین چی میگن، کاری نداشته باش کیه که میگه</h3><q>What Did They Say or Who Said What They Said</q></a>
+        <a class="poster p-ink" href="writing.html#delete"><span class="k">Ideas · 2015</span><h3>We need to find the delete command.</h3><q>Or maybe the reset button.</q></a>
+        <a class="poster p-img" href="writing.html#mediocrity"><img src="../assets/img/wp-mediocrity.jpg" alt="Ali's wallpaper: Do not ascribe to malice what can be explained by mediocrity"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about wrap" id="about">
+    <div class="portrait"><img src="../assets/img/ali.jpg" alt="Ali Moeeny"></div>
+    <div>
+      <p class="bio"><b>Ali Moeeny, MD PhD.</b> Physician and neuroscientist. Born and raised in Iran, building software for medicine in the US.</p>
+      <p class="links"><a href="https://github.com/alimoeeny">GitHub</a><a href="https://www.linkedin.com/in/alimoeeny">LinkedIn</a><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a><a href="mailto:alimoeeny@gmail.com">Email</a></p>
+      <p class="today">Today is <b lang="fa" dir="rtl" id="faDate">—</b></p>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="foot-tiles" id="footTiles"></div><p class="wrap">Concept 2 of 3 · Kashi Arcade · HTML/CSS + GSAP (ScrollTrigger, Flip), vendored</p></footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="common.js"></script>
+<script src="home.js"></script>
+</body>
+</html>

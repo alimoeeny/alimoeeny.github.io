@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing — Ali Moeeny — Concept 2: Kashi Arcade</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="writing.css">
+</head>
+<body class="writing-page">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.4 C0,0.2 0.2,0.12 0.36,0.07 C0.44,0.045 0.48,0.03 0.5,0 C0.52,0.03 0.56,0.045 0.64,0.07 C0.8,0.12 1,0.2 1,0.4 V1 Z"/></clipPath>
+  <clipPath id="arch-low" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.5 C0,0.26 0.2,0.16 0.36,0.1 C0.44,0.065 0.48,0.04 0.5,0 C0.52,0.04 0.56,0.065 0.64,0.1 C0.8,0.16 1,0.26 1,0.5 V1 Z"/></clipPath>
+</svg>
+
+<header class="bar">
+  <a class="mark" href="index.html">Ali Moeeny <span lang="fa">علی معینی</span></a>
+  <nav><a href="index.html#arcade">Now</a><a href="project.html">Pub Club</a><a href="writing.html" aria-current="page">Writing</a><a href="index.html#about">About</a></nav>
+  <button class="nowruz-btn" id="nowruzBtn" aria-pressed="false"><span class="sprout" aria-hidden="true">✿</span> Nowruz mode</button>
+</header>
+
+<section class="w-head wrap">
+  <h1><span>Writing</span> <span lang="fa">نوشته‌ها</span></h1>
+  <p class="w-lede"><i>Fifteen of fifty-one essays, 2015–2019,</i> hung as posters in three rooms. Pick a room and the wall rearranges itself.</p>
+  <div class="rooms" id="rooms">
+    <button class="on" data-s="all">All rooms <b lang="fa">۱۵</b></button>
+    <button data-s="brains" style="--c:var(--cobalt)">Brains <span lang="fa">مغز</span></button>
+    <button data-s="ideas" style="--c:var(--pome)">Ideas <span lang="fa">ایده</span></button>
+    <button data-s="living" style="--c:var(--turq)">Living <span lang="fa">زندگی</span></button>
+  </div>
+</section>
+
+<section class="wrap">
+  <a class="w-latest" href="project.html"><span class="k">Latest · April 2026</span><b>There’s a Better Way</b><i>Most clinical labs still process fax and paper orders like it’s 1996.</i><img src="../assets/img/fax-better-way.jpg" alt=""></a>
+  <div class="wall-posters" id="wall"></div>
+  <p class="archive-line"><span>36 more essays in the archive, 2015–2019</span><a href="#">Browse all 51 by year →</a></p>
+</section>
+
+<footer class="foot"><div class="foot-tiles" id="footTiles"></div><p class="wrap">Concept 2 of 3 · Kashi Arcade · writing index · rooms filter with GSAP Flip</p></footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/Flip.min.js"></script>
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const { $, $$, reduce } = K, S = window.SITE;
+  const COL = { brains: 'p-cobalt', ideas: 'p-pome', living: 'p-turq' };
+  const HEAD = { agents: '“The major obstacle here, in my opinion, is the input.”', cruelty: 'Time is fair. Space is cruel.', copper: 'As with copper in Mogadishu, so with neurons in the brain.', delete: 'We need to find the delete command.', whatsaid: null, duality: 'We need a couple of people to found a start up.', tracks: 'Two almost parallel lines.', brain: 'We don’t have a theory of how the brain may work.', mediocrity: 'Assume banal intentions.' };
+  const IMG = { mediocrity: 'wp-mediocrity.jpg', whatsaid: 'wp-whatsaid.jpg' };
+  $('#wall').innerHTML = S.essays.map((e, i) => {
+    const h = e.id === 'whatsaid' ? `<h3 lang="fa" class="fa-h">${S.texts.whatsaidQuotes.fa}</h3>` : `<h3>${HEAD[e.id] || e.t}</h3>`;
+    const sub = HEAD[e.id] || e.id === 'whatsaid' ? `<q>${e.t}</q>` : `<q>${e.q}</q>`;
+    return `<a class="poster ${COL[e.s]} ${i % 4 === 0 ? 'tall' : ''}" id="${e.id || ''}" data-s="${e.s}" href="#${e.id || ''}">
+      <span class="k"><span lang="fa">${Girih.fa(i + 1)}</span> ${S.sections[e.s].en} · ${e.d.slice(0, 4)} · ${e.m} min</span>
+      ${IMG[e.id] ? `<img src="../assets/img/${IMG[e.id]}" alt="">` : ''}${h}${sub}</a>`;
+  }).join('');
+
+  $$('#rooms button').forEach(b => b.addEventListener('click', () => {
+    const posters = $$('.poster', $('#wall'));
+    const state = window.Flip && !reduce ? Flip.getState(posters) : null;
+    $$('#rooms button').forEach(x => x.classList.toggle('on', x === b));
+    posters.forEach(p => p.classList.toggle('gone', b.dataset.s !== 'all' && p.dataset.s !== b.dataset.s));
+    if (state) Flip.from(state, { duration: .7, ease: 'power3.inOut', stagger: .03, absolute: true, scale: true,
+      onEnter: els => gsap.fromTo(els, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .6 }),
+      onLeave: els => gsap.to(els, { opacity: 0, scale: .6, duration: .4 }) });
+  }));
+  if (window.gsap && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.from('.w-head h1 span', { yPercent: 100, opacity: 0, stagger: .12, duration: .9, ease: 'expo.out' });
+    ScrollTrigger.batch('.poster', { start: 'top 92%', onEnter: els => gsap.from(els, { y: 80, rotate: () => gsap.utils.random(-5, 5), opacity: 0, stagger: .08, duration: .8, ease: 'back.out(1.4)' }) });
+  }
+})();
+</script>
+</body>
+</html>

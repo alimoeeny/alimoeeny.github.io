@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pub Club — Ali Moeeny — Concept 2: Kashi Arcade</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body class="project">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.4 C0,0.2 0.2,0.12 0.36,0.07 C0.44,0.045 0.48,0.03 0.5,0 C0.52,0.03 0.56,0.045 0.64,0.07 C0.8,0.12 1,0.2 1,0.4 V1 Z"/></clipPath>
+  <clipPath id="arch-low" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.5 C0,0.26 0.2,0.16 0.36,0.1 C0.44,0.065 0.48,0.04 0.5,0 C0.52,0.04 0.56,0.065 0.64,0.1 C0.8,0.16 1,0.26 1,0.5 V1 Z"/></clipPath>
+  <clipPath id="arch-wide" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.34 C0,0.16 0.22,0.09 0.38,0.05 C0.45,0.033 0.485,0.02 0.5,0 C0.515,0.02 0.55,0.033 0.62,0.05 C0.78,0.09 1,0.16 1,0.34 V1 Z"/></clipPath>
+</svg>
+
+<header class="bar">
+  <a class="mark" href="index.html">Ali Moeeny <span lang="fa">علی معینی</span></a>
+  <nav><a href="index.html#arcade">Now</a><a href="project.html" aria-current="page">Pub Club</a><a href="writing.html">Writing</a><a href="index.html#about">About</a></nav>
+  <button class="nowruz-btn" id="nowruzBtn" aria-pressed="false"><span class="sprout" aria-hidden="true">✿</span> Nowruz mode</button>
+</header>
+
+<section class="pc-hero">
+  <div class="pc-arch pub" data-tiling="4.6.12">
+    <div class="frame"></div>
+    <div class="pc-arch-in">
+      <p class="crumb"><a href="index.html#arcade">Now</a> · <span lang="fa">۲</span> · pubclub.health</p>
+      <h1>Pub Club</h1>
+      <p class="ask">What does the research actually say about:</p>
+      <div class="qbox"><span id="typed"></span><i class="caret"></i><a class="ask-btn" href="https://pubclub.health">Ask ↗</a></div>
+      <p class="lead">Pub Club reads the medical studies on your question and writes a plain answer, with every claim linked to the paper it comes from.</p>
+      <p class="offer"><span>3 free answers every month</span><span>No credit card needed</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap how">
+  <h2 class="sec"><span lang="fa">۱</span> How it works</h2>
+  <ol class="how-tiles">
+    <li><b lang="fa">۱</b><h3>Ask in your own words.</h3></li>
+    <li><b lang="fa">۲</b><h3>It searches through all biomedical research and reads the papers for you.</h3></li>
+    <li><b lang="fa">۳</b><h3>Every claim links to its source, and what’s uncertain is said plainly.</h3></li>
+  </ol>
+</section>
+
+<section class="wrap demo" id="demo">
+  <h2 class="sec"><span lang="fa">۲</span> One real answer <i>from a live episode</i></h2>
+  <div class="demo-grid">
+    <article class="answer">
+      <p class="q">What are the GI signs and symptoms of turmeric sensitivity and what treatments are available</p>
+      <p class="a">Most evidence concerns turmeric or curcumin supplements, which have been linked to diarrhea, abdominal discomfort, bloating, indigestion, reflux, nausea, and vomiting <button class="cite" data-c="1">1</button><button class="cite" data-c="2">2</button>; there is not convincing evidence to say how often turmeric used in cooking causes these symptoms <button class="cite" data-c="3">3</button><button class="cite" data-c="4">4</button> or to confirm turmeric alone as the trigger in the reactions to spiced foods reviewed <button class="cite" data-c="5">5</button>.</p>
+      <p class="hint">Hover or tap a number to light up its paper in the wall of sources.</p>
+    </article>
+    <div class="wall-wrap">
+      <div class="wall-head"><b><span lang="fa">۱۸</span> 18 papers</b><button id="sortBtn" class="sort">Sort by study design</button></div>
+      <div class="wall" id="wall"></div>
+      <ul class="legend" id="legend"></ul>
+    </div>
+  </div>
+  <p class="note">The answer text and the paper counts are from the public pubclub.health home page. Which tile each citation points to is illustrative.</p>
+</section>
+
+<section class="says">
+  <div class="wrap says-in">
+    <p class="big">If the evidence isn’t there, it says so.</p>
+    <blockquote><span class="qq">Is folic acid good for you</span>“I could not find convincing evidence that taking folic acid alone routinely improves general health in men aged 50 or older without a known deficiency or another medical indication, and too few…”<cite>16 sources</cite></blockquote>
+  </div>
+</section>
+
+<section class="wrap then">
+  <h2 class="sec"><span lang="fa">۳</span> Then, with any answer</h2>
+  <div class="then-grid">
+    <div class="then-card c1"><h3>Publish it and share the link</h3><p>Anyone can open it and check the sources, no account needed.</p></div>
+    <div class="then-card c2"><h3>Discuss it with your own AI</h3><p>Copy the answer and its sources into ChatGPT, Claude or any AI chat, and keep asking.</p></div>
+    <div class="then-card c3"><h3>Watch the episodes</h3><p>Every episode asks Pub Club a real question, live.</p><p class="ch"><a href="https://www.youtube.com/alimoeeny">YouTube ↗</a><a href="https://www.instagram.com/pubclub.health">Instagram ↗</a><a href="https://pubclub.health">TikTok · LinkedIn ↗</a></p></div>
+  </div>
+  <p class="disclaimer">Not medical advice. AI can make mistakes. Not a substitute for clinical judgement. (Pub Club’s own wording.)</p>
+  <nav class="next">
+    <a href="index.html#arcade" class="n1"><span>Back · <i lang="fa">۱</i></span><b>Magi</b></a>
+    <a href="index.html#arcade" class="n3"><span>Next · <i lang="fa">۳</i></span><b>inside</b><em>soon</em></a>
+  </nav>
+</section>
+
+<footer class="foot"><div class="foot-tiles" id="footTiles"></div><p class="wrap">Concept 2 of 3 · Kashi Arcade · project page · GSAP Flip sorts the wall of sources</p></footer>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/Flip.min.js"></script>
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="common.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

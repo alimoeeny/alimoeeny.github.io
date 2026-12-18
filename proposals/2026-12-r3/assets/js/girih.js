@@ -189,5 +189,22 @@
       (o.ring ? '<circle r="' + R + '" fill="none" stroke="' + o.line + '" stroke-width="' + o.width * 1.2 + '"/>' : '') + '</svg>';
   }
 
-  root.Girih = { hash, pathD, medallion, TILINGS: Object.keys(TILINGS), build, hankin, regular, rng, fa, persianDate, daysToNowruz };
+  // A rectangular panel of pattern (for frames, bands, spandrels). Returns an SVG string.
+  function panel(opts) {
+    const o = Object.assign({ tiling: '4.8.8', side: 20, theta: 1.18, w: 400, h: 400, line: '#fff', width: 1.5, fills: {}, bg: 'none', cls: 'gpanel' }, opts || {});
+    const polys = build({ tiling: o.tiling, side: o.side, bounds: { x0: -o.side * 2, y0: -o.side * 2, x1: o.w + o.side * 2, y1: o.h + o.side * 2 } });
+    let fills = '', lines = '';
+    for (const p of polys) {
+      if (p.cx < -p.R || p.cy < -p.R || p.cx > o.w + p.R || p.cy > o.h + p.R) continue;
+      const d = pathD(hankin(p, o.theta));
+      const f = o.fills[p.kind];
+      if (f) fills += '<path class="k-' + p.kind + '" d="' + d + '" fill="' + f + '"/>';
+      lines += '<path d="' + d + '"/>';
+    }
+    return '<svg class="' + o.cls + '" viewBox="0 0 ' + o.w + ' ' + o.h + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect width="' + o.w + '" height="' + o.h + '" fill="' + o.bg + '"/>' + fills +
+      '<g fill="none" stroke="' + o.line + '" stroke-width="' + o.width + '" stroke-linejoin="round">' + lines + '</g></svg>';
+  }
+
+  root.Girih = { hash, pathD, medallion, panel, TILINGS: Object.keys(TILINGS), build, hankin, regular, rng, fa, persianDate, daysToNowruz };
 })(window);
