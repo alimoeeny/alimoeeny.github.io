@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exp. HP-01 HappyPathology — Lab notebook (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <span class="id"><a href="index.html">ali.moeeny.com</a> / experiments / HP-01</span>
+    <nav><a href="index.html">now</a><a href="project.html" aria-current="page">experiments</a><a href="writing.html">observations</a><a href="index.html#about">about</a></nav>
+  </header>
+
+  <section class="entry">
+    <div class="m-date"><b>2026-04-07</b>Exp. HP-01<br>p. 014</div>
+    <div class="report-head">
+      <div>
+        <span class="label">Experiment write-up · current</span>
+        <h1>Happy<br><em>Pathology</em></h1>
+        <p style="font-size:22px;line-height:32px;max-width:40ch;margin:18px 0 0">A tool to fix a workflow in clinical labs that has <mark>barely changed in 30 years</mark>.</p>
+      </div>
+      <table class="meta-table">
+        <tr><th>Exp. ID</th><td>HP-01</td></tr>
+        <tr><th>Investigator</th><td>A. Moeeny, MD PhD</td></tr>
+        <tr><th>Subjects</th><td>Clinical labs</td></tr>
+        <tr><th>Input</th><td>Paper · fax · PDF</td></tr>
+        <tr><th>Output</th><td>Organized clinical data</td></tr>
+        <tr><th>Status</th><td><span class="stamp" style="font-size:13px;padding:4px 8px;transform:rotate(-4deg)">In progress</span></td></tr>
+        <tr><th>Site</th><td><a href="https://happypathology.com">happypathology.com</a></td></tr>
+      </table>
+    </div>
+  </section>
+
+  <div class="report">
+    <div>
+      <section>
+        <div class="m-date" style="left:calc((var(--margin) + 48px) * -1);top:6px">§1</div>
+        <h2><span class="num">1.</span>Background</h2>
+        <p>Most clinical labs still process fax and paper orders like it’s 1996. The routine has four steps:</p>
+        <ol class="steps">
+          <li>Read.<span>Someone reads the fax.</span></li>
+          <li>Type.<span>Someone types the data into the system.</span></li>
+          <li>Check.<span>Someone double-checks it.</span></li>
+          <li>Repeat.<span>For every order.</span></li>
+        </ol>
+        <div class="arrow">↳ This workflow doesn’t scale. Growth meant hiring more people to type.</div>
+      </section>
+
+      <section>
+        <div class="m-date" style="left:calc((var(--margin) + 48px) * -1);top:6px">§2<br>Fig. 1</div>
+        <h2><span class="num">2.</span>Specimen</h2>
+        <figure class="fig" style="margin:0">
+          <img src="../../assets/img/fax-better-way.jpg" alt="A faxed lab order next to the words Read. Type. Check. Repeat. There's a better way.">
+          <span class="ring" style="left:7.5%;top:9%;width:20%;height:15%"></span>
+          <span class="note" style="left:9%;top:72%;transform:rotate(-5deg)">every field, re-typed ↑</span>
+          <figcaption><b>Fig. 1.</b> LAB-FAX-99482, received Mar 28, 2019. Right: the same procedure, as a slogan.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <div class="m-date" style="left:calc((var(--margin) + 48px) * -1);top:6px">§3</div>
+        <h2><span class="num">3.</span>Hypothesis &amp; method</h2>
+        <p><mark>There’s a better way.</mark> HappyPathology converts paper, fax and PDFs into organized clinical data, and routes it to the systems the lab already uses.</p>
+        <div class="flow">
+          <div><b>In</b>paper<br>fax<br>PDF</div><i>→</i>
+          <div class="mid"><b>HappyPathology</b>organized clinical data</div><i>→</i>
+          <div><b>Out</b>the systems your lab already uses</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="m-date" style="left:calc((var(--margin) + 48px) * -1);top:6px">§4</div>
+        <h2><span class="num">4.</span>Expected result</h2>
+        <p style="font:600 34px/1.15 var(--mono);letter-spacing:-.03em">No re-entry.<br>Already searchable.</p>
+      </section>
+    </div>
+
+    <aside class="side-notes">
+      <span class="hand">Same problem I wrote about in 2017 →<br>“the major obstacle … is the input”</span>
+      <div class="ref"><span class="label">Related observation</span><br><a href="writing.html">Obs.47 Artificial Agents, Health, Life and Everything</a> (Nov 2017)</div>
+      <div class="ref"><span class="label">Parallel experiments</span><br><a href="https://stringbeanradio.com">StringBean Radio</a><br><a href="https://github.com/alimoeeny/obsidian-dropbox-photo-grid">Obsidian Dropbox Photo Grid</a></div>
+      <span class="hand" style="color:var(--stamp)">TODO: add results once the first labs are live</span>
+    </aside>
+  </div>
+
+  <footer class="foot">
+    <span><a href="index.html">← back to p. 001</a></span>
+    <span class="hand">tags: healthcare · labs · automation</span>
+  </footer>
+</div>
+</body>
+</html>
