@@ -1,0 +1,52 @@
+source_file,date,old_url,action,new_url,redirect,notes
+2015-04-14-let-the-fun-begin.md,2015-04-14,/posts/let-the-fun-begin/,drop,/posts/,301 host rule + static stub,blog-restart meta post
+2015-04-15-fear-of-being-a-loser.md,2015-04-15,/posts/fear-of-being-a-loser/,keep,/posts/fear-of-being-a-loser/,none (same URL),
+2015-04-16-childhood-attitude-toward-money.markdown,2015-04-16,/posts/childhood-attitude-toward-money/,keep,/posts/childhood-attitude-toward-money/,none (same URL),
+2015-04-17-the-problem-with-visual-stories.markdown,2015-04-17,/posts/the-problem-with-visual-stories/,keep,/posts/the-problem-with-visual-stories/,none (same URL),
+2015-04-20-the-problem-with-philosophy.markdown,2015-04-20,/posts/the-problem-with-philosophy/,keep,/posts/the-problem-with-philosophy/,none (same URL),
+2015-04-21-finding-people.markdown,2015-04-21,/posts/finding-people/,merge,/posts/finding-people/,none (same URL),batch 3 merge (provisional): survivor; shares old URL with 2015-05-21 post
+2015-04-22-as-with-copper-in-mogadishu-so-with-neurons-in-the-brain.markdown,2015-04-22,/posts/as-with-copper-in-mogadishu-so-with-neurons-in-the-brain/,keep,/posts/as-with-copper-in-mogadishu-so-with-neurons-in-the-brain/,none (same URL),
+2015-04-23-learning-to-enjoy.markdown,2015-04-23,/posts/learning-to-enjoy/,keep,/posts/learning-to-enjoy/,none (same URL),
+2015-04-24-keep-calm-and-power-through-the-awkwardness.markdown,2015-04-24,/posts/keep-calm-and-power-through-the-awkwardness/,merge,/wallpapers/,301 host rule + static stub,batch 3 merge (provisional): wallpaper gallery
+2015-04-27-we-need-to-find-a-way-to-delete-things-from-our-brain-mind.markdown,2015-04-27,/posts/we-need-to-find-a-way-to-delete-things-from-our-brain-mind/,keep,/posts/we-need-to-find-a-way-to-delete-things-from-our-brain-mind/,none (same URL),
+2015-04-28-what-does-it-mean-that-world-is-far-from-perfect.markdown,2015-04-28,/posts/what-does-it-mean-that-world-is-far-from-perfect/,keep,/posts/what-does-it-mean-that-world-is-far-from-perfect/,none (same URL),
+2015-04-29-mobile-wallpaper.markdown,2015-04-29,/posts/mobile-wallpaper/,merge,/wallpapers/,301 host rule + static stub,batch 3 merge (provisional): wallpaper gallery
+2015-04-29-repetition-and-persistence.markdown,2015-04-29,/posts/repetition-and-persistence/,keep,/posts/repetition-and-persistence/,none (same URL),
+2015-04-30-when-trusting-your-emotions-is-a-bad-idea.markdown,2015-04-30,/posts/when-trusting-your-emotions-is-a-bad-idea/,keep,/posts/when-trusting-your-emotions-is-a-bad-idea/,none (same URL),
+2015-05-01-only-if-we-could-turn-off-parts-of-our-brain-when-we-wanted-to.markdown,2015-05-01,/posts/only-if-we-could-turn-off-parts-of-our-brain-when-we-wanted-to/,keep,/posts/only-if-we-could-turn-off-parts-of-our-brain-when-we-wanted-to/,none (same URL),
+2015-05-04-ex-machina-a-movie-i-like.markdown,2015-05-04,/posts/ex-machina-a-movie-i-like/,merge,/movies/,301 host rule + static stub,batch 3 merge (provisional): movie notes
+2015-05-04-it-is-our-choices.markdown,2015-05-04,/posts/it-is-our-choices/,merge,/wallpapers/,301 host rule + static stub,batch 3 merge (provisional): has prose; confirm keep vs merge
+2015-05-05-learn-to-expand-your-life.markdown,2015-05-05,/posts/learn-to-expand-your-life/,keep,/posts/learn-to-expand-your-life/,none (same URL),
+2015-05-06-lying-to-yourself.markdown,2015-05-06,/posts/lying-to-yourself/,keep,/posts/lying-to-yourself/,none (same URL),
+2015-05-07-life-is-short-and-loss-aversion-is-strong.markdown,2015-05-07,/posts/life-is-short-and-loss-aversion-is-strong/,keep,/posts/life-is-short-and-loss-aversion-is-strong/,none (same URL),
+2015-05-08-why-we-dont-know-how-the-brain-works.markdown,2015-05-08,/posts/why-we-dont-know-how-the-brain-works/,keep,/posts/why-we-dont-know-how-the-brain-works/,none (same URL),
+2015-05-11-why-evolution-is-hard-to-understand-for-some-people.markdown,2015-05-11,/posts/why-evolution-is-hard-to-understand-for-some-people/,keep,/posts/why-evolution-is-hard-to-understand-for-some-people/,none (same URL),
+2015-05-12-what-if-we-had-full-control-over-our-bodies.markdown,2015-05-12,/posts/what-if-we-had-full-control-over-our-bodies/,keep,/posts/what-if-we-had-full-control-over-our-bodies/,none (same URL),
+2015-05-13-things-our-lives-still-depend-on.markdown,2015-05-13,/posts/things-our-lives-still-depend-on/,keep,/posts/things-our-lives-still-depend-on/,none (same URL),
+2015-05-14-clusters-of-things-in-life.markdown,2015-05-14,/posts/clusters-of-things-in-life/,keep,/posts/clusters-of-things-in-life/,none (same URL),
+2015-05-15-the-man-and-the-robot-who-wanted-to-be-on.markdown,2015-05-15,/posts/the-man-and-the-robot-who-wanted-to-be-on/,keep,/posts/the-man-and-the-robot-who-wanted-to-be-on/,none (same URL),
+2015-05-18-i-dont-know-how-to-rest.markdown,2015-05-18,/posts/i-dont-know-how-to-rest/,keep,/posts/i-dont-know-how-to-rest/,none (same URL),
+2015-05-19-cohabitation-with-nature.markdown,2015-05-19,/posts/cohabitation-with-nature/,keep,/posts/cohabitation-with-nature/,none (same URL),
+2015-05-20-self-development-and-selfishness.markdown,2015-05-20,/posts/self-development-and-selfishness/,keep,/posts/self-development-and-selfishness/,none (same URL),
+2015-05-21-finding-people.markdown,2015-05-21,/posts/finding-people/,merge,/posts/finding-people/,none (same URL),batch 3 merge (provisional): folds into 2015-04-21 post; same old URL (collision)
+2015-05-22-moving-up-and-down-the-normality-ladder.markdown,2015-05-22,/posts/moving-up-and-down-the-normality-ladder/,keep,/posts/moving-up-and-down-the-normality-ladder/,none (same URL),
+2015-05-25-what-is-it-with-car-manufacturers.markdown,2015-05-25,/posts/what-is-it-with-car-manufacturers/,keep,/posts/what-is-it-with-car-manufacturers/,none (same URL),
+2015-05-26-will-we-ever-eliminate-hunger.markdown,2015-05-26,/posts/will-we-ever-eliminate-hunger/,keep,/posts/will-we-ever-eliminate-hunger/,none (same URL),
+2015-05-27-computation-under-stress.markdown,2015-05-27,/posts/computation-under-stress/,keep,/posts/computation-under-stress/,none (same URL),
+2015-05-29-inherent-conflict.markdown,2015-05-29,/posts/inherent-conflict/,keep,/posts/inherent-conflict/,none (same URL),
+2015-08-14-dc-startup-culture.markdown,2015-08-14,/posts/dc-startup-culture/,drop,/photos/,301 host rule + static stub,Instagram embed only
+2015-08-19-IsfahanTehranShiraz.markdown,2015-08-19,/posts/IsfahanTehranShiraz/,drop,/photos/,301 host rule + static stub,Instagram embed only; mixed-case slug
+2015-08-19-sometimes-life-feels-like-this.markdown,2015-08-19,/posts/sometimes-life-feels-like-this/,drop,/photos/,301 host rule + static stub,Instagram embed only
+2015-09-16-why-it-takes-more-time-to-access-our-older-memories.markdown,2015-09-16,/posts/why-it-takes-more-time-to-access-our-older-memories/,keep,/posts/why-it-takes-more-time-to-access-our-older-memories/,none (same URL),
+2016-03-07-Asymmetry.markdown,2016-03-07,/posts/Asymmetry/,keep,/posts/asymmetry/,301 (case change) host rule + static stub,mixed-case slug; lowercase new URL; title "Asymmetries in life"
+2016-03-07-Zootopia.markdown,2016-03-07,/posts/Zootopia/,merge,/movies/,301 host rule + static stub,batch 3 merge (provisional): movie notes; mixed-case slug
+2016-03-09-cruelty-of-time-vs-cruelty-of-space.markdown,2016-03-09,/posts/cruelty-of-time-vs-cruelty-of-space/,keep,/posts/cruelty-of-time-vs-cruelty-of-space/,none (same URL),
+2016-03-11-human-knowledge-synchronization.markdown,2016-03-11,/posts/human-knowledge-synchronization/,keep,/posts/human-knowledge-synchronization/,none (same URL),
+2017-11-11-slightly-diverging-life-tracks.markdown,2017-11-11,/posts/slightly-diverging-life-tracks/,keep,/posts/slightly-diverging-life-tracks/,none (same URL),
+2017-11-12-what-did-they-say-or-who-said-what-they-said.markdown,2017-11-12,/posts/what-did-they-say-or-who-said-what-they-said/,keep,/posts/what-did-they-say-or-who-said-what-they-said/,none (same URL),
+2017-11-13-what-do-people-do-in-small-cities.markdown,2017-11-13,/posts/what-do-people-do-in-small-cities/,keep,/posts/what-do-people-do-in-small-cities/,none (same URL),
+2017-11-14-artificial-agents-health-life-and-everything.markdown,2017-11-14,/posts/artificial-agents-health-life-and-everything/,keep,/posts/artificial-agents-health-life-and-everything/,none (same URL),
+2017-11-15-being-nice-vs-providing-good-service.markdown,2017-11-15,/posts/being-nice-vs-providing-good-service/,keep,/posts/being-nice-vs-providing-good-service/,none (same URL),
+2017-11-16-do-not-ascribe-what-can-be-explained-by-mediocrity-to-malice.markdown,2017-11-16,/posts/do-not-ascribe-what-can-be-explained-by-mediocrity-to-malice/,keep,/posts/do-not-ascribe-what-can-be-explained-by-mediocrity-to-malice/,none (same URL),
+2017-11-18-duality-of-conscious-and-unconscious-mind.markdown,2017-11-18,/posts/duality-of-conscious-and-unconscious-mind/,keep,/posts/duality-of-conscious-and-unconscious-mind/,none (same URL),
+2019-07-07-podcasts-I-listen-to-these-days-summer-2019.markdown,2019-07-07,/posts/podcasts-I-listen-to-these-days-summer-2019/,keep,/posts/podcasts-i-listen-to-these-days-summer-2019/,301 (case change) host rule + static stub,mixed-case slug; lowercase new URL
