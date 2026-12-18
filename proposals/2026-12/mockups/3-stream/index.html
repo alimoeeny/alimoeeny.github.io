@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Moeeny — Stream (mockup)</title>
+<style>
+:root{--bg:#f4f1fb;--fg:#1d1a2b;--mute:#6b6880;--card:#fff;--acc:#6d4aff;--pink:#ff5c8a;--yel:#ffc83d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc);text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 28px}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px;flex-wrap:wrap;gap:10px}
+.logo{font-weight:800;font-size:20px;color:var(--fg)}
+nav a{display:inline-block;margin-left:6px;padding:6px 14px;border-radius:99px;color:var(--fg);font-weight:600;font-size:14px}nav a.on{background:var(--fg);color:#fff}
+.top{display:flex;gap:28px;align-items:center;padding:20px 0 30px}
+.top img{width:96px;height:96px;border-radius:50%;object-fit:cover}
+.top h1{margin:0;font-size:34px;line-height:1.15;letter-spacing:-.02em}.top p{margin:6px 0 0;color:var(--mute);max-width:620px}
+.filters{margin-bottom:20px}.filters span{display:inline-block;border:2px solid var(--fg);border-radius:99px;padding:3px 14px;margin:0 6px 6px 0;font-size:14px;font-weight:600}.filters .on{background:var(--fg);color:#fff}
+.masonry{columns:3;column-gap:20px}
+.c{break-inside:avoid;background:var(--card);border-radius:18px;margin:0 0 20px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.c .b{padding:18px 20px}.c img.full{width:100%;display:block}
+.k{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.k.post{color:var(--acc)}.k.film{color:var(--pink)}.k.book{color:#0a8f6a}.k.card{color:#b07d00}.k.pod{color:#c24;}
+.c h3{margin:0 0 6px;font-size:20px;line-height:1.25}.c p{margin:0;color:var(--mute);font-size:15px}.d{font-size:12px;color:var(--mute);margin-top:10px}
+.big{background:var(--fg);color:#fff}.big p,.big .d{color:#c9c5dd}.big .k{color:var(--yel)}
+.poster{height:150px;background:linear-gradient(135deg,var(--pink),var(--yel));display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:22px}
+.stars{color:var(--yel);letter-spacing:2px}
+.books{display:flex;gap:8px;margin-top:10px}.books i{flex:1;height:84px;border-radius:4px;background:#0a8f6a}.books i:nth-child(2){background:#2b6cb0}.books i:nth-child(3){background:#c24}.books i:nth-child(4){background:#b07d00}.books i:nth-child(5){background:#6d4aff}
+footer{padding:40px 0;color:var(--mute);font-size:14px}
+.film-list{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.film-list .poster{height:220px}
+h2.t{font-size:30px;margin:10px 0 6px;letter-spacing:-.02em}
+@media(max-width:900px){.masonry{columns:2}.film-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.masonry{columns:1}.top{flex-direction:column;align-items:flex-start;gap:14px}.top h1{font-size:28px}nav a{margin:4px 4px 0 0}.film-list .poster{height:150px}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="index.html">ali moeeny</a><nav><a class="on" href="index.html">Stream</a><a href="films.html">Films</a><a href="#">Books</a><a href="#">Writing</a><a href="#">About</a></nav></div></header>
+<main class="w">
+<div class="top"><img src="../../../../images/ali-bio-photo.jpg" alt="Ali"><div><h1>Things I made, read, watched and noticed.</h1><p>Doctor, founder, occasional writer. One feed instead of five accounts. Currently building HappyPathology.</p></div></div>
+<div class="filters"><span class="on">Everything</span><span>Writing</span><span>Films</span><span>Books</span><span>Cards</span><span>Podcasts</span></div>
+<section class="masonry">
+<div class="c big"><img class="full" src="../../../../public/images/theresabtterway.jpg" alt=""><div class="b"><div class="k">Post · Working on</div><h3>There's a Better Way</h3><p>Most clinical labs still process fax and paper orders like it's 1996. HappyPathology is changing that.</p><div class="d">Apr 7, 2026</div></div></div>
+<div class="c"><img class="full" src="../../../../public/images/BanalIntentionsMediocrityNotEvil.jpg" alt="Quote about banality of mediocrity"><div class="b"><div class="k card">Card</div><h3>Banality of Mediocrity</h3><div class="d">Mar 2, 2025</div></div></div>
+<div class="c"><div class="poster">Latest film from Letterboxd</div><div class="b"><div class="k film">Film</div><h3>Title pulled from the RSS feed</h3><p class="stars">★★★★☆</p><div class="d">Synced at build time</div></div></div>
+<div class="c"><img class="full" src="../../../../public/images/EnergyIsContagious.png" alt="Energy is contagious"><div class="b"><div class="k card">Card</div><h3>Energy Is Contagious</h3><div class="d">Feb 25, 2025</div></div></div>
+<div class="c"><div class="b"><div class="k book">Books</div><h3>Recently read</h3><p>Goodreads shelf, rendered at build time instead of through a 2015 widget.</p><div class="books"><i></i><i></i><i></i><i></i><i></i></div><div class="d">Goodreads</div></div></div>
+<div class="c"><div class="b"><div class="k post">Essay · 2015</div><h3>Repetition, and Persistence</h3><p>Not only we are very bad at persisting in our life plans and goals, we are very bad at knowing how bad we are.</p><div class="d">Apr 29, 2015</div></div></div>
+<div class="c"><img class="full" src="../../../../public/images/KeepCalmandPowerThroughTheAwkwardness.png" alt=""><div class="b"><div class="k card">Card</div><h3>Keep Calm and Power Through the Awkwardness</h3><div class="d">Download as wallpaper</div></div></div>
+<div class="c"><div class="b"><div class="k pod">List</div><h3>Podcasts I listen to, summer 2019</h3><p>Just a list of all podcasts I listen to.</p><div class="d">Jul 7, 2019</div></div></div>
+<div class="c"><img class="full" src="../../../../public/images/itisourchoices.png" alt=""><div class="b"><div class="k card">Card</div><h3>It Is Our Choices</h3><div class="d">Jan 15, 2025</div></div></div>
+</section>
+</main>
+<footer><div class="w">© Ali Moeeny MD PhD · built from Markdown + RSS</div></footer>
+</body></html>
