@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Moeeny, MD, PhD</title>
+<meta name="description" content="Ali Moeeny, MD, PhD: physician-scientist and engineer. Magi, Pub Club, and essays since 2015.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/r6.css">
+</head>
+<body data-section="home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-review-id="header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-name">Ali Moeeny,</span> <span class="brand-cred">MD, PhD</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work" data-section="work">Work</a>
+      <a href="writing.html" data-section="writing">Writing</a>
+      <a href="about.html" data-section="about">About</a>
+    </nav>
+  </div>
+</header>
+<div class="frieze" data-review-id="frieze" data-girih-host>
+  <canvas aria-hidden="true"></canvas>
+  <div class="frieze-meta">Pattern No.&nbsp;<span data-seed>0000</span> <button type="button" data-reseed aria-label="Draw a new pattern">&#8635;</button></div>
+</div>
+
+<main id="main">
+  <!-- Hero (#11): option B from CHANGES.md, "Medicine, minds and machines." -->
+  <section class="hero" data-review-id="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Physician-scientist &middot; engineer</p>
+        <h1 class="poster hero-title" data-review-id="hero-title">Medicine, minds <em>and</em> machines.</h1>
+        <p class="lede" data-review-id="hero-lede">Ali Moeeny, MD, PhD, builds software for clinical labs and for reading the medical literature, and has written here about the brain, medicine and making things since 2015.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#work">Current work</a>
+          <a class="btn" href="writing.html">Writing</a>
+        </div>
+        <!-- Empty on purpose: a pre-rendered calligraphy SVG from #102 can drop in here. -->
+        <figure class="calli-slot" data-review-id="calli-slot-hero" data-calli="name" aria-hidden="true"><span class="calli-label">calligraphy slot &middot; #102</span></figure>
+      </div>
+
+      <!-- The arcade (#9, #10): one arch per project. Shape: ?arch= or arches.html -->
+      <div>
+        <div class="arcade" data-review-id="arcade">
+          <a class="arch" href="magi.html" data-review-id="arch-magi" data-girih-host>
+            <span class="arch-shape"><span class="af"><span class="ab"><span class="ai"><canvas data-girih="arch" aria-hidden="true"></canvas></span></span></span></span>
+            <span class="arch-label"><b>Magi</b><span>Lab faxes into structured orders.</span></span>
+          </a>
+          <a class="arch" href="pubclub.html" data-review-id="arch-pubclub" data-girih-host>
+            <span class="arch-shape"><span class="af"><span class="ab"><span class="ai"><canvas data-girih="arch-khaki" data-tiling="hex" aria-hidden="true"></canvas></span></span></span></span>
+            <span class="arch-label"><b>Pub Club</b><span>Clinical questions, answered from papers.</span></span>
+          </a>
+          <a class="arch inside" href="#work" data-review-id="arch-inside">
+            <span class="arch-shape"><span class="af"><span class="ab"><span class="ai"><span class="door" aria-hidden="true"></span></span></span></span></span>
+            <span class="arch-label"><b>inside</b><span>Coming soon. The door is shut.</span></span>
+          </a>
+        </div>
+        <p class="arch-switch"><label>Arch shape <select data-arch-select></select></label> &middot; <a href="arches.html">compare all</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker (#13): work, writing and live facts. Options in CHANGES.md. -->
+  <div class="ticker" data-review-id="ticker">
+    <div class="ticker-track">
+      <span><b>Now</b> Magi: lab faxes in, structured orders out</span>
+      <span><b>Now</b> Pub Club: questions answered from the literature, with citations</span>
+      <span data-live="latest"><b>Latest essay</b> <a href="essay.html">There&rsquo;s a Better Way</a></span>
+      <span><b>Soon</b> inside</span>
+      <span data-live="count"><b>Archive</b> 52 posts since 2015</span>
+      <span><b>Side project</b> <a href="https://stringbeanradio.com">StringBean Radio</a>: follow people, not podcasts</span>
+      <span><b>Open source</b> <a href="https://github.com/alimoeeny/obsidian-dropbox-photo-grid">Obsidian Dropbox Photo Grid</a></span>
+      <span data-live="nowruz"><b>Nowruz</b> spring is coming</span>
+    </div>
+  </div>
+
+  <!-- Now band (#14): slogan is a draft, five options in CHANGES.md -->
+  <section class="band" id="work" data-review-id="now">
+    <div class="wrap">
+      <div class="band-head">
+        <div>
+          <p class="kicker">Current work</p>
+          <h2 class="poster">Less typing, more medicine.<span class="draft-tag" title="Slogan draft: see CHANGES.md #14 for the other four">Draft</span></h2>
+        </div>
+        <p>Two products that take the reading and re-typing off clinicians&rsquo; and lab staff&rsquo;s desks: one for the paperwork that arrives at a lab, one for the papers behind a clinical question.</p>
+      </div>
+
+      <div class="projects">
+        <article class="project magi" data-review-id="project-magi">
+          <h3>Magi</h3>
+          <p>AI for clinical labs. Paper and fax requisitions become structured, LIS-ready orders. HappyPathology is the product.</p>
+          <ul>
+            <li><b>Input</b><span>Fax, scans, PDFs, handwriting</span></li>
+            <li><b>Output</b><span>Orders in the lab&rsquo;s own system, searchable</span></li>
+            <li><b>Status</b><span>Building [confirm]</span></li>
+          </ul>
+          <p class="links"><a href="magi.html">How it works</a><a href="https://happypathology.com">happypathology.com</a></p>
+        </article>
+        <article class="project pubclub" data-review-id="project-pubclub">
+          <h3>Pub Club</h3>
+          <p>A clinical question in, an answer drawn from the research literature out, with every claim tied to its paper. [confirm wording]</p>
+          <ul>
+            <li><b>Input</b><span>A question in plain language</span></li>
+            <li><b>Output</b><span>An answer with citations you can open</span></li>
+            <li><b>Where</b><span>pubclub.health</span></li>
+          </ul>
+          <p class="links"><a href="pubclub.html">How it works</a><a href="https://pubclub.health">pubclub.health</a></p>
+        </article>
+      </div>
+
+      <div class="secondary">
+        <a href="https://stringbeanradio.com" data-review-id="project-stringbean"><b>StringBean Radio</b><span>Follow your favourite people rather than podcasts, whether they host or appear as a guest.</span></a>
+        <a href="https://github.com/alimoeeny/obsidian-dropbox-photo-grid" data-review-id="project-obsidian"><b>Obsidian Dropbox Photo Grid</b><span>An Obsidian plugin that builds a photo grid from Dropbox images.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Archive teaser (#15, kept) -->
+  <section class="band" data-review-id="archive-teaser" style="border-top:1px solid var(--rule)">
+    <div class="wrap archive-teaser">
+      <div class="at-pattern">
+        <canvas class="archive-canvas" aria-label="Every post since 2015 as one star pattern"></canvas>
+        <div class="at-tip" role="status"></div>
+        <p class="at-cap">Every post since 2015 drawn as one star pattern. The fifteen picks are glazed.</p>
+      </div>
+      <div>
+        <p class="kicker">Writing</p>
+        <h2 class="poster" style="font-size:clamp(2.25rem,4.4vw,3.5rem);margin-bottom:18px">Ten years of notes.</h2>
+        <ul class="post-list" data-latest></ul>
+        <p style="margin-top:18px"><a class="btn" href="writing.html">All writing</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nowruz (#16, kept) -->
+  <section class="band nowruz" data-review-id="nowruz">
+    <div class="wrap nowruz-grid">
+      <div>
+        <p class="kicker">Nowruz &middot; the Persian new year</p>
+        <h2 class="poster">Spring arrives at a precise second.</h2>
+        <p class="muted">The new year begins at the March equinox, the moment of Sal-e Tahvil, wherever you are.</p>
+        <p class="nowruz-when" data-nowruz-when></p>
+        <p data-nowruz-done hidden><strong class="khaki">Happy Nowruz.</strong></p>
+        <div class="sabzeh" aria-hidden="true"></div>
+      </div>
+      <div class="countdown" data-countdown aria-live="off">
+        <div><b data-cd="d">0</b><span>days</span></div>
+        <div><b data-cd="h">00</b><span>hours</span></div>
+        <div><b data-cd="m">00</b><span>min</span></div>
+        <div><b data-cd="s">00</b><span>sec</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-review-id="footer" data-girih-host>
+  <canvas class="foot-girih" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="foot-name">Ali Moeeny, MD, PhD<small>Physician-scientist &middot; engineer</small></div>
+    <ul class="social" aria-label="Elsewhere">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/alimoeeny">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/alimoeeny">Instagram</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+      <li><a href="https://x.com/alimoeeny">X</a></li>
+      <li><a href="mailto:alimoeeny@gmail.com">Email</a></li>
+    </ul>
+    <p class="foot-small">Round 6 proposal &middot; pattern No.&nbsp;<span data-seed>0000</span> &middot; <a href="arches.html">arch shapes</a> &middot; add <code>?review</code> to comment</p>
+  </div>
+</footer>
+
+<script src="assets/js/posts-data.js"></script>
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/arch.js"></script>
+<script src="assets/js/archive.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    var posts = window.R6_POSTS || [];
+    var cv = document.querySelector('.archive-canvas');
+    var ul = document.querySelector('[data-latest]');
+    var latest = posts.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    var show = [latest[0]].concat(latest.filter(function (p) { return p.pick && p !== latest[0]; }).slice(0, 4));
+    Archive.renderList(ul, show);
+    Archive.mount(cv, { posts: posts, cols: 13, list: ul, tip: document.querySelector('.at-tip') });
+  })();
+</script>
+<script src="assets/js/review.js" data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 6 feedback"></script>
+</body>
+</html>
