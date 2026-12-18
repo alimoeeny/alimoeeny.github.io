@@ -204,6 +204,7 @@ html.review-on .calli-slot .calli-label {
 .arch .ai canvas { width: 100%; height: 100%; }
 .arch .arch-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .arch .arch-line path { fill: none; stroke: var(--firoozeh); stroke-width: 1.5; }
+.arch-shape:not(.drawn) .arch-line path { stroke-dashoffset: var(--len, 0); }
 .arch-shape.drawn .arch-line path { animation: arch-draw 1.6s cubic-bezier(.6,.1,.2,1) both; }
 @keyframes arch-draw { from { stroke-dashoffset: var(--len, 2000); } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .arch-shape.drawn .arch-line path { animation: none; } .arch-shape { transition: none; } }

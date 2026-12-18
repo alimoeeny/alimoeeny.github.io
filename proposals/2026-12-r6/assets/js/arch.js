@@ -125,7 +125,9 @@
       var r = el.getBoundingClientRect();
       if (!r.width) return;
       el.style.borderRadius = '0';
-      el.style.clipPath = 'path("' + path(layerShape(id, cls), r.width, r.height) + '")';
+      var clip = 'path("' + path(layerShape(id, cls), r.width, r.height) + '")';
+      el.style.webkitClipPath = clip;
+      el.style.clipPath = clip;
     });
     // the outline
     var svg = shapeEl.querySelector(':scope > svg.arch-line');

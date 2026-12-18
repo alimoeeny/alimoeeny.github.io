@@ -332,11 +332,14 @@
   }
   function issueUrl(body) {
     var n = comments.filter(function (c) { return c.status !== 'resolved'; }).length;
-    return 'https://github.com/' + CFG.repo + '/issues/new?title=' + encodeURIComponent(CFG.title.replace(/feedback$/, 'feedback') + ' (' + n + ' comments)') +
+    return 'https://github.com/' + CFG.repo + '/issues/new?title=' + encodeURIComponent(CFG.title + ' (' + n + ' comment' + (n === 1 ? '' : 's') + ')') +
       '&labels=' + encodeURIComponent(CFG.labels) + '&body=' + encodeURIComponent(body);
   }
   function copy(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    return legacyCopy(text);
+  }
+  function legacyCopy(text) {
     var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
     try { document.execCommand('copy'); } catch (e) {} t.remove(); return Promise.resolve();
   }

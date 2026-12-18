@@ -118,7 +118,7 @@
     pointer.x = e.clientX; pointer.y = e.clientY; pointer.active = true; pointer.t = performance.now();
     wakeAll();
   }, { passive: true });
-  window.addEventListener('pointerleave', function () { pointer.active = false; wakeAll(); });
+  document.documentElement.addEventListener('pointerleave', function () { pointer.active = false; wakeAll(); });
   window.addEventListener('blur', function () { pointer.active = false; wakeAll(); });
 
   function wakeAll() { for (var i = 0; i < mounts.length; i++) mounts[i].wake(); }
