@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magi · Ali Moeeny</title>
+<meta name="description" content="Magi Medical builds HappyPathology: AI that turns paper and fax lab requisitions into structured, LIS-ready data.">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/project.css">
+</head>
+<body class="project magi">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.4 C0,0.2 0.2,0.12 0.36,0.07 C0.44,0.045 0.48,0.03 0.5,0 C0.52,0.03 0.56,0.045 0.64,0.07 C0.8,0.12 1,0.2 1,0.4 V1 Z"/></clipPath>
+  <clipPath id="arch-low" clipPathUnits="objectBoundingBox"><path d="M0,1 V0.5 C0,0.26 0.2,0.16 0.36,0.1 C0.44,0.065 0.48,0.04 0.5,0 C0.52,0.04 0.56,0.065 0.64,0.1 C0.8,0.16 1,0.26 1,0.5 V1 Z"/></clipPath>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar"><div class="bar-in">
+  <a class="mark" href="index.html" aria-label="Ali Moeeny, home">Ali Moeeny <span lang="fa" aria-hidden="true">علی معینی</span></a>
+  <nav aria-label="Main"><a href="index.html#work" aria-current="page">Work</a><a href="writing.html">Writing</a><a class="opt" href="index.html#about">About</a></nav>
+  <button class="nz-chip" type="button" aria-pressed="false" title="Nowruz mode: the spring palette">
+    <svg viewBox="0 0 18 18" aria-hidden="true"><path class="stem" d="M6 17 Q5 11 2 8"/><path class="stem" d="M9 17 V4"/><path class="stem" d="M12 17 Q13 11 16 8"/></svg>
+    <span class="lbl">Nowruz in</span> <b data-nz-days>—</b><span class="lbl">days</span>
+  </button>
+</div></header>
+
+<main id="main">
+  <!-- Hero moment: the arch holds the fax that started it all -->
+  <section class="p-hero wrap">
+    <div class="p-hero-text">
+      <p class="kicker"><a class="ul" href="index.html#work">Work</a> · <span lang="fa">۱</span> · Magi Medical</p>
+      <h1>Magi</h1>
+      <p class="lede">AI for clinical labs. It reads paper and fax lab requisitions and turns them into structured, <b>LIS-ready</b> data.</p>
+      <dl class="facts">
+        <div><dt>Company</dt><dd>Magi Medical</dd></div>
+        <div><dt>Product</dt><dd><a class="ul-on" href="https://happypathology.com">HappyPathology</a></dd></div>
+        <div><dt>Reads</dt><dd>Paper, fax, PDF</dd></div>
+        <div><dt>Sends to</dt><dd>The lab’s LIS</dd></div>
+        <div><dt>Status</dt><dd><i class="live"></i>Building</dd></div>
+      </dl>
+      <a class="cta" href="https://happypathology.com">happypathology.com <span class="arrow ne">↗</span></a>
+    </div>
+    <div class="p-hero-arch">
+      <div class="arch t-magi" data-frame="4.8.8" data-side="24"><div class="frame"></div>
+        <div class="panel">
+          <div class="sheet" aria-hidden="true">
+            <div class="sheet-head"><b>LAB REQUISITION</b><span>RECEIVED · FAX</span></div>
+            <i style="--w:72%"></i><i style="--w:48%"></i><i style="--w:64%"></i>
+            <div class="boxes"><span class="x"></span><i style="--w:30%"></i><span class="x"></span><i style="--w:22%"></i></div>
+            <div class="boxes"><span></span><i style="--w:26%"></i><span class="x"></span><i style="--w:34%"></i></div>
+            <i style="--w:56%"></i><i style="--w:40%"></i>
+            <p class="sig">A. Example</p>
+          </div>
+        </div>
+      </div>
+      <div class="sabzeh" data-seed="21"></div>
+    </div>
+  </section>
+
+  <section class="ritual wrap" aria-label="How most labs still take an order">
+    <p class="kicker rv">How most labs still take an order, every order, like it’s 1996</p>
+    <p class="words" data-words><span>Read.</span> <span>Type.</span> <span>Check.</span> <span>Repeat.</span></p>
+    <p class="better rv">There’s a better way.</p>
+  </section>
+
+  <div class="band" role="presentation"><div class="strip" aria-hidden="true"></div>
+    <button class="seed" type="button" data-reseed title="Every visit draws its own girih. Click for another."><span class="lbl">Girih for this visit</span> <span>№</span><b data-seed-no></b><span class="re" aria-hidden="true">↻</span></button>
+  </div>
+
+  <!-- The demo: one card, two states. Hover a field to see where it came from. -->
+  <section class="demo wrap" id="demo">
+    <div class="sec-head rv"><span class="n" aria-hidden="true">۱</span><h2>Fax in, data out <i>hover a field to trace it</i></h2></div>
+    <div class="demo-ctl">
+      <div class="seg" role="tablist" aria-label="View">
+        <button role="tab" data-view="fax" aria-selected="false">The fax</button>
+        <button role="tab" data-view="both" aria-selected="true" class="both">Side by side</button>
+        <button role="tab" data-view="data" aria-selected="false">The record</button>
+      </div>
+      <button class="run" type="button" id="run"><span class="dot" aria-hidden="true"></span>Read it</button>
+    </div>
+    <div class="stage" data-view="both" id="stage">
+      <figure class="fax" aria-label="An illustrative lab requisition, received by fax">
+        <div class="fax-head"><span>LAB REQUISITION</span><span class="stamp">RECEIVED · FAX · 12/02 08:52</span></div>
+        <div class="f" data-k="patient"><small>Patient</small>DOE, JANE</div>
+        <div class="f" data-k="dob"><small>DOB</small>03/14/1961</div>
+        <div class="f" data-k="mrn"><small>MRN</small>000-48213</div>
+        <div class="f" data-k="provider"><small>Ordering provider</small>Dr. A. Example, MD</div>
+        <div class="f wide" data-k="tests"><small>Tests requested</small>☒ CBC w/ diff &nbsp; ☒ CMP &nbsp; ☐ TSH<br>☒ Lipid panel &nbsp; ☒ HbA1c</div>
+        <div class="f" data-k="dx"><small>Diagnosis (ICD-10)</small>E11.9, I10</div>
+        <div class="f" data-k="specimen"><small>Specimen · collected</small>Blood · 12/02/2026 08:40</div>
+        <p class="sig">Signature: <i>A. Example</i></p>
+        <span class="scan" aria-hidden="true"></span>
+      </figure>
+      <div class="arrowbox" aria-hidden="true"><span>→</span></div>
+      <figure class="record" aria-label="The same order as structured data">
+        <div class="rec-head"><span>Structured order</span><span class="rec-state" id="recState">ready</span></div>
+        <dl>
+          <div data-k="patient"><dt>patient.name</dt><dd>Doe, Jane</dd></div>
+          <div data-k="dob"><dt>patient.dob</dt><dd>1961-03-14</dd></div>
+          <div data-k="mrn"><dt>patient.mrn</dt><dd>000-48213</dd></div>
+          <div data-k="provider"><dt>order.provider</dt><dd>A. Example, MD</dd></div>
+          <div data-k="tests"><dt>order.tests</dt><dd><span>CBC+diff</span><span>CMP</span><span>Lipid</span><span>HbA1c</span></dd></div>
+          <div data-k="dx"><dt>order.dx</dt><dd><span>E11.9</span><span>I10</span></dd></div>
+          <div data-k="specimen"><dt>specimen</dt><dd>Blood · 2026-12-02T08:40</dd></div>
+        </dl>
+        <p class="lis"><b>→ LIS</b><span>Routed to the system the lab already uses. No re-entry.</span></p>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><b lang="fa">۱</b>A fax arrives.</li>
+      <li><b lang="fa">۲</b>Magi reads it.</li>
+      <li><b lang="fa">۳</b>Fields become data.</li>
+      <li><b lang="fa">۴</b>The LIS gets it. Already searchable.</li>
+    </ol>
+    <p class="note">Illustrative sample. Not real patient data, and not the product’s actual interface or output format.</p>
+  </section>
+
+  <section class="quote wrap">
+    <figure class="rv">
+      <blockquote><p>“The major obstacle here, in my opinion, is the input.”</p></blockquote>
+      <figcaption>Ali, in <a class="ul-on" href="essay.html">Artificial Agents, Health, Life and Everything</a>, 2017 · <span lang="fa" class="fa-text">۱۳۹۶</span>. Nine years later, Magi works on the input.</figcaption>
+    </figure>
+  </section>
+
+  <section class="slide wrap">
+    <figure class="rv">
+      <img src="assets/img/fax-better-way.jpg" alt="A faxed lab order next to the words: Read. Type. Check. Repeat. There’s a better way." loading="lazy">
+      <figcaption>From “There’s a Better Way”, April 2026, the post that introduced HappyPathology.</figcaption>
+    </figure>
+  </section>
+
+  <nav class="next wrap" aria-label="More work">
+    <a href="pubclub.html" class="t-pub"><span class="kicker">Next · <span lang="fa">۲</span></span><b>Pub Club</b><em>Medical questions, answered with their papers <span class="arrow">→</span></em></a>
+    <a href="index.html#work" class="back"><span class="kicker">Back</span><b>Everything now</b><em>Magi, Pub Club, inside <span class="arrow">→</span></em></a>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="loom" aria-hidden="true" title="Move across the pattern to turn its stars"></div>
+  <div class="foot-in wrap">
+    <div class="print-keep">
+      <p class="sign" lang="fa">علی معینی</p>
+      <p>Ali Moeeny · ali.moeeny.com/magi</p>
+      <p class="colophon">The pattern above is girih № <b class="num-fa" data-seed-no></b> (<span data-seed-meta></span>), drawn for this visit. Move across it and the stars turn.</p>
+    </div>
+    <div><h4>Magi</h4><ul><li><a class="ul" href="https://happypathology.com">happypathology.com</a></li><li><a class="ul" href="essay.html">The 2017 essay</a></li></ul></div>
+    <div><h4>This page</h4><ul>
+      <li><button class="toggle" type="button" data-sound aria-pressed="false"><span class="sw" aria-hidden="true"></span>Sound <span class="state">off</span></button></li>
+      <li><button class="toggle" type="button" data-print>Print it</button></li>
+      <li><a class="ul" href="?review">Review mode</a></li>
+      <li class="colophon">Round 4 proposal · not live</li>
+    </ul></div>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/magi.js"></script>
+<script src="review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website"></script>
+</body>
+</html>

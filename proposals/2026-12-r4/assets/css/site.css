@@ -137,7 +137,7 @@ body.nowruz .sabzeh path { animation: grow 1.6s var(--ease) both; animation-dela
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .js .rv { opacity: 1; transform: none; }
 }
 

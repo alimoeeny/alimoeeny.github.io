@@ -232,7 +232,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .toast button { background: none; border: 0; color: #f9a8d4; font-weight: 700; margin-left: 10px; padding: 0; }
 
 @media (max-width: 640px) {
-  .bar { left: 8px; right: 8px; transform: none; bottom: 8px; justify-content: space-between; }
+  .bar, .r.po .bar { left: 8px; right: 8px; transform: none; bottom: 8px; justify-content: space-between; }
   .bar .hint, .bar .lbl span { display: none; }
   .panel { width: 100vw; top: auto; height: 72vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 14px 14px 0 0; transform: translateY(105%); }
   .pop { left: 8px !important; right: 8px; width: auto; top: auto !important; bottom: 64px; }
