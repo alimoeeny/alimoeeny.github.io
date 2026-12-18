@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Moeeny · علی معینی — Concept 1: Girih Engine</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+
+<header class="bar">
+  <a class="mark" href="index.html"><span class="en">Ali Moeeny</span><span class="fa" lang="fa">علی معینی</span></a>
+  <nav><a href="#now">Now</a><a href="project.html">Magi</a><a href="writing.html">Writing</a><a href="#about">About</a></nav>
+  <button class="seed" id="seed" title="Every visit gets its own pattern. Click for a new one.">
+    <span class="seed-no" lang="fa">№ <b id="seedNo">—</b></span><span class="seed-meta" id="seedMeta"></span><span class="seed-btn" aria-hidden="true">↻</span>
+  </button>
+</header>
+
+<section class="hero" id="hero">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="name">
+      <h1><span>Ali</span> <span>Moeeny</span></h1>
+      <p class="nastaliq" lang="fa" dir="rtl">علی معینی</p>
+    </div>
+    <p class="kicker"><span>MD PhD</span><span>Physician · neuroscientist · builder</span><span class="hint">Move, click, scroll: the pattern is live</span></p>
+
+    <div class="now" id="now">
+      <a class="card magi" href="project.html" data-accent="#2bc4b4" data-theta="72">
+        <div class="card-top"><span class="idx">01 <i lang="fa">۰۱</i></span><span class="status"><i class="dot"></i>Building</span></div>
+        <div class="med" data-tiling="4.8.8" data-theta="68" data-line="#2bc4b4"></div>
+        <h2>Magi</h2>
+        <p class="sub">Magi Medical · HappyPathology</p>
+        <p class="line">AI for clinical labs. Paper and fax lab requisitions in, structured, <b>LIS-ready</b> data out.</p>
+        <span class="go">See how it reads a fax →</span>
+      </a>
+      <a class="card pub" href="https://pubclub.health" data-accent="#f4a81d" data-theta="58">
+        <div class="card-top"><span class="idx">02 <i lang="fa">۰۲</i></span><span class="status"><i class="dot"></i>Live</span></div>
+        <div class="med" data-tiling="4.6.12" data-theta="62" data-line="#f4a81d"></div>
+        <h2>Pub Club</h2>
+        <p class="sub">pubclub.health</p>
+        <p class="line">Ask a medical question in your own words. Every claim in the answer links to the paper behind it.</p>
+        <span class="go">pubclub.health ↗</span>
+      </a>
+      <div class="card inside" tabindex="0" data-accent="#d6334f" data-theta="80" data-dim="1">
+        <div class="card-top"><span class="idx">03 <i lang="fa">۰۳</i></span><span class="status"><i class="dot"></i>Soon</span></div>
+        <div class="jali" aria-hidden="true"></div>
+        <h2 class="veiled">inside</h2>
+        <p class="sub">coming soon · <span lang="fa">به زودی</span></p>
+        <p class="line soon">Not yet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<canvas class="band" id="band1" aria-hidden="true"></canvas>
+
+<main class="paper">
+  <section class="wrap also">
+    <header class="sec-head"><span class="sec-no" lang="fa">۲</span><h2>Also running</h2><p>Side projects that are still on.</p></header>
+    <div class="also-grid">
+      <a class="also-card" href="https://stringbeanradio.com">
+        <span class="oct"><img src="../assets/img/stringbean.png" alt="StringBean Radio logo"></span>
+        <div><h3>StringBean Radio</h3><p>Follow your favourite people rather than podcasts, whether they host or appear as a guest.</p><span class="go">stringbeanradio.com ↗</span></div>
+      </a>
+      <a class="also-card" href="https://github.com/alimoeeny/obsidian-dropbox-photo-grid">
+        <span class="oct"><img src="../assets/img/obsidian-grid.png" alt="Obsidian Dropbox Photo Grid icon"></span>
+        <div><h3>Obsidian Dropbox Photo Grid</h3><p>An Obsidian plugin that turns Dropbox images into a photo grid inside your notes. Open source.</p><span class="go">GitHub ↗</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap shipped">
+    <header class="sec-head"><span class="sec-no" lang="fa">۳</span><h2>Shipped, 2011–2013</h2><p>Five iOS apps and a differential-diagnosis site.</p></header>
+    <ul class="apps">
+      <li><a href="http://itunes.apple.com/us/app/nihevents/id445729041"><span class="oct"><img src="../assets/img/app-nihevents.png" alt=""></span><b>NIH Events</b><i>iOS · 2011</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/journalclub/id443819334"><span class="oct"><img src="../assets/img/app-journalclub.png" alt=""></span><b>Journal Club</b><i>iOS · 2011</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/pic-tile/id448195180"><span class="oct"><img src="../assets/img/app-pictile.png" alt=""></span><b>PicTile</b><i>iOS · 2011</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/icyou/id543409575"><span class="oct"><img src="../assets/img/app-iseeyou.png" alt=""></span><b>i See You</b><i>iOS · 2012</i></a></li>
+      <li><a href="http://itunes.apple.com/us/app/dismat/id591405319"><span class="oct"><img src="../assets/img/app-dismat.png" alt=""></span><b>DisMat</b><i>iOS · 2013</i></a></li>
+      <li><a href="http://drddx.com"><span class="oct ddx">Dr<br>DDx</span><b>DrDDx</b><i>Web</i></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap writing">
+    <header class="sec-head"><span class="sec-no" lang="fa">۴</span><h2>Writing</h2><p>Six of the fifteen essays worth keeping. Each one gets its own star, generated from its title.</p></header>
+    <ol class="essays" id="essays"></ol>
+    <a class="more" href="writing.html">All fifteen, and the 51-post archive as a pattern →</a>
+  </section>
+</main>
+
+<canvas class="band" id="band2" aria-hidden="true"></canvas>
+
+<footer class="about" id="about">
+  <div class="wrap about-in">
+    <span class="oct portrait"><img src="../assets/img/ali.jpg" alt="Ali Moeeny"></span>
+    <div>
+      <p class="bio"><b>Ali Moeeny, MD PhD.</b> Physician and neuroscientist. Born and raised in Iran, building software for medicine in the US.</p>
+      <p class="links"><a href="https://github.com/alimoeeny">GitHub</a><a href="https://www.linkedin.com/in/alimoeeny">LinkedIn</a><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a><a href="mailto:alimoeeny@gmail.com">Email</a></p>
+    </div>
+    <div class="almanac">
+      <p><span>Today</span><b lang="fa" id="faDate">—</b></p>
+      <p><span>Nowruz</span><b lang="fa" id="nowruz">—</b></p>
+      <p><span>This page</span><b>pattern <span lang="fa" id="seedNo2">—</span>, yours only</b></p>
+    </div>
+  </div>
+  <p class="colophon wrap">Concept 1 of 3 · Girih Engine · vanilla JS + Canvas, no libraries</p>
+</footer>
+
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="pattern.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing — Ali Moeeny — Concept 1: Girih Engine</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="writing.css">
+</head>
+<body class="writing-page">
+
+<header class="bar solid" data-solid>
+  <a class="mark" href="index.html"><span class="en">Ali Moeeny</span><span class="fa" lang="fa">علی معینی</span></a>
+  <nav><a href="index.html#now">Now</a><a href="project.html">Magi</a><a href="writing.html" aria-current="page">Writing</a><a href="index.html#about">About</a></nav>
+</header>
+
+<section class="w-hero">
+  <div class="wrap">
+    <p class="crumb">Writing · <span lang="fa">نوشته‌ها</span></p>
+    <h1>Fifty-one essays.<br><em>Fifteen</em> worth your time.</h1>
+    <p class="w-lede">Each star below is one post from 2015–2019, in order. The lit ones are the fifteen picked for this page. Hover a star to see its title. Click a lit one to jump to it.</p>
+  </div>
+  <div class="archive wrap" id="archive" aria-label="The 51-post archive as a girih pattern"></div>
+  <div class="wrap legend"><span><i class="k lit"></i> selected</span><span><i class="k"></i> in the archive</span><span><i class="k fa"></i> written in Persian</span><span id="tip" class="tip" aria-live="polite">&nbsp;</span></div>
+</section>
+
+<main class="paper">
+  <div class="wrap">
+    <div class="tools">
+      <div class="chips" role="tablist" id="chips">
+        <button class="on" data-s="all">All <b lang="fa">۱۵</b></button>
+        <button data-s="brains">Brains <b lang="fa">۵</b></button>
+        <button data-s="ideas">Ideas <b lang="fa">۵</b></button>
+        <button data-s="living">Living <b lang="fa">۵</b></button>
+      </div>
+      <label class="search"><span>Find</span><input id="q" type="search" placeholder="memory, input, Iran…" autocomplete="off"></label>
+    </div>
+
+    <a class="latest" href="project.html">
+      <span class="star" id="latestStar"></span>
+      <span><small>Latest · April 2026</small><b>There’s a Better Way</b><em>Most clinical labs still process fax and paper orders like it’s 1996. Notes from building HappyPathology.</em></span>
+    </a>
+
+    <ol class="essays full" id="list"></ol>
+    <p class="empty" id="empty" hidden>Nothing matches. Try “brain”.</p>
+    <p class="archive-line"><span>36 more in the archive, 2015–2019</span><a href="#archive">Browse them as a pattern ↑</a></p>
+  </div>
+</main>
+
+<footer class="about"><p class="colophon wrap">Concept 1 of 3 · Girih Engine · writing index · every essay’s star is generated from its title, so it never changes</p></footer>
+
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="pattern.js"></script>
+<script src="app.js"></script>
+<script src="writing.js"></script>
+</body>
+</html>

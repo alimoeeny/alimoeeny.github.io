@@ -1,0 +1,59 @@
+/* Concept 1: writing index */
+.w-hero { background: var(--night); padding: 110px 0 30px; }
+.crumb { font: 500 13px var(--mono); color: var(--turq); margin: 0 0 10px; }
+.w-hero h1 { margin: 0; font: 900 clamp(40px, 6.4vw, 96px)/.95 var(--display); letter-spacing: -.045em; text-transform: uppercase; }
+.w-hero h1 em { font-style: normal; color: var(--saffron); }
+.w-lede { max-width: 58ch; font-size: 18px; color: rgba(244,239,228,.8); margin: 18px 0 10px; }
+.archive { margin-top: 10px; }
+.archive svg { width: 100%; height: auto; display: block; overflow: visible; }
+.archive .sqs path { fill: #0d1b5c; stroke: var(--ink); stroke-width: 3; }
+.st .oc { fill: transparent; }
+.st .sh { fill: #182c86; stroke: var(--ink); stroke-width: 3; transition: fill .3s; }
+.st { transform-box: fill-box; transform-origin: center; transition: transform .5s cubic-bezier(.2,.7,.2,1), opacity .3s; cursor: default; }
+.st.lit .sh { fill: var(--saffron); cursor: pointer; }
+.st.fa .sh { fill: var(--turq); }
+.st.lit { cursor: pointer; }
+.st.hov, .st:focus { transform: rotate(45deg) scale(1.15); outline: none; }
+.st.hov .sh { fill: var(--paper); }
+.st.lit.hov .sh { fill: var(--pome); }
+.st.dim { opacity: .25; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font: 12px var(--mono); margin-top: 10px; color: rgba(244,239,228,.75); }
+.k { display: inline-block; width: 12px; height: 12px; background: #182c86; vertical-align: -1px; margin-right: 4px; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.k.lit { background: var(--saffron); } .k.fa { background: var(--turq); }
+.tip { margin-left: auto; min-height: 1.4em; color: var(--paper); font: 500 14px var(--text); }
+.tip b { color: var(--saffron); margin-right: 6px; } .tip i { opacity: .6; font: 12px var(--mono); margin-left: 6px; font-style: normal; }
+
+.tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; padding: 30px 0 18px; border-bottom: 3px solid var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { font: 700 14px var(--display); padding: 10px 16px; border: 2px solid var(--ink); background: transparent; cursor: pointer; letter-spacing: -.01em; transition: background .2s, color .2s; }
+.chips button b { font: 700 14px var(--fa); color: var(--pome); margin-left: 4px; }
+.chips button:hover { background: var(--paper2); }
+.chips button.on { background: var(--ink); color: var(--paper); }
+.chips button.on b { color: var(--saffron); }
+.search { display: flex; align-items: center; gap: 10px; font: 12px var(--mono); text-transform: uppercase; }
+.search input { font: 16px var(--text); padding: 10px 12px; border: 2px solid var(--ink); background: #fff; width: 260px; }
+.search input:focus { outline: 3px solid var(--saffron); }
+
+.latest { display: grid; grid-template-columns: 96px 1fr; gap: 22px; align-items: center; margin: 26px 0 10px; padding: 20px; background: var(--ink); color: var(--paper); }
+.latest .star { width: 88px; height: 88px; transition: transform 1s; } .latest .star svg { width: 100%; height: 100%; }
+.latest:hover .star { transform: rotate(90deg); }
+.latest small { font: 12px var(--mono); color: var(--turq); text-transform: uppercase; }
+.latest b { display: block; font: 800 30px/1.05 var(--display); letter-spacing: -.03em; margin: 4px 0; }
+.latest em { font-style: normal; opacity: .8; }
+
+.essays.full li { transition: opacity .3s, transform .3s; }
+.essays.full li.out { display: none; }
+.essays.full li.flash a { background: var(--saffron); }
+.essays .meta i { font-style: normal; color: var(--pome); margin-left: 4px; }
+.empty { font: 16px var(--mono); padding: 30px 0; }
+.archive-line { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 30px; padding-top: 16px; border-top: 3px solid var(--ink); font: 14px var(--mono); }
+.archive-line a { border-bottom: 3px solid var(--saffron); font-weight: 700; }
+
+@media (max-width: 900px) {
+  .w-hero { padding-top: 120px; }
+  .search, .search input { width: 100%; }
+  .latest { grid-template-columns: 60px 1fr; gap: 14px; padding: 14px; }
+  .latest .star { width: 60px; height: 60px; }
+  .latest b { font-size: 22px; }
+  .tip { margin-left: 0; width: 100%; }
+}

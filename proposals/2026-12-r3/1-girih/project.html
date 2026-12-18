@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magi · HappyPathology — Ali Moeeny — Concept 1: Girih Engine</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project.css">
+</head>
+<body class="project">
+
+<header class="bar">
+  <a class="mark" href="index.html"><span class="en">Ali Moeeny</span><span class="fa" lang="fa">علی معینی</span></a>
+  <nav><a href="index.html#now">Now</a><a href="project.html" aria-current="page">Magi</a><a href="writing.html">Writing</a><a href="index.html#about">About</a></nav>
+  <button class="seed" id="seed" title="Every visit gets its own pattern. Click for a new one.">
+    <span class="seed-no" lang="fa">№ <b id="seedNo">—</b></span><span class="seed-meta" id="seedMeta"></span><span class="seed-btn" aria-hidden="true">↻</span>
+  </button>
+</header>
+
+<section class="p-hero" id="hero">
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <div class="p-hero-in wrap">
+    <p class="crumb"><a href="index.html#now">Now</a> / <span lang="fa">۰۱</span> / Magi Medical</p>
+    <h1>Magi</h1>
+    <p class="lede">AI for clinical labs. It turns paper and fax lab requisitions into structured, <b>LIS-ready</b> data.</p>
+    <dl class="facts">
+      <div><dt>Company</dt><dd>Magi Medical</dd></div>
+      <div><dt>Product</dt><dd><a href="https://happypathology.com">HappyPathology ↗</a></dd></div>
+      <div><dt>Reads</dt><dd>Paper, fax, PDF</dd></div>
+      <div><dt>Sends to</dt><dd>The lab’s LIS</dd></div>
+      <div><dt>Status</dt><dd><i class="dot"></i> Building</dd></div>
+    </dl>
+  </div>
+</section>
+
+<main class="paper">
+  <section class="wrap rtcr" id="rtcr">
+    <p class="eyebrow">How most labs still take an order, every order, like it’s 1996</p>
+    <ul class="words">
+      <li>Read.</li><li>Type.</li><li>Check.</li><li>Repeat.</li>
+    </ul>
+    <p class="better">There’s a better way.</p>
+  </section>
+
+  <section class="scrolly" id="scrolly">
+    <div class="sticky">
+      <canvas class="sfield" id="sfield" aria-hidden="true"></canvas>
+      <div class="stage wrap">
+        <div class="fax" id="fax" aria-label="An illustrative lab requisition, received by fax">
+          <div class="fax-head"><span>LAB REQUISITION</span><span class="stamp">RECEIVED · FAX</span></div>
+          <div class="f" data-k="patient"><small>Patient</small>DOE, JANE</div>
+          <div class="f" data-k="dob"><small>DOB</small>03/14/1961</div>
+          <div class="f" data-k="mrn"><small>MRN</small>000-48213</div>
+          <div class="f" data-k="provider"><small>Ordering provider</small>Dr. A. Example, MD</div>
+          <div class="f tests" data-k="tests"><small>Tests requested</small>☒ CBC w/ diff &nbsp; ☒ CMP &nbsp; ☐ TSH<br>☒ Lipid panel &nbsp; ☒ HbA1c</div>
+          <div class="f" data-k="dx"><small>Diagnosis (ICD-10)</small>E11.9, I10</div>
+          <div class="f" data-k="specimen"><small>Specimen · collected</small>Blood · 12/02/2026 08:40</div>
+          <div class="sig">Signature: <i>A. Example</i></div>
+          <div class="scan" aria-hidden="true"></div>
+        </div>
+        <div class="record" id="record">
+          <div class="rec-head"><span>Structured order</span><span class="rec-state" id="recState">waiting for fax…</span></div>
+          <dl>
+            <div data-k="patient"><dt>patient.name</dt><dd>Doe, Jane</dd></div>
+            <div data-k="dob"><dt>patient.dob</dt><dd>1961-03-14</dd></div>
+            <div data-k="mrn"><dt>patient.mrn</dt><dd>000-48213</dd></div>
+            <div data-k="provider"><dt>order.provider</dt><dd>A. Example, MD</dd></div>
+            <div data-k="tests"><dt>order.tests</dt><dd><span>CBC+diff</span><span>CMP</span><span>Lipid</span><span>HbA1c</span></dd></div>
+            <div data-k="dx"><dt>order.dx</dt><dd><span>E11.9</span><span>I10</span></dd></div>
+            <div data-k="specimen"><dt>specimen</dt><dd>Blood · 2026-12-02T08:40</dd></div>
+          </dl>
+          <div class="lis" id="lis"><b>→ LIS</b><span>routed to the system the lab already uses</span><i>✓</i></div>
+        </div>
+      </div>
+      <ol class="steps wrap" id="steps">
+        <li class="on"><b lang="fa">۱</b> A fax arrives</li>
+        <li><b lang="fa">۲</b> Magi reads it</li>
+        <li><b lang="fa">۳</b> Fields become data</li>
+        <li><b lang="fa">۴</b> The LIS gets it. No re-entry</li>
+      </ol>
+    </div>
+  </section>
+  <p class="wrap note">Illustrative sample. Not real patient data, and not the product’s actual UI or output format.</p>
+
+  <section class="wrap quote">
+    <figure>
+      <blockquote>“The major obstacle here, in my opinion, is the input.”</blockquote>
+      <figcaption>Ali, in <a href="writing.html#agents">Artificial Agents, Health, Life and Everything</a>, <span lang="fa">۱۳۹۶</span> / 2017. Nine years later, Magi works on the input.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap slide">
+    <figure>
+      <img src="../assets/img/fax-better-way.jpg" alt="A faxed lab order next to the words Read. Type. Check. Repeat. There's a better way.">
+      <figcaption>From “There’s a Better Way”, April 2026. <a href="writing.html">Read the post →</a></figcaption>
+    </figure>
+  </section>
+
+  <nav class="wrap next">
+    <a href="https://pubclub.health" class="next-card"><span>Next · <i lang="fa">۰۲</i></span><b>Pub Club</b><em>Cited answers to medical questions ↗</em></a>
+    <a href="index.html#now" class="next-card"><span>Back</span><b>Everything now</b><em>Magi, Pub Club, inside →</em></a>
+  </nav>
+</main>
+
+<footer class="about"><p class="colophon wrap">Concept 1 of 3 · Girih Engine · project page · the pattern behind the demo goes from raw tiling (paper) to finished stars (data) as you scroll</p></footer>
+
+<script src="../assets/js/girih.js"></script>
+<script src="../assets/js/content.js"></script>
+<script src="pattern.js"></script>
+<script src="app.js"></script>
+<script src="project.js"></script>
+</body>
+</html>
