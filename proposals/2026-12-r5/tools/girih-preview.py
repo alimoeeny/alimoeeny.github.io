@@ -7,6 +7,7 @@ low (grid-like) and a high (star) contact angle. Standard library only.
     python3 proposals/2026-12-r5/tools/girih-preview.py out.png
 """
 import math
+import os
 import struct
 import sys
 import zlib
@@ -94,17 +95,22 @@ class Img:
     def __init__(self, w, h, bg):
         self.w, self.h = w, h
         self.px = bytearray(bytes(bg) * (w * h))
+        self.clip = (0, 0, w, h)
 
     def put(self, x, y, c):
-        if 0 <= x < self.w and 0 <= y < self.h:
+        cx0, cy0, cx1, cy1 = self.clip
+        if cx0 <= x < cx1 and cy0 <= y < cy1:
             i = (y * self.w + x) * 3
             self.px[i:i + 3] = bytes(c)
 
-    def line(self, x0, y0, x1, y1, c):
+    def line(self, x0, y0, x1, y1, c, r=0):
         n = int(max(abs(x1 - x0), abs(y1 - y0)) * 2) + 1
         for k in range(n + 1):
             t = k / n
-            self.put(int(x0 + (x1 - x0) * t), int(y0 + (y1 - y0) * t), c)
+            x, y = int(x0 + (x1 - x0) * t), int(y0 + (y1 - y0) * t)
+            for dx in range(-r, r + 1):
+                for dy in range(-r, r + 1):
+                    self.put(x + dx, y + dy, c)
 
     def fill(self, pts, c, ox, oy, W, H):
         ys = [p[1] for p in pts]
@@ -124,6 +130,7 @@ class Img:
 
         def chunk(t, d):
             return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         with open(path, "wb") as f:
             f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", self.w, self.h, 8, 2, 0, 0, 0))
                     + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b""))
@@ -140,23 +147,75 @@ def main(out):
     for r, name in enumerate(names):
         for col, ang in enumerate(angles):
             ox, oy = col * cw, r * ch
-            for p in tiling(name, cw, ch, 26 if name != "4.4" else 44):
-                hs = hankins(p, ang, 0.0)
-                pts = [(x, y) for (x, y) in p["pts"]]
-                if all(-30 < x < cw + 30 and -30 < y < ch + 30 for x, y in pts):
-                    img.fill([(min(max(x, 0), cw - 1), min(max(y, 0), ch - 1)) for x, y in pts], TILES[p["role"] % 4], ox, oy, cw, ch)
-                    star = []
-                    for i in range(len(hs) // 2):
-                        h1 = hs[i * 2 + 1]
-                        star += [(h1["x"], h1["y"]), (h1["ex"], h1["ey"])]
-                    img.fill([(min(max(x, 0), cw - 1), min(max(y, 0), ch - 1)) for x, y in star], TILES[(p["role"] + 2) % 4], ox, oy, cw, ch)
-                for h in hs:
-                    x0, y0, x1, y1 = h["x"], h["y"], h["ex"], h["ey"]
-                    if all(0 <= v < cw for v in (x0, x1)) and all(0 <= v < ch for v in (y0, y1)):
-                        img.line(ox + x0, oy + y0, ox + x1, oy + y1, (245, 236, 215))
+            img.clip = (ox + 3, oy + 3, ox + cw - 3, oy + ch - 3)
+            polys = tiling(name, cw, ch, 26 if name != "4.4" else 44)
+            for p in polys:
+                p["hs"] = hankins(p, ang, 0.0)
+                img.fill(p["pts"], TILES[p["role"] % 4], ox, oy, cw, ch)
+                star = []
+                for i in range(len(p["hs"]) // 2):
+                    h1 = p["hs"][i * 2 + 1]
+                    star += [(h1["x"], h1["y"]), (h1["ex"], h1["ey"])]
+                img.fill(star, TILES[(p["role"] + 2) % 4], ox, oy, cw, ch)
+            for colr, rad in (((15, 20, 48), 2), ((245, 236, 215), 1)):
+                for p in polys:
+                    for h in p["hs"]:
+                        img.line(ox + h["x"], oy + h["y"], ox + h["ex"], oy + h["ey"], colr, rad)
     img.save(out)
     print("wrote", out)
 
 
+def archive_preview(out, angle=62):
+    """Port of archive-pattern.js: one hex per post, spiralling out from the first post."""
+    import json
+    here = os.path.dirname(os.path.abspath(__file__))
+    src = open(os.path.join(here, "..", "assets", "js", "archive.js"), encoding="utf8").read()
+    posts = json.loads(src[src.index("["):src.rindex("]") + 1])
+    dirs = [(1, 0), (1, -1), (0, -1), (-1, 0), (-1, 1), (0, 1)]
+    need, cap = 0, 1
+    while cap < len(posts):
+        need += 1
+        cap += 6 * need
+    rings = need + 1
+    coords = [(0, 0)]
+    for k in range(1, rings + 1):
+        q, r = dirs[4][0] * k, dirs[4][1] * k
+        for i in range(6):
+            for _ in range(k):
+                coords.append((q, r))
+                q, r = q + dirs[i][0], r + dirs[i][1]
+    W = H = 640
+    s = min(W / (2 * (1.5 * rings + 1.05)), H / (2 * (math.sqrt(3) * (rings + .5) + .1)))
+    img = Img(W, H, (18, 27, 77))
+    room = {"mind": TILES[0], "world": TILES[1], "life": TILES[3]}
+    cells = []
+    for i, (q, r) in enumerate(coords):
+        x, y = W / 2 + s * 1.5 * q, H / 2 + s * math.sqrt(3) * (r + q / 2)
+        p = polygon(x, y, 6, s, 0)
+        p["hs"] = hankins(p, angle, 0)
+        cells.append((p, posts[i] if i < len(posts) else None))
+    for p, post in cells:
+        if post and post["p"]:
+            img.fill(p["pts"], room[post["r"]], 0, 0, W, H)
+            star = []
+            for i in range(6):
+                h1 = p["hs"][i * 2 + 1]
+                star += [(h1["x"], h1["y"]), (h1["ex"], h1["ey"])]
+            img.fill(star, TILES[2], 0, 0, W, H)
+    for p, post in cells:
+        for h in p["hs"]:
+            if post and post["p"]:
+                img.line(h["x"], h["y"], h["ex"], h["ey"], (15, 20, 48), 2)
+    for p, post in cells:
+        c = (245, 236, 215) if post and post["p"] else (244, 201, 93) if post else (92, 84, 70)
+        for h in p["hs"]:
+            img.line(h["x"], h["y"], h["ex"], h["ey"], c, 1 if post and post["p"] else 0)
+    img.save(out)
+    print("wrote", out, len(posts), "posts")
+
+
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "girih-preview.png")
+    if len(sys.argv) > 2 and sys.argv[1] == "--archive":
+        archive_preview(sys.argv[2])
+    else:
+        main(sys.argv[1] if len(sys.argv) > 1 else "girih-preview.png")

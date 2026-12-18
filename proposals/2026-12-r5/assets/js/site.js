@@ -178,7 +178,15 @@
     }
   }
 
+  /* sticky header height, for sticky stages below it */
+  function topHeight() {
+    var top = document.querySelector('.top');
+    if (top) doc.style.setProperty('--top-h', top.offsetHeight + 'px');
+  }
+
   function init() {
+    topHeight();
+    window.addEventListener('resize', topHeight);
     showVisit();
     setNowruz(nowruzWanted(), false);
     document.querySelectorAll('[data-nowruz-toggle]').forEach(function (b) {

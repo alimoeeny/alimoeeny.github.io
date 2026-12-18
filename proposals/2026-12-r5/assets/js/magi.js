@@ -21,7 +21,8 @@
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function update() {
     var r = story.getBoundingClientRect();
-    var p = clamp(-r.top / Math.max(1, r.height - window.innerHeight));
+    var top = parseFloat(getComputedStyle(stage).top) || 0;
+    var p = clamp((top - r.top) / Math.max(1, r.height - stage.offsetHeight));
     if (reduce) p = 1;
     stage.style.setProperty('--p', p.toFixed(4));
     var step = p < 0.04 ? 0 : p < 0.24 ? 1 : p < 0.54 ? 2 : p < 0.8 ? 3 : 4;

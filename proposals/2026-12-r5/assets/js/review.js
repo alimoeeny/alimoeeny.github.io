@@ -286,7 +286,7 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid #f2a516; outli
       placeBox(hoverBox, null);
     }
     const parentBtn = h('button', { class: 'flat', type: 'button', title: 'Widen to the parent element', on: { click: () => {
-      if (target && target.parentElement && target.parentElement !== document.body && target.parentElement !== document.documentElement) { target = target.parentElement; describe(); position(); }
+      if (target && target.parentElement && target.parentElement !== document.body && target.parentElement !== document.documentElement) { target = target.parentElement; if (composer) composer.el = target; describe(); position(); }
     } } }, ['↑ Parent']);
     if (c) parentBtn.style.visibility = 'hidden';
     const save = () => {
@@ -341,23 +341,31 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid #f2a516; outli
   }
 
   /* ---------------- pins ---------------- */
-  let pinRaf = 0;
+  let pinRaf = 0, pinSig = '';
   function placePins() {
     pinRaf = 0;
-    pinsEl.textContent = '';
-    if (!on) return;
+    if (!on) { pinsEl.textContent = ''; pinSig = ''; return; }
+    const todo = [];
     comments.filter((c) => c.page === PAGE && c.status === 'open').forEach((c) => {
       const f = find(c);
       if (!f.el || isHidden(f.el)) return;
       const r = f.el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > window.innerHeight) return;
-      const x = Math.min(Math.max(r.right - 6, 16), window.innerWidth - 16);
-      const y = Math.min(Math.max(r.top + 6, 16), window.innerHeight - 16);
+      const x = Math.round(Math.min(Math.max(r.right - 6, 16), window.innerWidth - 16));
+      const y = Math.round(Math.min(Math.max(r.top + 6, 16), window.innerHeight - 16));
+      todo.push({ c, f, x, y });
+    });
+    const sig = JSON.stringify(todo.map((t) => [t.c.id, t.c.n, t.c.body, t.x, t.y, t.f.flag]));
+    if (sig !== pinSig) {
+      pinSig = sig;
+      pinsEl.textContent = '';
+      todo.forEach(({ c, f, x, y }) => {
       const pin = h('button', { class: 'pin' + (f.flag ? ' flagged' : ''), type: 'button', title: '#' + c.n + ': ' + c.body, 'aria-label': 'Comment ' + c.n,
         on: { click: (ev) => { ev.stopPropagation(); openComposer(f.el, c); } } }, [h('span', { text: String(c.n) })]);
       pin.style.left = x + 'px'; pin.style.top = y + 'px';
       pinsEl.appendChild(pin);
-    });
+      });
+    }
     if (composer && composer.position) composer.position();
     if (composer && composer.el) placeBox(selBox, composer.el, label(composer.el));
   }
@@ -549,7 +557,7 @@ button:focus-visible, textarea:focus-visible { outline: 3px solid #f2a516; outli
   function render() {
     [...chromeEl.children].forEach((n) => { if (!n.classList.contains('composer') && !n.classList.contains('modal') && !n.classList.contains('toast')) n.remove(); });
     if (!on) {
-      pinsEl.textContent = '';
+      pinsEl.textContent = ''; pinSig = '';
       if (cfg.button !== 'off') {
         chromeEl.appendChild(h('button', { class: 'fab', type: 'button', title: 'Review mode: comment on any element', 'aria-label': 'Turn on review mode', html: ICON, on: { click: () => setOn(true) } }));
       }
