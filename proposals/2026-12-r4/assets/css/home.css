@@ -49,7 +49,7 @@
 .nzp { display: none; padding-top: 56px; padding-bottom: 8px; }
 body.nowruz .nzp { display: grid; grid-template-columns: 1fr auto; gap: 18px 48px; align-items: end; }
 .nzp-head p { margin: 0; max-width: 46ch; color: var(--ink-2); }
-.nzp-title { font: 400 52px/1 var(--fa) !important; color: var(--leaf); margin: 0 0 10px !important; }
+.nzp-head .nzp-title { font: 400 52px/1 var(--fa); color: var(--leaf); margin: 0 0 10px; }
 .cd { display: flex; gap: 6px; }
 .cd div { min-width: 92px; padding: 12px 10px 10px; background: var(--paper); border: 1px solid var(--rule); text-align: center; display: grid; }
 .cd b { font: 700 40px/1 var(--fa-text); color: var(--ink); }
@@ -161,7 +161,7 @@ a:hover .oct img, a:focus-visible .oct img { transform: rotate(-45deg); transiti
   .now-list i { font-style: normal; color: var(--muted); }
 
   body.nowruz .nzp { grid-template-columns: 1fr; padding-top: 40px; }
-  .nzp-title { font-size: 40px !important; }
+  .nzp-head .nzp-title { font-size: 40px; }
   .cd div { min-width: 0; flex: 1; padding: 10px 4px 8px; } .cd b { font-size: 28px; }
   .haftsin { grid-template-columns: repeat(4, 1fr); gap: 14px 8px; }
   .haftsin b { font-size: 24px; } .haftsin i { font-size: 13px; }

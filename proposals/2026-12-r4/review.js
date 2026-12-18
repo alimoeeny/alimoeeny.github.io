@@ -74,11 +74,20 @@
   const ago = t => { const s = (Date.now() - t) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' h ago'; return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); };
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
+  const INLINE = /^(a|abbr|b|bdi|bdo|cite|code|data|dfn|em|i|kbd|mark|q|s|samp|small|span|strong|sub|sup|time|u|var|wbr)$/i;
   function textOf(el) {
     if (!el) return '';
     if (el.localName === 'img') return el.alt ? '[image: ' + el.alt + ']' : '[image: ' + (el.getAttribute('src') || '').split('/').pop() + ']';
     if (el.localName === 'svg' || el.localName === 'canvas') return '[' + el.localName + (el.getAttribute('aria-label') ? ': ' + el.getAttribute('aria-label') : '') + ']';
-    const t = norm(el.textContent);            // textContent, not innerText: immune to CSS (text-transform, display)
+    // textContent rather than innerText (immune to CSS such as text-transform), with a space wherever
+    // the text crosses into another block, so "<h2>Writing</h2><a>All</a>" reads "Writing All"
+    let t = '', last = null;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.parentElement && /^(script|style|template|noscript)$/i.test(n.parentElement.localName)) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      let b = n.parentElement; while (b && b !== el && INLINE.test(b.localName)) b = b.parentElement;
+      t += (last && b !== last ? ' ' : '') + n.data; last = b;
+    }
+    t = norm(t);
     return t || norm(el.getAttribute('aria-label') || el.getAttribute('title') || el.getAttribute('alt'));
   }
   const snap = el => { const t = textOf(el); return t.length > 160 ? t.slice(0, 157) + '…' : t; };

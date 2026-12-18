@@ -113,7 +113,7 @@
 
   // ------------------------------------------------------------ Nowruz: countdown chip, mode, sabzeh
   const nz = Girih.nextNowruz();
-  const days = Math.ceil((nz.at - new Date()) / 864e5);
+  const days = Math.floor((nz.at - new Date()) / 864e5);   // same as the countdown's day count
   $$('[data-nz-days]').forEach(el => { el.textContent = fa(days); });
   $$('[data-nz-year]').forEach(el => { el.textContent = fa(nz.year); });
   $$('[data-nz-local]').forEach(el => {
