@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Moeeny · software that reads for medicine</title>
+<meta name="description" content="Ali Moeeny, MD PhD, grew up in Iran and builds software that reads for medicine: lab faxes at Magi, research papers at Pub Club.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Lalezar&amp;family=Noto+Nastaliq+Urdu:wght@700&amp;family=Unbounded:wght@600;900&amp;family=Vazirmatn:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/r5.css">
+<link rel="stylesheet" href="assets/css/home.css">
+<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 5 feedback" data-ignore-params="review,seed,nowruz"></script>
+</head>
+<body class="page-home">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-review-id="header">
+  <a class="brand" href="index.html" aria-label="Ali Moeeny, home">
+    <span class="brand-en">Ali Moeeny</span>
+    <span class="brand-fa" lang="fa">علی معینی</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="writing.html">Writing</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-tools">
+    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip"><span aria-hidden="true">🌱</span> <span data-nowruz-label>Nowruz</span></button>
+    <button class="chip visit-chip" type="button" data-reroll data-review-id="visit-chip" aria-label="New pattern for this visit"><span class="visit-word">Pattern</span> № <span data-visit-n lang="fa">—</span> <span aria-hidden="true">↻</span></button>
+  </div>
+</header>
+<div class="frieze" aria-hidden="true"><canvas data-girih="frieze"></canvas></div>
+
+<main id="main">
+
+  <!-- 1. Hero: the arcade (Kashi) over the live pattern (Girih) -->
+  <section class="hero" id="work" data-review-id="hero" data-star-cursor>
+    <canvas class="hero-girih" aria-label="A Persian star pattern, generated for this visit. It glows under the cursor and ripples when clicked." role="img"></canvas>
+    <div class="hero-grid wrap">
+      <div class="hero-copy">
+        <p class="kicker hero-kicker" data-review-id="hero-kicker">MD · PhD · builder</p>
+        <h1 class="poster hero-title" data-review-id="hero-title">Software that <em>reads</em> for medicine.</h1>
+        <p class="lede hero-lede" data-review-id="hero-lede">I'm Ali Moeeny. I grew up in Iran, trained in medicine and neuroscience, and now build tools that read medicine's paperwork so people don't have to: <a href="magi.html">lab faxes at Magi</a>, <a href="pubclub.html">research papers at Pub Club</a>.</p>
+        <p class="hero-fa fa-gold" lang="fa" dir="rtl" data-review-id="hero-fa">نرم‌افزاری که برای پزشکی می‌خواند</p>
+      </div>
+
+      <div class="arcade" role="list" data-review-id="arcade">
+        <a class="arch arch-magi" role="listitem" href="magi.html" data-accent="#7fd6cf" data-tiling="4.8.8" data-review-id="arch-magi">
+          <span class="arch-shape"><span class="af"><span class="ab"><span class="ai"><canvas aria-hidden="true"></canvas><span class="arch-glyph" aria-hidden="true">✶</span></span></span></span><span class="sabzeh" aria-hidden="true"></span></span>
+          <span class="arch-plate">
+            <span class="pill">Building · HappyPathology</span>
+            <span class="arch-title poster">Magi</span>
+            <span class="arch-line">Lab faxes in. Clean, structured orders out.</span>
+          </span>
+        </a>
+        <a class="arch arch-pub" role="listitem" href="pubclub.html" data-accent="#f4c95d" data-tiling="4.6.12" data-review-id="arch-pubclub">
+          <span class="arch-shape"><span class="af"><span class="ab"><span class="ai"><canvas aria-hidden="true"></canvas><span class="arch-glyph" aria-hidden="true">❋</span></span></span></span><span class="sabzeh" aria-hidden="true"></span></span>
+          <span class="arch-plate">
+            <span class="pill">Live</span>
+            <span class="arch-title poster">Pub Club</span>
+            <span class="arch-line">Ask the literature. Get answers that cite their papers.</span>
+          </span>
+        </a>
+        <div class="arch arch-inside" role="listitem" data-accent="#f08aa5" data-review-id="arch-inside">
+          <button class="arch-shape door-btn" type="button" aria-label="inside: the door is shut for now. Knock?">
+            <span class="af"><span class="ab"><span class="ai door-ai">
+              <span class="door-glow" aria-hidden="true"></span>
+              <span class="door" aria-hidden="true"><span class="leaf l"></span><span class="leaf r"></span><span class="knocker"></span></span>
+            </span></span></span>
+            <span class="sabzeh" aria-hidden="true"></span>
+          </button>
+          <span class="arch-plate">
+            <span class="pill">Soon</span>
+            <span class="arch-title poster">inside</span>
+            <span class="arch-line" data-door-line>A small game. The door is shut for now.</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <p class="hero-hint wrap" aria-hidden="true">Move, click, scroll: the pattern is new each visit · № <span data-visit-n lang="fa"></span></p>
+  </section>
+
+  <!-- 2. Ticker (Kashi poster) -->
+  <div class="ticker" aria-hidden="true" data-review-id="ticker">
+    <div class="ticker-track">
+      <span>Lab faxes → structured data</span><span>Research papers → cited answers</span><span lang="fa">خوش آمدید</span><span>Grew up in Iran</span><span>Physician · neuroscientist</span><span>Writing since 2015</span>
+      <span>Lab faxes → structured data</span><span>Research papers → cited answers</span><span lang="fa">خوش آمدید</span><span>Grew up in Iran</span><span>Physician · neuroscientist</span><span>Writing since 2015</span>
+    </div>
+  </div>
+
+  <!-- 3. Now: what each project is, poster style -->
+  <section class="band now" data-review-id="now">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="kicker">Now</p><h2>Two products, one habit.</h2></div>
+        <p class="lede">Medicine runs on documents nobody has time to read. Both products start there.</p>
+      </div>
+      <div class="now-grid">
+        <a class="tile-card now-card now-magi" href="magi.html" data-reveal data-review-id="now-magi">
+          <span class="now-num" lang="fa">۱</span>
+          <h3 class="poster">Magi</h3>
+          <p>Most clinical labs still take orders by fax. Someone reads it, someone types it, someone checks it. Magi reads the fax and hands the lab a clean, structured order.</p>
+          <span class="link-arrow">Watch a fax become data</span>
+        </a>
+        <a class="tile-card now-card now-pub" href="pubclub.html" data-reveal data-review-id="now-pubclub">
+          <span class="now-num" lang="fa">۲</span>
+          <h3 class="poster">Pub Club</h3>
+          <p>A reading room for clinical questions. Ask in plain words; get an answer built from the papers, with every claim pinned to its source.</p>
+          <span class="link-arrow">See the citation wall</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Writing: the archive as one pattern (Girih) -->
+  <section class="band dark from-archive" data-review-id="archive-teaser">
+    <div class="wrap archive-teaser">
+      <div class="at-pattern" data-star-cursor>
+        <canvas class="archive-canvas" data-archive="mini" role="img" aria-label="Every post since 2015 drawn as one star pattern. The fifteen picks are glazed."></canvas>
+      </div>
+      <div class="at-copy">
+        <p class="kicker">Writing, 2015 →</p>
+        <h2 class="poster at-title">Every post is a star. <span>The picks are glazed.</span></h2>
+        <p class="lede">Short essays on the brain, choosing, and moving between two parts of the world. <span data-archive-count>Fifty-odd</span> posts, fifteen worth keeping.</p>
+        <ul class="at-picks" data-archive-picks></ul>
+        <a class="btn" href="writing.html">Walk the archive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Also made (copy from the project-page drafts, #89) -->
+  <section class="band also" data-review-id="also">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="kicker">Also made</p><h2>Side doors.</h2></div>
+        <span class="draft-flag">Draft copy · from #89</span>
+      </div>
+      <div class="also-grid">
+        <a class="tile-card also-card" href="https://stringbeanradio.com" data-reveal data-review-id="also-stringbean">
+          <span class="also-tile t1" aria-hidden="true"></span>
+          <h3 class="poster">StringBean Radio</h3>
+          <p>Follow people, not podcasts: every episode where someone you like hosts or appears as a guest.</p>
+          <span class="pill">stringbeanradio.com</span>
+        </a>
+        <a class="tile-card also-card" href="https://github.com/alimoeeny/obsidian-dropbox-photo-grid" data-reveal data-review-id="also-obsidian">
+          <span class="also-tile t2" aria-hidden="true"></span>
+          <h3 class="poster">Dropbox Photo Grid</h3>
+          <p>An Obsidian plugin that lays out Dropbox photos as a grid inside your notes.</p>
+          <span class="pill">GitHub</span>
+        </a>
+        <div class="tile-card also-card also-more" data-reveal data-review-id="also-more">
+          <span class="also-tile t3" aria-hidden="true"></span>
+          <h3 class="poster">Photos &amp; films</h3>
+          <p>Photographs and a running film diary. They move here when the site does.</p>
+          <span class="pill"><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. About strip with the headshot slot -->
+  <section class="band saffron about-strip" data-review-id="about-strip">
+    <div class="wrap about-strip-in">
+      <a class="portrait-slot portrait-sm" href="about.html" data-review-id="portrait-home">
+        <span class="arch-shape"><span class="af"><span class="ab"><span class="ai portrait-ai">
+          <canvas class="portrait-girih" aria-hidden="true"></canvas>
+          <svg class="portrait-silhouette" viewBox="0 0 100 140" aria-hidden="true"><path d="M50 40c11 0 19 9 19 21s-8 22-19 22-19-10-19-22 8-21 19-21Zm-36 100c2-26 17-41 36-41s34 15 36 41Z"/></svg>
+          <img src="assets/img/ali-2026.jpg" alt="Ali Moeeny" onerror="this.remove()" onload="this.closest('.portrait-slot').classList.add('has-photo')">
+          <span class="portrait-label">New photo coming</span>
+        </span></span></span></span>
+      </a>
+      <div>
+        <p class="kicker">About</p>
+        <p class="about-strip-quote poster">Born in one part of the world, working in another. <span>Building where medicine meets reading.</span></p>
+        <a class="link-arrow" href="about.html">More about Ali</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Nowruz (Kashi seasonal mode) -->
+  <section class="band ink nowruz-band" data-review-id="nowruz">
+    <div class="wrap nowruz-in">
+      <div>
+        <p class="kicker">Nowruz <span lang="fa" data-cd-year-fa></span></p>
+        <h2 class="poster nowruz-title">Spring arrives at a precise second.</h2>
+        <p class="lede">The Persian new year begins at the March equinox, Sal-e Tahvil. The site counts down to it in your time zone and turns green for the thirteen days after.</p>
+        <button class="btn" type="button" data-nowruz-toggle aria-pressed="false">Try Nowruz mode</button>
+      </div>
+      <div class="countdown" data-countdown data-review-id="countdown">
+        <div class="cd-cell"><span data-cd="d">--</span><small>days</small></div>
+        <div class="cd-cell"><span data-cd="h">--</span><small>hours</small></div>
+        <div class="cd-cell"><span data-cd="m">--</span><small>min</small></div>
+        <div class="cd-cell"><span data-cd="s">--</span><small>sec</small></div>
+        <p class="cd-when">Sal-e Tahvil <span lang="fa" data-cd="year"></span>: <span data-cd="local"></span> your time</p>
+      </div>
+      <ul class="haft-sin" aria-label="The haft-sin table" data-review-id="haft-sin">
+        <li><span aria-hidden="true">🌱</span><b lang="fa">سبزه</b>sabzeh</li>
+        <li><span aria-hidden="true">🍎</span><b lang="fa">سیب</b>sib</li>
+        <li><span aria-hidden="true">🧄</span><b lang="fa">سیر</b>sir</li>
+        <li><span aria-hidden="true">🪙</span><b lang="fa">سکه</b>sekkeh</li>
+        <li><span aria-hidden="true">🍶</span><b lang="fa">سرکه</b>serkeh</li>
+        <li><span aria-hidden="true">🌰</span><b lang="fa">سنجد</b>senjed</li>
+        <li><span aria-hidden="true">🌿</span><b lang="fa">سماق</b>somaq</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-review-id="footer">
+  <canvas class="foot-girih" data-girih="footer" aria-hidden="true"></canvas>
+  <div class="foot-in wrap">
+    <p class="foot-big">Salaam. <span class="fa-gold" lang="fa">سلام</span></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://mastodon.social/@alimoeeny">Mastodon</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+    </ul>
+    <p class="foot-meta"><span>Today: <span lang="fa" data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span lang="fa" data-visit-n></span>, move across this footer to turn it</span><span>Round 5 proposal · not live</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/archive.js"></script>
+<script src="assets/js/archive-pattern.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>
