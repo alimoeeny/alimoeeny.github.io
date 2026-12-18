@@ -9,7 +9,7 @@ const recentPosts = getRecentPosts(3);
 const recentMovies = await getRecentMovies(3);
 ---
 
-<Layout>
+<Layout title="Ali Moeeny MD PhD | Personal Website" description="Personal website of Ali Moeeny MD PhD: photos, posts and movies.">
 	<div class="home-container">
 		<!-- Currently Working On Section -->
 		<section class="section featured-section">
@@ -616,7 +616,7 @@ const recentMovies = await getRecentMovies(3);
 	}
 
 	/* Responsive Adjustments */
-	@media (max-width: 1024px) {
+	@media (max-width: 768px) {
 		.home-container {
 			padding-right: 0;
 		}

@@ -1,3 +1,15 @@
+---
+const {
+	title = 'Ali Moeeny MD PhD | Personal Website',
+	description = 'Personal website of Ali Moeeny MD PhD: photos, posts and movies.',
+	image = '/favicon.png',
+	type = 'website',
+	noindex = false,
+} = Astro.props;
+const site = Astro.site ?? new URL('https://ali.moeeny.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -7,20 +19,32 @@
 		<link rel="icon" href="/favicon.png" type="image/png" />
 		<link rel="apple-touch-icon" href="/favicon.png" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Ali Moeeny MD PhD | Personal Website</title>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content="Ali Moeeny MD PhD" />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary" />
+		<link rel="alternate" type="application/rss+xml" title="Ali Moeeny MD PhD - Posts" href="/rss.xml" />
 	</head>
 	<body>
+		<a class="skip-link" href="#main-content">Skip to content</a>
 		<div class="container">
-			<main>
+			<main id="main-content">
 				<slot />
 			</main>
-			<aside class="sidebar">
+			<aside class="sidebar" aria-label="Site navigation and links">
 				<div class="sidebar-content">
 					<div class="sidebar-top">
 						<div class="logo">
 							<a href="/">Ali Moeeny MD PhD</a>
 						</div>
-						<nav class="nav-links">
+						<nav class="nav-links" aria-label="Main">
 							<a href="/">Home</a>
 							<a href="/photos">Photos</a>
 							<a href="/posts">Posts</a>
@@ -80,6 +104,21 @@
 		color: var(--text-color);
 		background-color: var(--background-color);
 		line-height: 1.6;
+	}
+
+	.skip-link {
+		position: absolute;
+		left: 0.5rem;
+		top: -4rem;
+		z-index: 200;
+		padding: 0.5rem 1rem;
+		background: var(--color-white);
+		color: var(--color-black);
+		border: 2px solid var(--color-black);
+	}
+
+	.skip-link:focus {
+		top: 0.5rem;
 	}
 
 	.container {

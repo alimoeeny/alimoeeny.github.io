@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import { posts } from '../data/posts.js';
 ---
 
-<Layout>
+<Layout title="Blog | Ali Moeeny MD PhD" description="Posts and writing by Ali Moeeny MD PhD.">
 	<div class="posts-container">
 		<header class="page-header">
 			<h1>Blog</h1>
@@ -130,7 +130,7 @@ import { posts } from '../data/posts.js';
 	}
 
 	/* Responsive Adjustments */
-	@media (max-width: 1024px) {
+	@media (max-width: 768px) {
 		.posts-container {
 			padding-right: 0;
 		}

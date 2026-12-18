@@ -1,10 +1,12 @@
 ---
 import Layout from './Layout.astro';
+import { posts } from '../data/posts.js';
 
 const { frontmatter } = Astro.props;
+const post = posts.find((p) => p.title === frontmatter.title);
 ---
 
-<Layout>
+<Layout title={`${frontmatter.title} | Ali Moeeny MD PhD`} description={frontmatter.description ?? post?.excerpt ?? frontmatter.title} type="article">
 	<div class="post-container">
 		<article class="post-content">
 			<header class="post-header">
@@ -181,7 +183,7 @@ const { frontmatter } = Astro.props;
 	}
 
 	/* Responsive Adjustments */
-	@media (max-width: 1024px) {
+	@media (max-width: 768px) {
 		.post-container {
 			padding-right: 0;
 		}
