@@ -11,6 +11,14 @@ back to round 5 itself:
 See exactly what changed: `tools/diff-vs-r5.sh` (summary) or `tools/diff-vs-r5.sh --full`, or
 `git diff 1dfb0d5 HEAD -- proposals/2026-12-r7`.
 
+**Diff vs round 5** (edits commit `9a6a0e5`): 24 files touched, +567 / −129 lines. New files: `arch.js`
+(+184), `arches.html` (+117), `arches.css` (+20), `tools/diff-vs-r5.sh` (+18). This file +57 (round 5's
+notes kept below). Edited: `r5.css` +42/−14 (header, nav, calli-slot, footer), `index.html` +30/−26,
+`home.js` +13/−1, `magi.html` +13/−12, `pubclub.html` +12/−11, `essay.html` +11/−13, `about.html` +11/−9,
+`writing.html` +10/−8, `404.html` +7/−7, `magi.css` +7/−5, `writing.js` −6, `site.js` +5/−4, `home.css`
++4/−3, `essay.css` +1/−4, `writing.css` +1/−2, and one line each in `about.css`, `lost.css`,
+`pubclub.css`, `essay.js`. Most HTML lines are the shared header/footer (same 4–6 lines on each page).
+
 ## Each #110 item → what changed
 
 | # | Ali said | Round 7 edit (where) |
