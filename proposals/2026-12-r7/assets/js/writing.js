@@ -43,17 +43,11 @@
   Object.keys(byYear).sort().forEach(function (y) {
     var box = el('div', 'year');
     var h = el('h3', null, y);
-    var fy = el('small');
-    fy.setAttribute('lang', 'fa');
-    var persianYear = (R5.persianDate(new Date(y + '-07-01T12:00:00'), { year: 'numeric' }) || '').replace(/\s*ه\.ش\.?/, '');
-    fy.textContent = persianYear;
-    h.appendChild(fy);
     box.appendChild(h);
     var ul = el('ul');
     byYear[y].forEach(function (p) {
       var li = el('li');
       li.id = p.s;
-      if (/[\u0600-\u06FF]/.test(p.t)) li.setAttribute('dir', 'rtl');
       var t = el('time', null, p.d.slice(5).replace('-', '/'));
       t.setAttribute('datetime', p.d);
       li.appendChild(t);

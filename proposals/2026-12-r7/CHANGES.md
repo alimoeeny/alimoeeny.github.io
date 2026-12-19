@@ -1,3 +1,60 @@
+# Round 7: round 5 exactly, plus only Ali's #110 changes
+
+Closes #113. Round 6 (#112) was rebuilt from descriptions and lost round 5's richness. Round 7 goes
+back to round 5 itself:
+
+1. **Commit 1** (`1dfb0d5`) is a plain copy of `proposals/2026-12-r5` → `proposals/2026-12-r7`, no edits.
+2. **The next commit** applies only the items below, as small targeted edits. Everything else is
+   byte-for-byte round 5: stylesheets, the girih engine (`girih.js` is untouched), animations,
+   fonts (only the Nastaliq family is dropped from the Google Fonts URL), per-page CSS.
+
+See exactly what changed: `tools/diff-vs-r5.sh` (summary) or `tools/diff-vs-r5.sh --full`, or
+`git diff 1dfb0d5 HEAD -- proposals/2026-12-r7`.
+
+## Each #110 item → what changed
+
+| # | Ali said | Round 7 edit (where) |
+|---|---|---|
+| 5 | Add MD, PhD; remove the calligraphic name | Header is **"Ali Moeeny, MD, PhD"** on every page: the Lalezar wordmark, then "MD, PhD" in the kicker face (`.brand-cred`). The Nastaliq name (`.brand-fa`) is gone. (`*.html` header, `r5.css`) |
+| 6 | Work / Writing / About tabs don't fit: font vs dark box, highlight doesn't work | Port of round 6's nav idea onto round 5's bone header: tabs stay in **Lalezar, the title face**; **no boxes or fills** (the ink square and hover box are gone, also on mobile). Hover draws a turquoise strapwork rule (two lines) out from the centre; the current page gets the full rule, a small eight-point star above it, and cobalt text. (`r5.css` nav block only) |
+| 8 | magi.html captions hard to read | Captions now sit on a **solid ink panel** (bone edge + turquoise offset shadow, the `does-card` look) instead of floating over the pattern; **18px / 1.5** (was 16px / 1.4); inactive steps at **.72 opacity of bone on ink (~8:1)** instead of .32. Column 280 → 320px. Same low-contrast class fixed locally: the fax's "Illustrative" note (10px/.7 → 11px/.88) and the landing hero hint (11px/.6 → 12px/.82). Nothing else restyled. (`magi.css`, `home.css`) |
+| 9 | Loves the arch; try other shapes | **`?arch=`** on any page (remembered for the visit) + **`arches.html`** (seven outlines, dark and light, "Use this shape"). `arch.js` is ported from round 6. **Default `pointed` = round 5's own CSS mask, untouched**: the script changes nothing unless another shape is chosen; then it swaps each layer's mask for a pixel-exact clip-path so frame, band and girih stay concentric. Round 6's draw-in outline was *not* ported, so the default look is unchanged. Link: landing footer → "Arch shapes". |
+| 11 | Hero style good, content not right | Round 6's **option B**: "Medicine, minds *and* machines." + its sub-line. Round 5's hero styling, field and arcade are unchanged (the `em` keeps round 5's saffron + pomegranate underline). The `[Ali writes: short bio]` slot stays below the sub-line. |
+| 12 | No Farsi mixed in; Nastaliq unacceptable | Removed: header Nastaliq name, hero Persian line, ticker "خوش آمدید", footer سلام, About-title Nastaliq name, 404 "۴۰۴", Persian years in the Writing year list, the essay's Persian date, colloquial-Persian line and Nastaliq poster overlay, all `lang="fa"` / `dir="rtl"` bits and `--f-nastaliq` / `.fa-gold`. The girih, tile and arch artwork is untouched. Quiet **`.calli-slot` frames** (double hairline, gold star corners; label on hover) where calligraphy from #102 can go: landing hero, under the Writing title, About title, 404 card. |
+| 13 | Ticker content out of place | Round 6's mix, round 5's saffron poster ticker: Now · Magi, Now · Pub Club, latest essay (read from the post list), Soon · inside, post count, StringBean Radio, the Obsidian plugin, **days to Nowruz** (live). "Grew up in Iran" left the ticker; it stays on About. (`index.html`, `home.js`) |
+| 14 | Style good, slogan not ideal | "Two products, one habit." → **"Less typing, more medicine."** with round 5's own **Draft** flag next to it. Other options: "Paper in, answers out." · "Read the evidence. Skip the re-typing." · "Built for the people who read the fine print." · "Two products, one aim: give clinicians their time back." |
+| 17 | "Salaam" / سلام out of place; links good | Footer big line is now **"Ali Moeeny, MD, PhD"** (same poster size; credentials in the kicker face). Social links unchanged. |
+| — | Persian numerals → Latin | Pattern №, Now cards (1, 2), Magi captions (1–4), Pub Club steps (1–3), Nowruz year, essay post count. The "Today" footer date is still the Persian calendar, but in Latin script and digits (`en-u-ca-persian-nu-latn`). The big decorative numerals moved from Vazirmatn to the round 5 tech face (Unbounded). |
+
+**Untouched (loved: #2, #3, #4, #7, #10, #15, #16):** Magi hero pattern and its pointer reaction,
+the title face and turquoise, the khaki/gold, the frieze, the Pub Club arch girih, the archive
+pattern and post links, the Nowruz countdown. The only edits near them: Nowruz kicker/year digits
+are Latin, and the haft-sin tiles show the transliterated name + English (`sabzeh` · sprouts)
+instead of the Persian word.
+
+**Kept as asked:** `[Ali writes]` slots for the bio and About text; "grew up in Iran" (About);
+review mode on every page (feedback now titled "Website round 7 feedback").
+
+## Judgement calls, for Ali to confirm
+
+- **The 2017 essay quotes an Arabic saying**, and the original post has the Arabic and a colloquial
+  Persian line. The Persian line is removed; the **Arabic original stays** (in Amiri, not Nastaliq)
+  because it is the subject of the post. Say if it should go too.
+- **One real post title is in Persian** ("Isfahan Tehran Shiraz", 2015). It stays as data in the
+  archive (shown on hover / in the year list) without RTL styling. Say if you want it transliterated.
+- `girih.js` still contains its unused `Girih.fa()` digit helper; left alone so the engine is
+  byte-identical to round 5.
+- `README.md` and `PR.md` are round 5's, unchanged; this file is the round 7 description.
+
+## Not run
+
+No browser or Node in the sandbox, so no screenshots or Playwright runs. Run here:
+`tools/check-pages.py` (all 8 pages OK) and `tools/jscheck.py` (all JS OK).
+
+---
+
+# Round 5 notes (the base, unchanged below)
+
 # Round 5: what changed, and who leads where
 
 > **PR #94 description lives here** (the worker sandbox could open the PR but not edit its body).

@@ -62,7 +62,7 @@
 /* how */
 .how-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
 .how-steps h3 { font-size: 54px; margin: 4px 0; color: var(--cobalt); }
-.how-n { font: 700 54px/1 var(--f-fa); color: var(--pom); }
+.how-n { font: 900 54px/1 var(--f-tech); color: var(--pom); }
 
 @media (max-width: 1080px) {
   .pub-hero-grid { grid-template-columns: 1fr; }

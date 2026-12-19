@@ -8,7 +8,7 @@
 .slot-spec { margin-top: 22px; font: 600 11px/1.5 var(--f-tech); letter-spacing: .04em; color: rgba(245, 236, 215, .7); max-width: 400px; }
 .slot-spec code { font: 600 11px/1 ui-monospace, Menlo, monospace; background: rgba(245, 236, 215, .12); padding: 2px 5px; }
 .a-title { font-size: clamp(64px, 8vw, 128px); margin: 14px 0 6px; }
-.a-title .fa-gold { display: block; font-size: .42em; line-height: 2.1; }
+.a-calli { width: min(300px, 100%); margin: 14px 0 22px; }
 .a-creds { font: 700 14px/1 var(--f-tech); letter-spacing: .12em; text-transform: uppercase; color: var(--saffron); margin: 0 0 20px; }
 .a-text { margin-top: 26px; max-width: 40rem; font-size: 19px; line-height: 1.65; }
 .a-text a { color: var(--bone); text-decoration-color: var(--saffron); text-decoration-thickness: 3px; text-underline-offset: 4px; }

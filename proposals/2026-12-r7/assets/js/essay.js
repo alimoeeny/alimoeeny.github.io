@@ -48,5 +48,5 @@
   });
 
   var c = document.querySelector('[data-archive-count]');
-  if (c && window.ARCHIVE) c.textContent = G.fa(window.ARCHIVE.length) + ' posts';
+  if (c && window.ARCHIVE) c.textContent = window.ARCHIVE.length + ' posts';
 })();

@@ -105,5 +105,17 @@
   if (pg) G.mount(pg, { mode: 'tile', seed: visitN + 404, tiling: '4.6.12', scale: 12, strap: 1.8, glowRadius: 90 });
 
   var yfa = document.querySelector('[data-cd-year-fa]');
-  if (yfa && R5.nextTahvil) { var nt = R5.nextTahvil(Date.now()); if (nt) yfa.textContent = G.fa(nt.y); }
+  if (yfa && R5.nextTahvil) { var nt = R5.nextTahvil(Date.now()); if (nt) yfa.textContent = nt.y; }
+
+  /* ticker (#13): live items read from the post list and the Nowruz clock */
+  var newest = posts.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; })[0];
+  document.querySelectorAll('.ticker [data-live]').forEach(function (el) {
+    var k = el.getAttribute('data-live');
+    if (k === 'latest' && newest) el.textContent = 'Latest essay: ' + newest.t;
+    if (k === 'count' && posts.length) el.textContent = posts.length + ' posts since ' + posts[0].d.slice(0, 4);
+    if (k === 'nowruz' && R5.nextTahvil) {
+      var t = R5.nextTahvil(Date.now());
+      if (t) { var days = Math.ceil((t.t - Date.now()) / 864e5); el.textContent = days <= 1 ? 'Nowruz tomorrow' : days + ' days to Nowruz'; }
+    }
+  });
 })();

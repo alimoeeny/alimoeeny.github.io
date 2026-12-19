@@ -88,10 +88,10 @@
       var map = { d: p.d, h: pad(p.h), m: pad(p.m), s: pad(p.s) };
       Object.keys(map).forEach(function (k) {
         var t = el.querySelector('[data-cd="' + k + '"]');
-        if (t) t.textContent = el.hasAttribute('data-fa') ? G.fa(map[k]) : map[k];
+        if (t) t.textContent = map[k];
       });
       var y = el.querySelector('[data-cd="year"]');
-      if (y) y.textContent = G.fa(nt.y);
+      if (y) y.textContent = nt.y;
       var when = el.querySelector('[data-cd="local"]');
       if (when && !when.textContent) {
         when.textContent = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' }).format(new Date(nt.t));
@@ -102,7 +102,8 @@
   /* ---------- dates & clocks ---------- */
   function persianDate(d, opts) {
     try {
-      return new Intl.DateTimeFormat('fa-IR-u-ca-persian', opts || { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+      // Persian calendar, Latin script and digits (r7, #12)
+      return new Intl.DateTimeFormat('en-u-ca-persian-nu-latn', opts || { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
     } catch (e) { return ''; }
   }
   R5.persianDate = persianDate;
@@ -122,7 +123,7 @@
   /* ---------- visit № ---------- */
   function showVisit() {
     var v = G.visit();
-    document.querySelectorAll('[data-visit-n]').forEach(function (el) { el.textContent = v.fa; el.setAttribute('title', 'Pattern № ' + v.n + ' (add ?seed=' + v.n + ' to keep it)'); });
+    document.querySelectorAll('[data-visit-n]').forEach(function (el) { el.textContent = v.n; el.setAttribute('title', 'Pattern № ' + v.n + ' (add ?seed=' + v.n + ' to keep it)'); });
   }
 
   /* ---------- star cursor ---------- */

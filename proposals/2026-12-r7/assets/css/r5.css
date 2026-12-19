@@ -46,7 +46,6 @@
   --f-poster: 'Lalezar', 'Bricolage Grotesque', Impact, 'Arial Narrow', sans-serif;
   --f-body: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-tech: 'Unbounded', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --f-nastaliq: 'Noto Nastaliq Urdu', 'Vazirmatn', 'Tahoma', serif;
   --f-fa: 'Vazirmatn', 'Tahoma', sans-serif;
   --f-ar: 'Amiri', 'Times New Roman', serif;
 
@@ -105,7 +104,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .kicker::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
 .lede { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; max-width: 38ch; }
-.fa-gold { font-family: var(--f-nastaliq); color: var(--gold); line-height: 1.9; }
+/* calligraphy slot (#12, #102): empty on purpose; a pre-rendered SVG drops in later. No live Nastaliq. */
+.calli-slot {
+  position: relative; display: block; margin: 0; min-height: 64px; min-width: 160px;
+  border: 1px solid rgba(216, 169, 59, .55); outline: 1px solid rgba(216, 169, 59, .55); outline-offset: 4px;
+  background: radial-gradient(circle at 50% 50%, rgba(216, 169, 59, .12), transparent 60%);
+}
+.calli-slot::before, .calli-slot::after {
+  content: ""; position: absolute; width: 10px; height: 10px; background: var(--gold); opacity: .8;
+  clip-path: polygon(50% 0, 61% 21%, 85% 15%, 79% 39%, 100% 50%, 79% 61%, 85% 85%, 61% 79%, 50% 100%, 39% 79%, 15% 85%, 21% 61%, 0 50%, 21% 39%, 15% 15%, 39% 21%);
+}
+.calli-slot::before { left: -9px; top: -9px; }
+.calli-slot::after { right: -9px; bottom: -9px; }
+.calli-slot img, .calli-slot svg { width: 100%; height: auto; }
+.calli-slot .calli-label { position: absolute; right: 8px; bottom: 6px; font: 600 10px/1 var(--f-tech); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); opacity: 0; }
+.calli-slot:hover .calli-label { opacity: 1; }
 .draft-flag {
   display: inline-flex; align-items: center; gap: .45em;
   font: 700 11px/1 var(--f-tech); letter-spacing: .12em; text-transform: uppercase;
@@ -162,25 +175,40 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .brand { display: inline-flex; align-items: baseline; gap: 12px; text-decoration: none; }
 .brand-en { font: 400 30px/1 var(--f-poster); letter-spacing: .01em; }
-.brand-fa { font: 700 20px/1 var(--f-nastaliq); color: var(--gold); transform: translateY(4px); }
+.brand-cred { font: 700 13px/1 var(--f-tech); letter-spacing: .12em; color: var(--pom); }
+/* nav (#6): same poster face as the titles, no boxes; a turquoise strapwork rule
+   (two lines) draws out from the centre on hover; the current page keeps the full
+   rule plus a small eight-point star above it. */
 .nav { display: flex; gap: 6px; justify-self: center; }
 .nav a {
-  font: 400 21px/1 var(--f-poster); text-decoration: none; padding: 9px 14px 6px;
-  border: 2px solid transparent; transition: background-color .15s, border-color .15s;
+  position: relative; font: 400 21px/1 var(--f-poster); text-decoration: none; padding: 11px 14px 12px;
+  color: var(--ink); transition: color .15s;
 }
-.nav a:hover { border-color: var(--ink); background: var(--clay); }
-.nav a[aria-current="page"] { background: var(--ink); color: var(--bone); }
+.nav a::after {
+  content: ""; position: absolute; left: 50%; right: 50%; bottom: 2px; height: 5px;
+  border-top: 2px solid var(--turq); border-bottom: 2px solid var(--turq);
+  transition: left .25s ease, right .25s ease;
+}
+.nav a:hover { color: var(--cobalt); }
+.nav a:hover::after { left: 24%; right: 24%; }
+.nav a[aria-current="page"] { color: var(--cobalt); }
+.nav a[aria-current="page"]::after { left: 14px; right: 14px; }
+.nav a[aria-current="page"]::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 9px; height: 9px; margin-left: -4.5px; background: var(--turq);
+  clip-path: polygon(50% 0, 61% 21%, 85% 15%, 79% 39%, 100% 50%, 79% 61%, 85% 85%, 61% 79%, 50% 100%, 39% 79%, 15% 85%, 21% 61%, 0 50%, 21% 39%, 15% 15%, 39% 21%);
+}
 .top-tools { display: flex; gap: 8px; }
-.visit-chip [data-visit-n] { font-family: var(--f-fa); font-size: 14px; }
+.visit-chip [data-visit-n] { font-size: 14px; }
 .frieze { height: 26px; background: var(--ink); border-bottom: var(--edge); overflow: hidden; }
 .frieze canvas { width: 100%; height: 100%; --g-ground: var(--ink); }
 
 @media (max-width: 760px) {
   .top { grid-template-columns: 1fr auto; gap: 10px 12px; padding: 10px 16px; }
   .brand-en { font-size: 25px; }
-  .brand-fa { font-size: 16px; }
+  .brand-cred { font-size: 11px; }
   .nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
-  .nav a { flex: 1; text-align: center; font-size: 19px; padding: 8px 4px 5px; border-color: var(--ink); }
+  .nav a { flex: 1; text-align: center; font-size: 19px; padding: 10px 4px 11px; }
+  .nav a[aria-current="page"]::after { left: 28%; right: 28%; }
   .visit-chip .visit-word, .nowruz-chip [data-nowruz-label] { display: none; }
   .chip { padding: 7px 9px; }
 }
@@ -257,7 +285,7 @@ a.tile-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 va
 .ticker-track { display: flex; width: max-content; animation: tick 38s linear infinite; }
 .ticker span { font: 400 clamp(26px, 3.4vw, 46px)/1 var(--f-poster); padding: 16px 0 10px; white-space: nowrap; }
 .ticker span::after { content: "✦"; margin: 0 .6em; color: var(--pom); }
-.ticker span[lang="fa"] { font-family: var(--f-poster); }
+.ticker a { color: inherit; text-decoration: none; }
 @keyframes tick { to { transform: translateX(-50%); } }
 
 /* ---------- footer ---------- */
@@ -266,11 +294,11 @@ a.tile-card:hover { transform: translate(-3px, -3px); box-shadow: 11px 11px 0 va
 .foot-in { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; padding: 72px 0 40px; pointer-events: none; }
 .foot-in a, .foot-in button { pointer-events: auto; }
 .foot-big { font: 400 clamp(54px, 8vw, 120px)/.85 var(--f-poster); margin: 0; }
-.foot-big .fa-gold { display: block; font-size: .46em; margin-top: 14px; }
+.foot-big .foot-cred { display: block; font: 700 clamp(13px, 1.4vw, 18px)/1 var(--f-tech); letter-spacing: .14em; color: var(--gold-lt); margin-top: 18px; }
 .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start; }
 .foot-links a { font: 400 28px/1 var(--f-poster); text-decoration: none; display: inline-block; padding: 6px 0 2px; border-bottom: 3px solid var(--saffron); }
 .foot-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px 22px; font: 600 12px/1.4 var(--f-tech); letter-spacing: .06em; opacity: .85; margin: 0; border-top: 1px solid rgba(245, 236, 215, .25); padding-top: 18px; }
-.foot-meta [lang="fa"] { font: 400 14px/1.4 var(--f-fa); }
+.foot-meta a { color: inherit; }
 @media (max-width: 760px) { .foot-in { grid-template-columns: 1fr; padding-top: 56px; } }
 
 /* ---------- star cursor (Girih) ---------- */

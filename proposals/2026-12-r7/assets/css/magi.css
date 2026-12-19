@@ -17,12 +17,14 @@
 .stage { position: sticky; top: var(--top-h, 0px); height: calc(100vh - var(--top-h, 0px)); height: calc(100svh - var(--top-h, 0px)); overflow: hidden; }
 .stage-girih { position: absolute; inset: 0; width: 100%; height: 100%; --g-line: rgba(216, 169, 59, .34); }
 .stage::after { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 55%, rgba(18, 27, 77, .65), transparent 75%); pointer-events: none; }
-.stage-grid { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; padding-top: 30px; }
+.stage-grid { position: relative; z-index: 1; height: 100%; display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; padding-top: 30px; }
 
-.captions { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; align-self: center; }
-.captions li { position: relative; padding: 12px 0 12px 52px; font-size: 16px; line-height: 1.4; opacity: .32; transition: opacity .4s, transform .4s; }
+/* #8: captions sit on a solid ink panel (not over the pattern), 18px, and the
+   inactive steps stay readable (bone at .72 on ink is ~8:1) */
+.captions { list-style: none; margin: 0; padding: 14px 18px; display: grid; gap: 12px; align-self: center; background: var(--ink); border: 3px solid var(--bone); box-shadow: 8px 8px 0 var(--turq); }
+.captions li { position: relative; padding: 10px 0 10px 52px; font-size: 18px; line-height: 1.5; color: var(--bone); opacity: .72; transition: opacity .4s, transform .4s; }
 .captions li b { display: block; font: 400 26px/1.02 var(--f-poster); margin-bottom: 4px; }
-.cap-n { position: absolute; left: 0; top: 10px; width: 38px; height: 38px; display: grid; place-items: center; font: 700 18px/1 var(--f-fa); background: var(--bone); color: var(--ink); clip-path: polygon(50% 0, 63% 20%, 85% 15%, 80% 37%, 100% 50%, 80% 63%, 85% 85%, 63% 80%, 50% 100%, 37% 80%, 15% 85%, 20% 63%, 0 50%, 20% 37%, 15% 15%, 37% 20%); }
+.cap-n { position: absolute; left: 0; top: 10px; width: 38px; height: 38px; display: grid; place-items: center; font: 700 18px/1 var(--f-tech); background: var(--bone); color: var(--ink); clip-path: polygon(50% 0, 63% 20%, 85% 15%, 80% 37%, 100% 50%, 80% 63%, 85% 85%, 63% 80%, 50% 100%, 37% 80%, 15% 85%, 20% 63%, 0 50%, 20% 37%, 15% 15%, 37% 20%); }
 .stage[data-step="1"] [data-cap="1"], .stage[data-step="2"] [data-cap="2"], .stage[data-step="3"] [data-cap="3"], .stage[data-step="4"] [data-cap="4"] { opacity: 1; transform: translateX(6px); }
 .stage[data-step="1"] [data-cap="1"] .cap-n, .stage[data-step="2"] [data-cap="2"] .cap-n, .stage[data-step="3"] [data-cap="3"] .cap-n, .stage[data-step="4"] [data-cap="4"] .cap-n { background: var(--saffron); }
 
@@ -53,7 +55,7 @@
 .tick::before { content: "☐ "; }
 .tick.on::before { content: "☒ "; }
 .fax-sign { text-align: right; margin-top: 12px; font-size: 30px; transform: rotate(-4deg); }
-.fax-note { position: absolute; right: 10px; bottom: -28px; margin: 0; font: 600 10px/1 var(--f-tech); letter-spacing: .08em; color: rgba(245, 236, 215, .7); text-transform: uppercase; transform: rotate(2.2deg); }
+.fax-note { position: absolute; right: 10px; bottom: -28px; margin: 0; font: 600 11px/1 var(--f-tech); letter-spacing: .08em; color: rgba(245, 236, 215, .88); text-transform: uppercase; transform: rotate(2.2deg); }
 .fax [data-f] { transition: background-color .3s, box-shadow .3s; border-radius: 2px; }
 .fax [data-f].lit { background: rgba(242, 165, 22, .38); box-shadow: 0 0 0 2px var(--saffron); }
 .fax [data-f].done { background: rgba(31, 168, 160, .22); box-shadow: 0 0 0 2px var(--turq); }
