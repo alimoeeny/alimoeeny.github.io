@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magi · Ali Moeeny, MD, PhD</title>
+<meta name="description" content="Magi: AI for clinical labs that turns paper and fax requisitions into structured, LIS-ready orders.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/r6.css">
+</head>
+<body data-section="work">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header" data-review-id="header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="brand-name">Ali Moeeny,</span> <span class="brand-cred">MD, PhD</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work" data-section="work">Work</a>
+      <a href="writing.html" data-section="writing">Writing</a>
+      <a href="about.html" data-section="about">About</a>
+    </nav>
+  </div>
+</header>
+<div class="frieze" data-review-id="frieze" data-girih-host>
+  <canvas aria-hidden="true"></canvas>
+  <div class="frieze-meta">Pattern No.&nbsp;<span data-seed>0000</span> <button type="button" data-reseed aria-label="Draw a new pattern">&#8635;</button></div>
+</div>
+
+<main id="main">
+  <section class="page-hero" data-review-id="magi-hero" data-girih-host>
+    <canvas class="magi-hero-girih" data-girih="hero" aria-hidden="true"></canvas>
+    <div class="wrap magi-hero-grid page-hero-grid">
+      <div class="panel">
+        <p class="kicker">Current work &middot; clinical labs</p>
+        <h1 class="poster magi-title" data-review-id="magi-title">Magi</h1>
+        <p class="magi-sub poster">Faxes in. <span>Structured orders out.</span></p>
+        <p class="lede">Most clinical labs still process fax and paper orders the way they did in 1996: someone reads the fax, someone types it in, someone checks it. Magi turns paper, fax and PDF requisitions into organised clinical data and routes it to the systems a lab already uses. HappyPathology is the product.</p>
+        <div class="hero-actions" style="margin-bottom:0">
+          <a class="btn primary" href="https://happypathology.com">happypathology.com</a>
+          <a class="btn" href="#story">See a fax become an order</a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+  </section>
+
+  <!-- Fax -> data scrollytelling. Captions sit on solid panels at 19px (#8). -->
+  <section id="story" data-review-id="story">
+    <div class="stage">
+      <div class="stage-grid wrap">
+        <div class="stage-visual">
+          <div class="docstage" data-step="1" aria-hidden="true">
+            <div class="fax">
+              <h4>LAB REQUISITION &middot; FAX p.1/1</h4>
+              <div class="f"><span>Patient</span><span class="hand">J. Sample</span><i class="box"></i></div>
+              <div class="f"><span>DOB</span><span class="hand">03/14/1971</span><i class="box"></i></div>
+              <div class="f"><span>Ordering MD</span><span class="hand">Dr R. Example</span><i class="box"></i></div>
+              <div class="f"><span>Tests</span><span class="hand">CBC w/ diff, CMP, HbA1c</span><i class="box"></i></div>
+              <div class="f"><span>Dx</span><span class="hand">type 2 DM, f/u</span><i class="box"></i></div>
+              <div class="f"><span>Insurance</span><span class="hand">see attached</span><i class="box"></i></div>
+              <div class="f"><span>Collected</span><span class="hand">12/02 09:40</span><i class="box"></i></div>
+            </div>
+            <div class="record">
+              <h4>Order &middot; ready for the LIS</h4>
+              <dl>
+                <dt>Patient</dt><dd>J. Sample &middot; DOB 1971-03-14</dd>
+                <dt>Provider</dt><dd>R. Example, MD</dd>
+                <dt>Tests</dt><dd>CBC with differential<br>Comprehensive metabolic panel<br>Hemoglobin A1c</dd>
+                <dt>Diagnosis</dt><dd>Type 2 diabetes, follow-up <code>E11.9</code></dd>
+                <dt>Collected</dt><dd>2026-12-02 09:40</dd>
+                <dt>Needs a human</dt><dd>Insurance: attachment missing</dd>
+              </dl>
+              <p class="sent">&#10003; Sent to the lab&rsquo;s system. Searchable.</p>
+            </div>
+          </div>
+          <p class="illustrative">Illustrative fax and order. Not real patient data.</p>
+        </div>
+        <ol class="captions">
+          <li data-step="1">It arrives as a fax. Skewed, grey, half handwritten. Someone used to read every one.</li>
+          <li data-step="2">Magi finds the fields first: patient, provider, tests, diagnosis, dates. <strong>Every box is a field.</strong></li>
+          <li data-step="3">It reads each field, handwriting included, and checks it against what a valid order needs.</li>
+          <li data-step="4">The result is a structured order in the lab&rsquo;s own vocabulary. Anything uncertain is flagged for a person, not guessed.</li>
+          <li data-step="5">The order goes straight to the systems the lab already uses. <strong>No re-entry. Already searchable.</strong></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" data-review-id="magi-facts">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="kicker">What changes</p><h2 class="poster">The typing stops.</h2></div>
+        <p>Growth used to mean hiring more people to type. With Magi it doesn&rsquo;t.</p>
+      </div>
+      <div class="facts">
+        <div><b>Paper, fax, PDF</b><p>Whatever the clinic sends, including handwriting.</p></div>
+        <div><b>Into the LIS</b><p>Orders land in the lab&rsquo;s existing system, not a new one.</p></div>
+        <div><b>People for exceptions</b><p>Staff review what is uncertain instead of re-typing everything.</p></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn" href="essay.html">Read: There&rsquo;s a Better Way</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" data-review-id="footer" data-girih-host>
+  <canvas class="foot-girih" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="foot-name">Ali Moeeny, MD, PhD<small>Physician-scientist &middot; engineer</small></div>
+    <ul class="social" aria-label="Elsewhere">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/alimoeeny">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/alimoeeny">Instagram</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+      <li><a href="https://x.com/alimoeeny">X</a></li>
+      <li><a href="mailto:alimoeeny@gmail.com">Email</a></li>
+    </ul>
+    <p class="foot-small">Round 6 proposal &middot; pattern No.&nbsp;<span data-seed>0000</span> &middot; <a href="arches.html">arch shapes</a> &middot; add <code>?review</code> to comment</p>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/arch.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/magi.js"></script>
+<script src="assets/js/review.js" data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 6 feedback"></script>
+</body>
+</html>
