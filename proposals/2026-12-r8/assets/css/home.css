@@ -117,12 +117,22 @@ html.nowruz .hero::after { background: radial-gradient(120% 90% at 20% 40%, rgba
 .cd-when { grid-column: 1 / -1; margin: 8px 0 0; font-size: 14px; opacity: .8; }
 .haft-sin { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
 .haft-sin li { display: grid; justify-items: center; gap: 2px; padding: 14px 4px 10px; border: 2px solid rgba(245, 236, 215, .3); font: 600 10px/1.2 var(--f-tech); letter-spacing: .08em; text-transform: uppercase; opacity: .45; transform: translateY(8px); transition: opacity .5s, transform .5s, border-color .5s; }
-.haft-sin li span { font-size: 30px; }
+.haft-sin li::before { content: ""; width: 16px; height: 16px; background: var(--gold-lt); filter: drop-shadow(2px 2px 0 var(--ink)); clip-path: polygon(50% 0, 61% 21%, 85% 15%, 79% 39%, 100% 50%, 79% 61%, 85% 85%, 61% 79%, 50% 100%, 39% 79%, 15% 85%, 21% 61%, 0 50%, 21% 39%, 15% 15%, 39% 21%); }
 .haft-sin li b { font: 700 17px/1.4 var(--f-fa); text-transform: none; letter-spacing: 0; }
 html.nowruz .haft-sin li { opacity: 1; transform: none; border-color: var(--turq-lt); }
 html.nowruz .haft-sin li:nth-child(2) { transition-delay: .08s; } html.nowruz .haft-sin li:nth-child(3) { transition-delay: .16s; }
 html.nowruz .haft-sin li:nth-child(4) { transition-delay: .24s; } html.nowruz .haft-sin li:nth-child(5) { transition-delay: .32s; }
 html.nowruz .haft-sin li:nth-child(6) { transition-delay: .4s; } html.nowruz .haft-sin li:nth-child(7) { transition-delay: .48s; }
+
+/* frame-shape toggle (#21): a small row under the arcade, Kashi chip language */
+.shape-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+.shape-label { font: 600 11px/1 var(--f-tech); letter-spacing: .14em; text-transform: uppercase; color: var(--saffron); }
+.shape-opts { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.shape-btn { font: 600 12px/1 var(--f-tech); letter-spacing: .06em; padding: 8px 12px; background: transparent; color: var(--bone); border: 2px solid rgba(245, 236, 215, .5); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.shape-btn:hover { border-color: var(--turq-lt); color: var(--turq-lt); }
+.shape-btn[aria-pressed="true"] { background: var(--turq); color: var(--ink); border-color: var(--ink); }
+.shape-more { font: 600 11px/1 var(--f-tech); letter-spacing: .08em; color: var(--bone); text-decoration: none; border-bottom: 2px solid var(--saffron); padding-bottom: 2px; }
+.shape-more:hover { color: var(--saffron); }
 
 /* ---------- tablet & mobile ---------- */
 @media (max-width: 1080px) {

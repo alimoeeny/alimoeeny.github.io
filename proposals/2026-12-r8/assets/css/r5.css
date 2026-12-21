@@ -164,6 +164,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   white-space: nowrap;
 }
 .chip[aria-pressed="true"] { background: var(--leaf); color: var(--bone); }
+/* #20: a small CSS leaf replaces the sprout emoji on the Nowruz chip (still shows on mobile). */
+.nowruz-chip .n-ico { width: 12px; height: 12px; flex: none; background: currentColor; border-radius: 0 50% 0 50%; transform: rotate(45deg); }
 .pill { display: inline-block; font: 700 11px/1 var(--f-tech); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border: 2px solid currentColor; border-radius: 999px; }
 
 /* ---------- header ---------- */
@@ -173,12 +175,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 12px var(--gut); background: var(--bg); border-bottom: var(--edge);
   transition: background-color .6s ease;
 }
-.brand { display: inline-flex; align-items: baseline; gap: 12px; text-decoration: none; }
-.brand-en { font: 400 30px/1 var(--f-poster); letter-spacing: .01em; }
-.brand-cred { font: 700 13px/1 var(--f-tech); letter-spacing: .12em; color: var(--pom); }
-/* nav (#6): same poster face as the titles, no boxes; a turquoise strapwork rule
-   (two lines) draws out from the centre on hover; the current page keeps the full
-   rule plus a small eight-point star above it. */
+/* #18: the name is one unit — same poster face, size and colour throughout. */
+.brand { display: inline-flex; align-items: baseline; text-decoration: none; font: 400 30px/1 var(--f-poster); letter-spacing: .01em; color: var(--ink); }
+.brand-en { font: inherit; letter-spacing: inherit; color: inherit; }
+/* nav (#6, #19): same poster face as the titles, no boxes; a turquoise strapwork
+   rule (two lines) draws out from the centre on hover; the current page keeps the
+   full rule and cobalt text. No star above the active tab (#19). */
 .nav { display: flex; gap: 6px; justify-self: center; }
 .nav a {
   position: relative; font: 400 21px/1 var(--f-poster); text-decoration: none; padding: 11px 14px 12px;
@@ -193,10 +195,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .nav a:hover::after { left: 24%; right: 24%; }
 .nav a[aria-current="page"] { color: var(--cobalt); }
 .nav a[aria-current="page"]::after { left: 14px; right: 14px; }
-.nav a[aria-current="page"]::before {
-  content: ""; position: absolute; left: 50%; top: 0; width: 9px; height: 9px; margin-left: -4.5px; background: var(--turq);
-  clip-path: polygon(50% 0, 61% 21%, 85% 15%, 79% 39%, 100% 50%, 79% 61%, 85% 85%, 61% 79%, 50% 100%, 39% 79%, 15% 85%, 21% 61%, 0 50%, 21% 39%, 15% 15%, 39% 21%);
-}
 .top-tools { display: flex; gap: 8px; }
 .visit-chip [data-visit-n] { font-size: 14px; }
 .frieze { height: 26px; background: var(--ink); border-bottom: var(--edge); overflow: hidden; }
@@ -204,8 +202,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 @media (max-width: 760px) {
   .top { grid-template-columns: 1fr auto; gap: 10px 12px; padding: 10px 16px; }
-  .brand-en { font-size: 25px; }
-  .brand-cred { font-size: 11px; }
+  .brand { font-size: 22px; }
   .nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; }
   .nav a { flex: 1; text-align: center; font-size: 19px; padding: 10px 4px 11px; }
   .nav a[aria-current="page"]::after { left: 28%; right: 28%; }

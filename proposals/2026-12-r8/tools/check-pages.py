@@ -6,7 +6,7 @@
 - ids and data-review-ids are unique per page
 - in-page #anchors point at an id that exists
 
-    python3 proposals/2026-12-r5/tools/check-pages.py
+    python3 proposals/2026-12-r8/tools/check-pages.py
 """
 import os
 import sys

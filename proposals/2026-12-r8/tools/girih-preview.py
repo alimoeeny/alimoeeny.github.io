@@ -4,7 +4,7 @@
 Used to check the Hankin construction without a browser: every tiling at a
 low (grid-like) and a high (star) contact angle. Standard library only.
 
-    python3 proposals/2026-12-r5/tools/girih-preview.py out.png
+    python3 proposals/2026-12-r8/tools/girih-preview.py out.png
 """
 import math
 import os

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build data/archive.js from the old Jekyll posts (+ the newer Astro posts).
 
-Run from the repo root:  python3 proposals/2026-12-r5/tools/build-archive.py
-Read-only on the source posts; writes only proposals/2026-12-r5/assets/js/archive.js.
+Run from the repo root:  python3 proposals/2026-12-r8/tools/build-archive.py
+Read-only on the source posts; writes only proposals/2026-12-r8/assets/js/archive.js.
 """
 import json
 import os
@@ -10,7 +10,7 @@ import re
 
 ROOT = os.getcwd()
 SRC = [os.path.join(ROOT, "_posts", "posts"), os.path.join(ROOT, "src", "pages", "posts")]
-OUT = os.path.join(ROOT, "proposals", "2026-12-r5", "assets", "js", "archive.js")
+OUT = os.path.join(ROOT, "proposals", "2026-12-r8", "assets", "js", "archive.js")
 
 # The 15 picks (the essays curated in the content PRs #82/#86/#90 lean on these).
 # Rooms: mind (brain & self), life (living & choosing), world (tech, places, society).

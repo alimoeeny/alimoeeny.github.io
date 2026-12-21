@@ -1,36 +1,40 @@
-/* arch.js · round 7 (#9), ported from round 6's arch.js.
-   Switch the outline of every arch on the site with ?arch=<id> (remembered for
-   the visit), or pick one on arches.html.
+/* arch.js · round 8 (#21, #9): geometric frame shapes, not doorway/gate arches.
+   Switch the outline of every framed tile on the site with ?shape=<id>
+   (remembered for the visit), or pick one on arches.html or the landing toggle.
 
-     pointed      round 5's arch (default): left exactly as r5.css draws it
-     four-centred Persian four-centred arch (Tudor-like), low and broad
-     ogee         keel / ogee: convex haunches turning concave to a point
-     horseshoe    round horseshoe, wider than its opening
-     iwan         pishtaq: rectangular frame around a pointed arch
-     mihrab       rounded (semicircular) mihrab niche
-     cusped       multifoil (cusped) pointed arch, an extra to compare
+     octagon    girih-tile outline: a rectangle with clipped corners (default)
+     rounded    rounded rectangle, the calm tile-card shape
+     medallion  a round / oval frame filling the box
+     stepped    a stepped (ziggurat-like) geometric frame, muqarnas-free
+     pointed    round 5's pointed arch, kept only for comparison (not default)
 
-   Round 5's arches are three nested layers (.af frame, .ab bone band, .ai
-   interior), each masked with the --arch SVG in r5.css. For the default
-   (pointed) this script changes nothing, so the default look is round 5's.
-   For any other shape it swaps each layer's mask for a pixel-exact clip-path
-   computed for that layer's own size, so the layers stay concentric.
+   Ali's #21: the pointed-arch "doorway/gate" silhouette read too religious, so
+   the default is now a geometric tile outline. The animated girih fill inside is
+   untouched (#10). Frames are three nested layers (.af frame, .ab bone band,
+   .ai interior). For 'pointed' this script changes nothing, so that look stays
+   exactly as r5.css draws it (CSS mask). For every geometric shape it swaps each
+   layer's mask for a pixel-exact clip-path computed for that layer's own size,
+   so the layers stay concentric.
 */
 (function () {
   'use strict';
 
   var SHAPES = {
-    'pointed':      { name: 'Pointed (round 5)', note: 'Round 5\u2019s arch, unchanged: a pointed top on straight jambs, flat at the bottom. Calm, upright, reads as a door.' },
-    'four-centred': { name: 'Four-centred (Persian)', note: 'The Safavid workhorse: tight curves at the shoulders, a long flat rise to a soft point. Broad and low, like the iwans of Isfahan.' },
-    'ogee':         { name: 'Ogee / keel', note: 'Convex haunches that turn concave near the top and meet in a sharp keel. The most decorative, the most \u201cminiature painting\u201d.' },
-    'horseshoe':    { name: 'Horseshoe', note: 'A circle that bulges past its opening. Strong silhouette; more Andalusian and Maghrebi than Persian.' },
-    'iwan':         { name: 'Iwan / pishtaq', note: 'A rectangular portal frame with the pointed arch set inside it, the tile showing in the spandrels. Most architectural.' },
-    'mihrab':       { name: 'Rounded mihrab', note: 'A semicircular niche on straight jambs. The softest and the most legible at small sizes.' },
-    'cusped':       { name: 'Cusped (multifoil)', note: 'A pointed arch with small lobes cut into the curve. Ornate; best kept to one hero arch, not a whole arcade.' }
+    'octagon':   { name: 'Octagon (girih tile)', note: 'A rectangle with clipped corners \u2014 the eight-sided outline of a girih tile. Echoes the eight-point stars Ali likes, reads as a glazed tile, not a door. Recommended.' },
+    'rounded':   { name: 'Rounded rectangle', note: 'The calm tile-card shape: soft corners, straight sides. The safest, most neutral frame; matches the poster cards elsewhere on the site.' },
+    'medallion': { name: 'Medallion (round)', note: 'A round / oval frame filling the box, like a glazed medallion or a round tile. The softest silhouette; no corners at all.' },
+    'stepped':   { name: 'Stepped frame', note: 'A geometric frame with stepped (stair-case) corners, ziggurat-like but muqarnas-free. The most graphic and distinctive of the four.' },
+    'pointed':   { name: 'Pointed arch (round 5)', note: 'Round 5\u2019s pointed arch, kept only so it can be compared. No longer the default: Ali found the doorway/gate silhouette too religious (#21).' }
   };
-  var ALIASES = { 'four-centered': 'four-centred', 'tudor': 'four-centred', 'persian': 'four-centred', 'keel': 'ogee', 'pishtaq': 'iwan', 'round': 'mihrab', 'rounded': 'mihrab', 'door': 'pointed', 'multifoil': 'cusped' };
-  var DEFAULT = 'pointed';
-  var KEY = 'r7:arch';
+  var ALIASES = {
+    'tile': 'octagon', 'girih': 'octagon', 'octagonal': 'octagon',
+    'rect': 'rounded', 'rectangle': 'rounded', 'round-rect': 'rounded', 'roundrect': 'rounded',
+    'round': 'medallion', 'circle': 'medallion', 'ellipse': 'medallion', 'oval': 'medallion',
+    'step': 'stepped', 'steps': 'stepped', 'ziggurat': 'stepped', 'zigurat': 'stepped',
+    'arch': 'pointed', 'door': 'pointed', 'pointed-arch': 'pointed'
+  };
+  var DEFAULT = 'octagon';
+  var KEY = 'r8:shape';
 
   function normalise(id) {
     id = String(id || '').toLowerCase().trim();
@@ -39,76 +43,57 @@
   }
 
   function current() {
-    var q = normalise(new URLSearchParams(location.search).get('arch'));
+    var p = new URLSearchParams(location.search);
+    var q = normalise(p.get('shape')) || normalise(p.get('arch')); /* accept legacy ?arch= */
     if (q) { try { sessionStorage.setItem(KEY, q); } catch (e) { /* ignore */ } return q; }
     try { return normalise(sessionStorage.getItem(KEY)) || DEFAULT; } catch (e) { return DEFAULT; }
   }
 
   function f(n) { return Math.round(n * 100) / 100; }
 
-  /* Path for a w×h box, apex at y=0, flat bottom at y=h (from round 6). */
+  /* Path for a w×h box, origin top-left, y down. Each geometric shape fills the
+     box so it works in every container (arcade, hero, portrait, initial, room). */
   function path(id, w, h) {
-    var s, a, r;
+    var m = Math.min(w, h), r, c, s;
     switch (id) {
-      case 'four-centred': {
-        var r1 = .25 * w, th = 55 * Math.PI / 180, r2 = 1.1 * w;
-        var px = r1 - r1 * Math.cos(th), pyo = -r1 * Math.sin(th);
-        var c2x = px + r2 * Math.cos(th), c2yo = pyo + r2 * Math.sin(th);
-        var rise = -(c2yo - Math.sqrt(r2 * r2 - Math.pow(w / 2 - c2x, 2)));
-        s = Math.min(rise, h * .9);
-        return 'M0,' + f(h) + ' L0,' + f(s) +
-          ' A' + f(r1) + ',' + f(r1) + ' 0 0 1 ' + f(px) + ',' + f(s + pyo) +
-          ' A' + f(r2) + ',' + f(r2) + ' 0 0 1 ' + f(w / 2) + ',' + f(s - rise) +
-          ' A' + f(r2) + ',' + f(r2) + ' 0 0 1 ' + f(w - px) + ',' + f(s + pyo) +
-          ' A' + f(r1) + ',' + f(r1) + ' 0 0 1 ' + f(w) + ',' + f(s) +
-          ' L' + f(w) + ',' + f(h) + ' Z';
+      case 'rounded': {
+        r = m * .16;
+        return 'M' + f(r) + ',0 L' + f(w - r) + ',0 A' + f(r) + ',' + f(r) + ' 0 0 1 ' + f(w) + ',' + f(r) +
+          ' L' + f(w) + ',' + f(h - r) + ' A' + f(r) + ',' + f(r) + ' 0 0 1 ' + f(w - r) + ',' + f(h) +
+          ' L' + f(r) + ',' + f(h) + ' A' + f(r) + ',' + f(r) + ' 0 0 1 0,' + f(h - r) +
+          ' L0,' + f(r) + ' A' + f(r) + ',' + f(r) + ' 0 0 1 ' + f(r) + ',0 Z';
       }
-      case 'ogee': {
-        s = Math.min(.86 * w, h * .9);
-        return 'M0,' + f(h) + ' L0,' + f(s) +
-          ' C0,' + f(s - .46 * w) + ' ' + f(.4 * w) + ',' + f(s - .5 * w) + ' ' + f(w / 2) + ',0' +
-          ' C' + f(.6 * w) + ',' + f(s - .5 * w) + ' ' + f(w) + ',' + f(s - .46 * w) + ' ' + f(w) + ',' + f(s) +
-          ' L' + f(w) + ',' + f(h) + ' Z';
+      case 'octagon': {
+        c = Math.min(m * .24, w / 2, h / 2);
+        return 'M' + f(c) + ',0 L' + f(w - c) + ',0 L' + f(w) + ',' + f(c) +
+          ' L' + f(w) + ',' + f(h - c) + ' L' + f(w - c) + ',' + f(h) +
+          ' L' + f(c) + ',' + f(h) + ' L0,' + f(h - c) + ' L0,' + f(c) + ' Z';
       }
-      case 'horseshoe': {
-        var R = w / 2, d = .09 * w;
-        var yj = R + Math.sqrt(R * R - Math.pow(R - d, 2));
-        return 'M' + f(d) + ',' + f(h) + ' L' + f(d) + ',' + f(yj) +
-          ' A' + f(R) + ',' + f(R) + ' 0 1 1 ' + f(w - d) + ',' + f(yj) +
-          ' L' + f(w - d) + ',' + f(h) + ' Z';
+      case 'medallion': {
+        var rx = w / 2, ry = h / 2, cx = w / 2, cy = h / 2;
+        return 'M' + f(cx - rx) + ',' + f(cy) +
+          ' A' + f(rx) + ',' + f(ry) + ' 0 1 0 ' + f(cx + rx) + ',' + f(cy) +
+          ' A' + f(rx) + ',' + f(ry) + ' 0 1 0 ' + f(cx - rx) + ',' + f(cy) + ' Z';
       }
-      case 'mihrab': {
-        var Rm = w / 2;
-        return 'M0,' + f(h) + ' L0,' + f(Rm) + ' A' + f(Rm) + ',' + f(Rm) + ' 0 0 1 ' + f(w) + ',' + f(Rm) + ' L' + f(w) + ',' + f(h) + ' Z';
+      case 'stepped': {
+        s = m * .13;
+        return 'M' + f(2 * s) + ',0 L' + f(w - 2 * s) + ',0' +
+          ' L' + f(w - 2 * s) + ',' + f(s) + ' L' + f(w - s) + ',' + f(s) + ' L' + f(w - s) + ',' + f(2 * s) + ' L' + f(w) + ',' + f(2 * s) +
+          ' L' + f(w) + ',' + f(h - 2 * s) +
+          ' L' + f(w - s) + ',' + f(h - 2 * s) + ' L' + f(w - s) + ',' + f(h - s) + ' L' + f(w - 2 * s) + ',' + f(h - s) + ' L' + f(w - 2 * s) + ',' + f(h) +
+          ' L' + f(2 * s) + ',' + f(h) +
+          ' L' + f(2 * s) + ',' + f(h - s) + ' L' + f(s) + ',' + f(h - s) + ' L' + f(s) + ',' + f(h - 2 * s) + ' L0,' + f(h - 2 * s) +
+          ' L0,' + f(2 * s) +
+          ' L' + f(s) + ',' + f(2 * s) + ' L' + f(s) + ',' + f(s) + ' L' + f(2 * s) + ',' + f(s) + ' Z';
       }
-      case 'rect':
-        return 'M0,0 L' + f(w) + ',0 L' + f(w) + ',' + f(h) + ' L0,' + f(h) + ' Z';
-      case 'cusped': {
-        r = .6 * w; a = Math.sqrt(r * r - Math.pow(r - w / 2, 2)); s = a;
-        var pts = [], N = 4, i, t, cxL = r, cyL = s;
-        var t0 = Math.PI, t1 = Math.PI + Math.acos((r - w / 2) / r);
-        for (i = 0; i <= N; i++) { t = t0 + (t1 - t0) * i / N; pts.push([cxL + r * Math.cos(t), cyL + r * Math.sin(t)]); }
-        var d1 = 'M0,' + f(h) + ' L0,' + f(s);
-        var lobe = function (p, q) { var L = Math.hypot(q[0] - p[0], q[1] - p[1]) * .56; return ' A' + f(L) + ',' + f(L) + ' 0 0 1 ' + f(q[0]) + ',' + f(q[1]); };
-        for (i = 1; i < pts.length; i++) d1 += lobe(pts[i - 1], pts[i]);
-        var mirror = pts.map(function (p) { return [w - p[0], p[1]]; }).reverse();
-        for (i = 1; i < mirror.length; i++) d1 += lobe(mirror[i - 1], mirror[i]);
-        return d1 + ' L' + f(w) + ',' + f(h) + ' Z';
-      }
-      default: { // pointed (only used inside the iwan frame)
-        r = .6 * w; a = Math.sqrt(r * r - Math.pow(r - w / 2, 2)); s = a;
-        return 'M0,' + f(h) + ' L0,' + f(s) +
+      default: { // pointed (round 5): apex at y=0, flat bottom at y=h
+        r = .6 * w; var a = Math.sqrt(r * r - Math.pow(r - w / 2, 2));
+        return 'M0,' + f(h) + ' L0,' + f(a) +
           ' A' + f(r) + ',' + f(r) + ' 0 0 1 ' + f(w / 2) + ',0' +
-          ' A' + f(r) + ',' + f(r) + ' 0 0 1 ' + f(w) + ',' + f(s) +
+          ' A' + f(r) + ',' + f(r) + ' 0 0 1 ' + f(w) + ',' + f(a) +
           ' L' + f(w) + ',' + f(h) + ' Z';
       }
     }
-  }
-
-  /* the iwan frames a pointed arch in rectangles */
-  function layerShape(id, layer) {
-    if (id === 'iwan') return layer === 'ai' ? 'pointed' : 'rect';
-    return id;
   }
 
   function layers(shapeEl) {
@@ -119,41 +104,51 @@
   }
 
   function apply(shapeEl, id) {
-    id = normalise(id || shapeEl.getAttribute('data-arch')) || current();
-    shapeEl.setAttribute('data-arch-shape', id);
+    id = normalise(id || shapeEl.getAttribute('data-shape')) || current();
+    shapeEl.setAttribute('data-shape-current', id);
     var L = layers(shapeEl);
     ['af', 'ab', 'ai'].forEach(function (k) {
       var el = L[k];
       if (!el) return;
-      if (id === DEFAULT) { // round 5's own CSS mask
+      if (id === 'pointed') { // round 5's own CSS mask, untouched
         el.style.removeProperty('-webkit-mask'); el.style.removeProperty('mask');
         el.style.removeProperty('-webkit-clip-path'); el.style.removeProperty('clip-path');
         return;
       }
       var r = el.getBoundingClientRect();
       if (!r.width || !r.height) return;
-      var clip = 'path("' + path(layerShape(id, k), r.width, r.height) + '")';
+      var clip = 'path("' + path(id, r.width, r.height) + '")';
       el.style.setProperty('-webkit-mask', 'none'); el.style.setProperty('mask', 'none');
       el.style.setProperty('-webkit-clip-path', clip); el.style.setProperty('clip-path', clip);
+    });
+  }
+
+  function reflect(id) {
+    document.querySelectorAll('[data-shape-select]').forEach(function (s) { s.value = id; });
+    document.querySelectorAll('[data-shape-btn]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-shape-btn') === id ? 'true' : 'false');
     });
   }
 
   var ro = null;
   function init(root) {
     var id = current();
-    document.documentElement.setAttribute('data-arch', id);
+    document.documentElement.setAttribute('data-shape', id);
     var els = (root || document).querySelectorAll('.arch-shape');
     if (!ro && 'ResizeObserver' in window) ro = new ResizeObserver(function (es) { es.forEach(function (e) { apply(e.target); }); });
     els.forEach(function (el) { apply(el); if (ro) ro.observe(el); });
-    document.querySelectorAll('[data-arch-select]').forEach(function (sel) {
+    document.querySelectorAll('[data-shape-select]').forEach(function (sel) {
       if (!sel.options.length) {
         Object.keys(SHAPES).forEach(function (k) {
           var opt = document.createElement('option'); opt.value = k; opt.textContent = SHAPES[k].name; sel.appendChild(opt);
         });
         sel.addEventListener('change', function () { Arch.use(sel.value); });
       }
-      sel.value = id;
     });
+    document.querySelectorAll('[data-shape-btn]').forEach(function (b) {
+      b.addEventListener('click', function () { Arch.use(b.getAttribute('data-shape-btn')); });
+    });
+    reflect(id);
   }
 
   var Arch = {
@@ -167,18 +162,19 @@
       id = normalise(id); if (!id) return;
       try { sessionStorage.setItem(KEY, id); } catch (e) { /* ignore */ }
       var u = new URL(location.href);
-      if (id === DEFAULT) u.searchParams.delete('arch'); else u.searchParams.set('arch', id);
+      if (id === DEFAULT) u.searchParams.delete('shape'); else u.searchParams.set('shape', id);
+      u.searchParams.delete('arch');
       history.replaceState(null, '', u);
-      document.documentElement.setAttribute('data-arch', id);
-      document.querySelectorAll('.arch-shape:not([data-arch])').forEach(function (el) { apply(el, id); });
-      document.querySelectorAll('[data-arch-select]').forEach(function (s) { s.value = id; });
-      document.dispatchEvent(new CustomEvent('arch:change', { detail: id }));
+      document.documentElement.setAttribute('data-shape', id);
+      document.querySelectorAll('.arch-shape:not([data-shape])').forEach(function (el) { apply(el, id); });
+      reflect(id);
+      document.dispatchEvent(new CustomEvent('shape:change', { detail: id }));
     }
   };
   window.Arch = Arch;
 
   // all page scripts are synchronous and run before DOMContentLoaded, so
-  // arches built by writing.js are in the DOM by then
+  // tiles built by writing.js / the arches sheet are in the DOM by then
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { init(); });
   else init();
 })();

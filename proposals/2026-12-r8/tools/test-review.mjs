@@ -1,6 +1,6 @@
 // Review-mode checks, run against every round-5 page from disk.
 //
-//   node proposals/2026-12-r5/tools/test-review.mjs
+//   node proposals/2026-12-r8/tools/test-review.mjs
 import { chromium } from 'playwright';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';

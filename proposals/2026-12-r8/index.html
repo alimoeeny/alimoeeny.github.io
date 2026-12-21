@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ali Moeeny, MD, PhD · medicine, minds and machines</title>
+<title>Ali Moeeny, MD, PhD</title>
 <meta name="description" content="Ali Moeeny: Magi, Pub Club, and writing since 2015.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,15 +11,14 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Lalezar&amp;family=Unbounded:wght@600;900&amp;family=Vazirmatn:wght@400;700&amp;display=swap">
 <link rel="stylesheet" href="assets/css/r5.css">
 <link rel="stylesheet" href="assets/css/home.css">
-<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 7 feedback" data-ignore-params="review,seed,nowruz"></script>
+<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 8 feedback" data-ignore-params="review,seed,nowruz,shape"></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" data-review-id="header">
   <a class="brand" href="index.html" aria-label="Ali Moeeny, MD, PhD, home">
-    <span class="brand-en">Ali Moeeny,</span>
-    <span class="brand-cred">MD, PhD</span>
+    <span class="brand-en">Ali Moeeny, MD, PhD</span>
   </a>
   <nav class="nav" aria-label="Main">
     <a href="index.html#work" aria-current="page">Work</a>
@@ -27,7 +26,7 @@
     <a href="about.html">About</a>
   </nav>
   <div class="top-tools">
-    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip" aria-label="Nowruz mode"><span aria-hidden="true">🌱</span> <span data-nowruz-label>Nowruz</span></button>
+    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip" aria-label="Nowruz mode"><span class="n-ico" aria-hidden="true"></span><span data-nowruz-label>Nowruz</span></button>
     <button class="chip visit-chip" type="button" data-reroll data-review-id="visit-chip" aria-label="New pattern for this visit"><span class="visit-word">Pattern</span> № <span data-visit-n>—</span> <span aria-hidden="true">↻</span></button>
   </div>
 </header>
@@ -41,7 +40,8 @@
     <div class="hero-grid wrap">
       <div class="hero-copy">
         <p class="kicker hero-kicker" data-review-id="hero-kicker">MD · PhD · builder</p>
-        <h1 class="poster hero-title" data-review-id="hero-title">Medicine, minds <em>and</em> machines.</h1>
+        <!-- #11: hero title is a placeholder — Ali to write the real line. Styling kept. -->
+        <h1 class="poster hero-title" data-review-id="hero-title" data-placeholder="hero-title">[Hero title: <em>Ali to write</em>]</h1>
         <p class="lede hero-sub" data-review-id="hero-sub">Ali Moeeny, MD, PhD, builds software for clinical labs and for reading the medical literature, and has written here about the brain, medicine and making things since 2015.</p>
         <div class="lede hero-lede ali-writes on-dark" data-review-id="hero-lede">
           <p class="aw-label">[Ali writes: short bio, ~40 words]</p>
@@ -84,14 +84,26 @@
         </div>
       </div>
     </div>
+    <!-- #21: small on-page toggle for the geometric frame shapes (?shape=…). -->
+    <div class="wrap shape-row" data-review-id="shape-toggle">
+      <span class="shape-label">Frame shape</span>
+      <span class="shape-opts" role="group" aria-label="Frame shape">
+        <button type="button" class="shape-btn" data-shape-btn="octagon" aria-pressed="true">Octagon</button>
+        <button type="button" class="shape-btn" data-shape-btn="rounded" aria-pressed="false">Rounded</button>
+        <button type="button" class="shape-btn" data-shape-btn="medallion" aria-pressed="false">Medallion</button>
+        <button type="button" class="shape-btn" data-shape-btn="stepped" aria-pressed="false">Stepped</button>
+      </span>
+      <a class="shape-more" href="arches.html">Compare all →</a>
+    </div>
     <p class="hero-hint wrap" aria-hidden="true">Move, click, scroll: the pattern is new each visit · № <span data-visit-n></span></p>
   </section>
 
   <!-- 2. Ticker (Kashi poster) -->
-  <div class="ticker" aria-hidden="true" data-review-id="ticker">
+  <!-- #13: ticker copy is a placeholder — Ali to write the real line. Marquee kept. -->
+  <div class="ticker" aria-hidden="true" data-review-id="ticker" data-placeholder="ticker">
     <div class="ticker-track">
-      <span>Now: Magi, lab faxes in, structured orders out</span><span>Now: Pub Club, answers from the literature, with citations</span><span data-live="latest">Latest essay: There's a Better Way</span><span>Soon: inside</span><span data-live="count">52 posts since 2015</span><span>Side project: StringBean Radio</span><span>Open source: Obsidian Dropbox Photo Grid</span><span data-live="nowruz">Nowruz is coming</span>
-      <span>Now: Magi, lab faxes in, structured orders out</span><span>Now: Pub Club, answers from the literature, with citations</span><span data-live="latest">Latest essay: There's a Better Way</span><span>Soon: inside</span><span data-live="count">52 posts since 2015</span><span>Side project: StringBean Radio</span><span>Open source: Obsidian Dropbox Photo Grid</span><span data-live="nowruz">Nowruz is coming</span>
+      <span>[Ticker copy: Ali to write]</span><span>[Ticker copy: Ali to write]</span><span>[Ticker copy: Ali to write]</span><span>[Ticker copy: Ali to write]</span>
+      <span>[Ticker copy: Ali to write]</span><span>[Ticker copy: Ali to write]</span><span>[Ticker copy: Ali to write]</span><span>[Ticker copy: Ali to write]</span>
     </div>
   </div>
 
@@ -99,8 +111,8 @@
   <section class="band now" data-review-id="now">
     <div class="wrap">
       <div class="band-head">
-        <div><p class="kicker">Now</p><h2>Less typing, more medicine.</h2></div>
-        <span class="draft-flag" title="Slogan draft (#14): other options in CHANGES.md">Draft slogan</span>
+        <div><p class="kicker">Now</p><h2 data-review-id="slogan" data-placeholder="slogan">[Slogan: Ali to write]</h2></div>
+        <span class="draft-flag" title="Slogan placeholder (#14): Ali to write; options in the PR">Slogan placeholder</span>
         <p class="lede">Medicine runs on documents nobody has time to read. Both products start there.</p>
       </div>
       <div class="now-grid">
@@ -205,13 +217,13 @@
         <p class="cd-when">Sal-e Tahvil <span data-cd="year"></span>: <span data-cd="local"></span> your time</p>
       </div>
       <ul class="haft-sin" aria-label="The haft-sin table" data-review-id="haft-sin">
-        <li><span aria-hidden="true">🌱</span><b>sabzeh</b>sprouts</li>
-        <li><span aria-hidden="true">🍎</span><b>sib</b>apple</li>
-        <li><span aria-hidden="true">🧄</span><b>sir</b>garlic</li>
-        <li><span aria-hidden="true">🪙</span><b>sekkeh</b>coin</li>
-        <li><span aria-hidden="true">🍶</span><b>serkeh</b>vinegar</li>
-        <li><span aria-hidden="true">🌰</span><b>senjed</b>oleaster</li>
-        <li><span aria-hidden="true">🌿</span><b>somaq</b>sumac</li>
+        <li><b>sabzeh</b>sprouts</li>
+        <li><b>sib</b>apple</li>
+        <li><b>sir</b>garlic</li>
+        <li><b>sekkeh</b>coin</li>
+        <li><b>serkeh</b>vinegar</li>
+        <li><b>senjed</b>oleaster</li>
+        <li><b>somaq</b>sumac</li>
       </ul>
     </div>
   </section>
@@ -226,7 +238,7 @@
       <li><a href="https://mastodon.social/@alimoeeny">Mastodon</a></li>
       <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
     </ul>
-    <p class="foot-meta"><span>Today: <span data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span data-visit-n></span>, move across this footer to turn it</span><span><a href="arches.html">Arch shapes</a></span><span>Round 7 proposal · not live</span></p>
+    <p class="foot-meta"><span>Today: <span data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span data-visit-n></span>, move across this footer to turn it</span><span><a href="arches.html">Frame shapes</a></span><span>Round 8 proposal · not live</span></p>
   </div>
 </footer>
 

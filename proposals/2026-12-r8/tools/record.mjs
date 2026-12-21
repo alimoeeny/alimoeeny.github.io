@@ -1,6 +1,6 @@
 // Short recordings for the PR (WebM from Playwright; MP4 + GIF if ffmpeg is on PATH).
 //
-//   node proposals/2026-12-r5/tools/record.mjs          # → proposals/2026-12-r5/rec/
+//   node proposals/2026-12-r8/tools/record.mjs          # → proposals/2026-12-r8/rec/
 import { chromium } from 'playwright';
 import { mkdirSync, renameSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';

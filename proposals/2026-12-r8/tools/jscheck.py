@@ -6,7 +6,7 @@ tokens and unbalanced (), [], {} outside strings, comments and regexes.
 It is not a parser; the real check is opening the pages in a browser
 (tools/shoot.mjs and tools/test-review.mjs do that with Playwright).
 
-    python3 proposals/2026-12-r5/tools/jscheck.py
+    python3 proposals/2026-12-r8/tools/jscheck.py
 """
 import os
 import sys

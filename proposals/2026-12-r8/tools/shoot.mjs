@@ -2,7 +2,7 @@
 // plus Nowruz mode and review mode. Pattern pinned with ?seed= so shots are comparable.
 //
 //   npm i -D playwright && npx playwright install chromium
-//   node proposals/2026-12-r5/tools/shoot.mjs            # → proposals/2026-12-r5/shots/
+//   node proposals/2026-12-r8/tools/shoot.mjs            # → proposals/2026-12-r8/shots/
 import { chromium } from 'playwright';
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';

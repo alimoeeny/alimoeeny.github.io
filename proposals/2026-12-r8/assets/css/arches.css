@@ -1,4 +1,4 @@
-/* arches.html (#9): round 5's arch in every outline from round 6's arch.js, side by side. */
+/* arches.html (#21, #9): the geometric frame shapes from arch.js, side by side. */
 .ar-head { background: var(--night); color: var(--bone); padding: clamp(48px, 6vw, 90px) 0 clamp(32px, 4vw, 56px); border-bottom: var(--edge); }
 .ar-head .kicker { color: var(--saffron); }
 .ar-title { font-size: clamp(64px, 8vw, 128px); margin: 14px 0 18px; }
