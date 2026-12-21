@@ -30,7 +30,7 @@ Closes #118. Round 8 starts from round 7 itself (which had restored round 5's ri
 | 17 | footer "Salaam" / social | **already fixed in r7** ("Ali Moeeny, MD, PhD", no Salaam); social links kept |
 | 18 | name as one unit | **changed** — one `.brand-en` span, same font/size/colour throughout; `.brand-cred` removed |
 | 19 | star above active tab | **changed** — `.nav a[aria-current]::before` removed; strapwork hover/active kept |
-| 20 | no emoji anywhere | **changed** — Nowruz chip 🌱 → CSS leaf; 7 haft-sin emoji → CSS girih-star markers; every page scanned |
+| 20 | no emoji anywhere | **changed** — Nowruz chip seedling emoji → CSS leaf; 7 haft-sin emoji → CSS girih-star markers; every page scanned |
 
 ## Frame shapes (#21 / #9)
 

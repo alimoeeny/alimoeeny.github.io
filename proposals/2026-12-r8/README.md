@@ -79,6 +79,7 @@ shots/ shots/r8/               screenshots; shots/r8 = round 8 before/after
 python3 proposals/2026-12-r8/tools/build-archive.py   # regenerate assets/js/archive.js
 python3 proposals/2026-12-r8/tools/check-pages.py     # links, ids, review.js on every page
 python3 proposals/2026-12-r8/tools/jscheck.py         # offline JS bracket/lexer sanity check
+python3 proposals/2026-12-r8/tools/emoji-scan.py      # fail if any colour emoji remains (#20)
 python3 proposals/2026-12-r8/tools/girih-preview.py shots/engine-contact-sheet.png
 
 # need Node + Playwright (sandbox: /opt/overseer/playwright):
