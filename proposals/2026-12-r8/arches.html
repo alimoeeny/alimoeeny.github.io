@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arch shapes · Ali Moeeny</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Lalezar&amp;family=Unbounded:wght@600;900&amp;family=Vazirmatn:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/r5.css">
+<link rel="stylesheet" href="assets/css/arches.css">
+<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 7 feedback" data-ignore-params="review,seed,nowruz,arch"></script>
+</head>
+<body class="page-arches">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-review-id="header">
+  <a class="brand" href="index.html" aria-label="Ali Moeeny, MD, PhD, home">
+    <span class="brand-en">Ali Moeeny,</span>
+    <span class="brand-cred">MD, PhD</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="writing.html">Writing</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-tools">
+    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip" aria-label="Nowruz mode"><span aria-hidden="true">🌱</span> <span data-nowruz-label>Nowruz</span></button>
+    <button class="chip visit-chip" type="button" data-reroll data-review-id="visit-chip" aria-label="New pattern for this visit"><span class="visit-word">Pattern</span> № <span data-visit-n>—</span> <span aria-hidden="true">↻</span></button>
+  </div>
+</header>
+<div class="frieze" aria-hidden="true"><canvas data-girih="frieze"></canvas></div>
+
+<main id="main">
+  <section class="ar-head" data-review-id="arches-head">
+    <div class="wrap">
+      <p class="kicker">Round 7 · for Ali to pick (#9)</p>
+      <h1 class="poster ar-title">Arch shapes</h1>
+      <p class="lede">Round 5's arch (frame, bone band, live girih inside) in seven outlines. The default stays round 5's pointed arch. Pick one here, or add <code>?arch=ogee</code> (or any id below) to a page URL; the choice is remembered for the visit.</p>
+      <p class="ar-pick"><label>Arch shape on every page <select data-arch-select></select></label></p>
+    </div>
+  </section>
+
+  <section class="band dark" data-review-id="arches-dark">
+    <div class="wrap">
+      <div class="band-head"><div><p class="kicker">On night lapis</p><h2>Seven doors.</h2></div></div>
+      <ol class="ar-sheet" data-sheet></ol>
+    </div>
+  </section>
+
+  <section class="band" data-review-id="arches-light">
+    <div class="wrap">
+      <div class="band-head"><div><p class="kicker">On bone</p><h2>Same doors, light ground.</h2></div></div>
+      <ol class="ar-sheet" data-sheet="light"></ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-review-id="footer">
+  <canvas class="foot-girih" data-girih="footer" aria-hidden="true"></canvas>
+  <div class="foot-in wrap">
+    <p class="foot-big">Ali Moeeny, <span class="foot-cred">MD, PhD</span></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://mastodon.social/@alimoeeny">Mastodon</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+    </ul>
+    <p class="foot-meta"><span>Today: <span data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span data-visit-n></span></span><span>Round 7 proposal · not live</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script>
+  /* Build one card per shape (dark and light sheets) before arch.js runs. */
+  (function () {
+    var SHAPES = ['pointed', 'four-centred', 'ogee', 'horseshoe', 'iwan', 'mihrab', 'cusped'];
+    var visitN = Girih.visit().n;
+    document.querySelectorAll('[data-sheet]').forEach(function (sheet) {
+      var light = sheet.getAttribute('data-sheet') === 'light';
+      SHAPES.forEach(function (id, i) {
+        var li = document.createElement('li');
+        li.className = 'ar-card'; li.setAttribute('data-card', id);
+        li.setAttribute('data-review-id', 'arch-card-' + id + (light ? '-light' : ''));
+        li.innerHTML = '<span class="arch-shape" data-arch="' + id + '"><span class="af"><span class="ab"><span class="ai"><canvas aria-hidden="true"></canvas></span></span></span></span>' +
+          '<h3></h3><p></p><code>?arch=' + id + '</code><button class="btn" type="button" data-use="' + id + '">Use this shape</button>';
+        sheet.appendChild(li);
+        Girih.mount(li.querySelector('canvas'), { mode: 'tile', seed: visitN + (i + 1) * 101, tiling: i % 2 ? '4.6.12' : '4.8.8', scale: 21, strap: 2.6, glowRadius: 110, bloom: true });
+      });
+    });
+  })();
+</script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/arch.js"></script>
+<script>
+  (function () {
+    document.querySelectorAll('[data-card]').forEach(function (c) {
+      var s = Arch.SHAPES[c.getAttribute('data-card')];
+      c.querySelector('h3').textContent = s.name;
+      c.querySelector('p').textContent = s.note;
+    });
+    function mark() {
+      var cur = Arch.current();
+      document.querySelectorAll('[data-card]').forEach(function (c) { c.classList.toggle('current', c.getAttribute('data-card') === cur); });
+      document.querySelectorAll('[data-use]').forEach(function (b) { b.textContent = b.getAttribute('data-use') === cur ? 'In use' : 'Use this shape'; });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-use]');
+      if (b) { Arch.use(b.getAttribute('data-use')); mark(); }
+    });
+    document.addEventListener('arch:change', mark);
+    mark();
+  })();
+</script>
+</body>
+</html>
