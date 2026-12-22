@@ -1,0 +1,16 @@
+/* 404 — Girih leads: a full glazed field with one tile missing. Kashi poster card on top. */
+.lost { position: relative; min-height: calc(100vh - 100px); min-height: calc(100svh - 100px); background: var(--ink); overflow: hidden; display: grid; align-items: end; padding: clamp(18px, 4vw, 48px); }
+.lost-girih { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.lost-card { position: relative; z-index: 1; max-width: 560px; background: var(--bone); border: var(--edge); box-shadow: 12px 12px 0 var(--pom); padding: 26px 28px 22px; pointer-events: auto; }
+.lost-code { margin: 0; display: flex; gap: 14px; align-items: baseline; font: 900 clamp(42px, 5vw, 70px)/1 var(--f-tech); color: var(--pom); }
+.lost-calli { min-height: 44px; flex: 1; max-width: 220px; align-self: center; }
+.lost-title { font-size: clamp(44px, 5vw, 74px); margin: 8px 0 10px; }
+.lost-text { margin: 0 0 12px; font-size: 18px; }
+.lost-folk { font-size: 14px; color: var(--muted); margin: 0 0 18px; }
+.lost-go { display: flex; gap: 12px; flex-wrap: wrap; margin: 0; }
+.lost.set .lost-card { box-shadow: 12px 12px 0 var(--turq); }
+@media (max-width: 760px) {
+  .lost { align-items: end; padding: 14px; }
+  .lost-card { padding: 18px 18px 16px; box-shadow: 7px 7px 0 var(--pom); }
+  .lost-folk { display: none; }
+}
