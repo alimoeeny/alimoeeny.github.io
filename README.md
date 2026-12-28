@@ -11,8 +11,11 @@ The site is a single "coming soon" page: **Ali Moeeny, MD PhD** — **Coming soo
   `site/js/pattern.js`; prior art and licences are in `site/CREDITS.md`.
 - `public/CNAME` — the custom domain, copied into the build unchanged.
 - `tests/` — the build script, a preview server and the acceptance tests.
-- The old source (`src/`, `_posts/`, the Jekyll files, `proposals/`) is still in
-  the repo but no longer ships. Removing it is a later step.
+- `content-source/` — the original posts, drafts, images and old page data,
+  kept for bringing the content back. Nothing in it ships; see its README.
+- `proposals/` — the design rounds and content drafts. Not shipped.
+- The old Astro and Jekyll source was removed (issue #131). It is all in Git
+  history; the last commit that still has it is `47e2a59`.
 
 ## Preview
 
