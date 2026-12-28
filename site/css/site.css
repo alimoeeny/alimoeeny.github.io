@@ -1,0 +1,137 @@
+/* Coming-soon page — palette and poster type from proposals/2026-12-r8,
+   corrected by #120: Iranian modern, geometry as texture, no emblems.
+   Two self-hosted fonts only (OFL, see /fonts and /CREDITS.md). */
+
+@font-face {
+  font-family: 'Lalezar';
+  src: url('/fonts/lalezar.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* palette from round 8 (r5.css) */
+  --ink: #0f1430;
+  --night: #121b4d;
+  --cobalt: #1d3fa6;
+  --turq: #1fa8a0;
+  --turq-lt: #7fd6cf;   /* Firoozeh: the poster colour on the dark ground */
+  --saffron: #f2a516;   /* Isfahan khaki: the one accent */
+  --pom: #c8243a;
+  --bone: #f5ecd7;
+  --gold: #d8a93b;
+  --gold-lt: #f4c95d;
+
+  --f-poster: 'Lalezar', 'Bricolage Grotesque', Impact, 'Arial Narrow', sans-serif;
+  --f-body: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* engine colours, read by pattern.js from the canvas */
+  --tile-1: var(--cobalt);
+  --tile-2: var(--turq);
+  --tile-3: var(--saffron);
+  --tile-4: var(--pom);
+  --g-ground: transparent;
+  --g-line: rgba(216, 169, 59, .34);
+  --g-glow: var(--gold-lt);
+  --g-strap: var(--bone);
+  --g-strap-edge: var(--ink);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--bone);
+  font: 400 17px/1.6 var(--f-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+canvas { display: block; }
+
+/* the live line pattern, filling the page */
+#field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* vignette so the type keeps >= 4.5:1 over the pattern, even under the cursor glow */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(90% 75% at 50% 44%,
+    rgba(18, 27, 77, .90) 0 34%,
+    rgba(18, 27, 77, .55) 62%,
+    rgba(18, 27, 77, 0) 100%);
+}
+
+main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(24px, 6vh, 64px) 24px;
+}
+
+/* one line, one font, one colour */
+h1 {
+  margin: 0;
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: clamp(19px, 4.6vw, 36px);
+  line-height: 1.25;
+  letter-spacing: .01em;
+  color: var(--bone);
+  white-space: nowrap;
+}
+
+/* the poster line: Lalezar, large, Firoozeh on the dark ground */
+.soon {
+  margin: clamp(10px, 2.4vh, 26px) 0 0;
+  font-family: var(--f-poster);
+  font-weight: 400;
+  font-size: clamp(58px, 13vw, 176px);
+  line-height: .95;
+  letter-spacing: .005em;
+  color: var(--turq-lt);
+}
+
+/* a strip of the coloured tile pattern: texture, full bleed, no frame */
+.band {
+  position: relative;
+  z-index: 2;
+  height: clamp(72px, 14vh, 140px);
+  flex: none;
+}
+.band canvas {
+  width: 100%;
+  height: 100%;
+  --g-ground: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
