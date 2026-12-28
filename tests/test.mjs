@@ -1,11 +1,14 @@
-// test.mjs — acceptance tests for the coming-soon page (issue #127).
+// test.mjs — acceptance tests for the home page (issue #132) and the
+// unchanged coming-soon 404 page (issue #127).
 //   npm test          (runs the build first, then serves dist/ locally)
 //
-// Fails on: any request to another host, any visible text beyond the two
-// lines, emoji, a missing CNAME, foreign font hosts, horizontal scrolling,
-// clipped text, contrast under 4.5:1, more than one h1, patterns exposed to
-// screen readers, motion under prefers-reduced-motion, missing text without
-// JavaScript, console errors, a page over 200 KB, six-pointed-star tilings.
+// Fails on: any request to another host, any visible text beyond the title
+// and the three tiles, emoji, a missing CNAME, foreign font hosts, horizontal
+// scrolling, clipped text, contrast under 4.5:1, more than one h1, patterns
+// exposed to screen readers, motion under prefers-reduced-motion, missing
+// text/link without JavaScript, console errors, a page over 200 KB,
+// six-pointed-star tilings, a non-link tile that looks or acts like a link,
+// patterns that keep animating off screen.
 //
 // Browser tests use the sandbox Playwright at /opt/overseer/playwright
 // (or a local `playwright` install). Screenshots for the PR land in
@@ -47,8 +50,6 @@ check('dist holds only site/ + CNAME',
   distFiles.join(', '));
 check('CNAME present and unchanged',
   readFileSync(join(ROOT, 'dist', 'CNAME')).equals(readFileSync(join(ROOT, 'public', 'CNAME'))));
-check('index.html and 404.html are the same page',
-  readFileSync(join(ROOT, 'site', 'index.html')).equals(readFileSync(join(ROOT, 'site', '404.html'))));
 
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2190}-\u{21FF}]/u;
 const TEXT_EXT = /\.(html|css|js|md|txt)$/;
@@ -63,30 +64,50 @@ function stripComments(code, kind) {
   if (kind === 'html') return code.replace(/<!--[\s\S]*?-->/g, '');
   return code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 }
-let foreign = [], forbidden = [], badPaths = [];
-const FORBIDDEN = [/\barch\b/i, /pointed/i, /\bGod\b/, /Prophet/, /mobarak/i, /Amiri/, /Vazirmatn/, /6\.6\.6/, /star-cursor/i, /nowruz/i, /girih\b/i, /kashi/i];
+/* the only allowed reference to another host: the Pub Club tile's link.
+   It is a navigation target, not a resource the page loads. */
+const PUB_HREF = 'href="https://pubclub.health"';
+let foreign = [], forbidden = [], badPaths = [], pubLinks = 0;
+const FORBIDDEN = [/\barch\b/i, /pointed/i, /\bGod\b/, /Prophet/, /mobarak/i, /Amiri/, /Vazirmatn/, /6\.6\.6/, /4\.6\.12/, /star-cursor/i, /nowruz/i, /girih\b/i, /kashi/i];
 for (const f of siteFiles.filter((f) => /\.(html|css|js)$/.test(f))) {
   const raw = readFileSync(join(ROOT, 'site', f), 'utf8');
-  const code = stripComments(raw, f.endsWith('.html') ? 'html' : 'js');
+  pubLinks += raw.split(PUB_HREF).length - 1;
+  const code = stripComments(raw, f.endsWith('.html') ? 'html' : 'js').split(PUB_HREF).join('');
   if (/https?:\/\//.test(code) || /(?:src|href)\s*=\s*["']\/\//.test(code) || /url\(\s*['"]?\/\//.test(code)) foreign.push(f);
   for (const re of FORBIDDEN) if (re.test(code)) forbidden.push(f + ':' + re);
   if (f.endsWith('.html')) {
     for (const m of raw.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
+      if (m[1] === 'https://pubclub.health') continue;
       if (!m[1].startsWith('/')) badPaths.push(f + ':' + m[1]);
     }
   }
 }
-check('no reference to any other host in shipped code', foreign.length === 0, foreign.join(', '));
+check('no reference to any other host in shipped code (except the Pub Club link)', foreign.length === 0, foreign.join(', '));
+check('exactly one Pub Club link, in index.html', pubLinks === 1 && readFileSync(join(ROOT, 'site', 'index.html'), 'utf8').includes(PUB_HREF), String(pubLinks));
 check('no religious-read / review-mode leftovers (#120)', forbidden.length === 0, forbidden.join(', '));
 check('all asset paths are root-relative (nested old addresses work)', badPaths.length === 0, badPaths.join(', '));
 
 const html = readFileSync(join(ROOT, 'site', 'index.html'), 'utf8');
 check('page title', /<title>Ali Moeeny, MD PhD<\/title>/.test(html));
-check('meta description', /<meta name="description" content="Ali Moeeny, MD PhD\. Coming soon\.">/.test(html));
+check('meta description', /<meta name="description" content="Ali Moeeny, MD PhD\. Magi, Pub Club and inside\.">/.test(html));
 check('red favicon linked', /href="\/favicon\.ico"/.test(html) && /href="\/favicon\.png"/.test(html));
 check('favicon bytes match the live red one',
   readFileSync(join(ROOT, 'site', 'favicon.ico')).equals(readFileSync(join(ROOT, 'public', 'favicon.ico'))) &&
   readFileSync(join(ROOT, 'site', 'favicon.png')).equals(readFileSync(join(ROOT, 'public', 'favicon.png'))));
+check('tile copy is exact (titles, labels, lines, order)',
+  /<span class="pill">Building<\/span>\s*<h2 class="tile-title">Magi<\/h2>\s*<p class="tile-line">Lab faxes in\. Clean, structured orders out\.<\/p>/.test(html) &&
+  /<span class="pill">Live<\/span>\s*<h2 class="tile-title">Pub Club<\/h2>\s*<p class="tile-line">Ask the literature\. Get answers that cite their papers\.<\/p>/.test(html) &&
+  /<span class="pill">Soon<\/span>\s*<h2 class="tile-title">inside<\/h2>\s*<p class="tile-line">A small game\.<\/p>/.test(html) &&
+  html.indexOf('>Magi<') < html.indexOf('>Pub Club<') && html.indexOf('>Pub Club<') < html.indexOf('>inside<'));
+check('no "Coming soon" on the home page', !/Coming soon/.test(html));
+
+/* 404.html stays exactly the coming-soon page it was (#127) */
+const html404 = readFileSync(join(ROOT, 'site', '404.html'), 'utf8');
+check('404.html stays the coming-soon page',
+  /<title>Ali Moeeny, MD PhD<\/title>/.test(html404) &&
+  /<meta name="description" content="Ali Moeeny, MD PhD\. Coming soon\.">/.test(html404) &&
+  /<p class="soon">Coming soon<\/p>/.test(html404) &&
+  !/tile/.test(html404));
 
 /* ---------- browser checks ---------- */
 let chromium;
@@ -101,7 +122,10 @@ const BASE = `http://127.0.0.1:${PORT}`;
 const server = await startServer(PORT);
 const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbox'] });
 
-const EXPECTED_TEXT = 'Ali Moeeny, MD PhD\nComing soon';
+/* visible text: the title + the three tiles, nothing more. Labels render
+   uppercase (the round-8 pill style); innerText reports the rendered case. */
+const EXPECTED_HOME = 'Ali Moeeny, MD PhD\nBUILDING\nMagi\nLab faxes in. Clean, structured orders out.\nLIVE\nPub Club\nAsk the literature. Get answers that cite their papers.\nSOON\ninside\nA small game.';
+const EXPECTED_404 = 'Ali Moeeny, MD PhD\nComing soon';
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
 function watch(page, log) {
@@ -126,7 +150,18 @@ async function openPage(opts = {}, url = BASE + '/?seed=1406') {
   return { ctx, page, log, resp };
 }
 
-/* widths: no sideways scroll, nothing cut off, exact text, one h1, hidden patterns */
+const lum = (r, g, b) => {
+  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+};
+const parseRGB = (c) => c.match(/[\d.]+/g).slice(0, 3).map(Number);
+const ratio = (c1, c2) => {
+  const L1 = lum(...parseRGB(c1)), L2 = lum(...parseRGB(c2));
+  return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+};
+
+/* widths: no sideways scroll, exact text, one h1 / three h2, hidden patterns.
+   768/1440/1920: everything fits without scrolling. 390: one column. */
 for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080]]) {
   const { ctx, page, log } = await openPage({ viewport: { width, height } });
   await page.waitForTimeout(1900); // let the bloom finish
@@ -135,10 +170,16 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
     return {
       text: document.body.innerText,
       h1s: document.querySelectorAll('h1').length,
+      h2s: document.querySelectorAll('h2').length,
       hidden: [...document.querySelectorAll('canvas')].every((c) => c.getAttribute('aria-hidden') === 'true'),
       scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
       scrollH: document.documentElement.scrollHeight, innerH: window.innerHeight,
-      h1: r('h1'), soon: r('.soon'), band: r('.band'),
+      h1: r('h1'), band: r('.band'),
+      tiles: [...document.querySelectorAll('.tile')].map((t) => {
+        const b = t.getBoundingClientRect();
+        const s = t.querySelector('.tile-shape').getBoundingClientRect();
+        return { x: b.x, y: b.y, w: b.width, bottom: b.bottom, right: b.right, shapeW: s.width, shapeH: s.height };
+      }),
       fonts: {
         lalezar: document.fonts.check('16px Lalezar'),
         bricolage: document.fonts.check('16px "Bricolage Grotesque"')
@@ -147,13 +188,29 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
         (performance.getEntriesByType('navigation')[0]?.transferSize || 0)
     };
   });
-  check(`${width}px: only the two lines are visible`, norm(m.text) === norm(EXPECTED_TEXT), JSON.stringify(m.text));
+  check(`${width}px: only the title and the three tiles are visible`, norm(m.text) === norm(EXPECTED_HOME), JSON.stringify(m.text));
   check(`${width}px: no emoji in visible text`, !EMOJI.test(m.text));
-  check(`${width}px: exactly one h1`, m.h1s === 1);
+  check(`${width}px: exactly one h1 and three h2`, m.h1s === 1 && m.h2s === 3);
   check(`${width}px: patterns hidden from screen readers`, m.hidden);
   check(`${width}px: no sideways scrolling`, m.scrollW <= m.innerW, `${m.scrollW} > ${m.innerW}`);
-  check(`${width}px: nothing cut off`, m.h1.x >= 0 && m.h1.y >= 0 && m.soon.right <= m.innerW + 1 && m.soon.bottom <= m.band.y + 1 && m.band.bottom <= m.innerH + 1 && m.scrollH <= m.innerH + 1,
-    JSON.stringify({ h1: m.h1, soon: m.soon, band: m.band, innerH: m.innerH }));
+  check(`${width}px: tiles are near-square octagons (about 1:1)`,
+    m.tiles.every((t) => Math.abs(t.shapeW - t.shapeH) <= 2 && t.shapeW > 100),
+    JSON.stringify(m.tiles.map((t) => [Math.round(t.shapeW), Math.round(t.shapeH)])));
+  check(`${width}px: nothing cut off horizontally`,
+    m.h1.x >= 0 && m.h1.right <= m.innerW + 1 && m.tiles.every((t) => t.x >= 0 && t.right <= m.innerW + 1),
+    JSON.stringify({ h1: m.h1, tiles: m.tiles }));
+  if (width >= 700) {
+    check(`${width}px: title, all three tiles and band fit without scrolling`,
+      m.scrollH <= m.innerH + 1 && m.h1.y >= 0 &&
+      m.tiles.every((t) => t.bottom <= m.band.y + 1) && m.band.bottom <= m.innerH + 1,
+      JSON.stringify({ scrollH: m.scrollH, innerH: m.innerH, band: m.band, tiles: m.tiles.map((t) => t.bottom) }));
+    check(`${width}px: three tiles side by side`, m.tiles[0].y === m.tiles[1].y && m.tiles[1].y === m.tiles[2].y);
+  } else {
+    check(`${width}px: tiles stack in one column, in order`,
+      m.tiles.every((t) => Math.abs(t.x - m.tiles[0].x) <= 1 && t.w >= width - 60) &&
+      m.tiles[0].bottom <= m.tiles[1].y && m.tiles[1].bottom <= m.tiles[2].y,
+      JSON.stringify(m.tiles));
+  }
   check(`${width}px: real fonts loaded`, m.fonts.lalezar && m.fonts.bricolage, JSON.stringify(m.fonts));
   check(`${width}px: page + fonts under 200 KB`, m.bytes < 200 * 1024, Math.round(m.bytes / 1024) + ' KB');
   check(`${width}px: no request to another host`, log.foreign.length === 0, log.foreign.join(', '));
@@ -162,79 +219,224 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
   await ctx.close();
 }
 
-/* contrast over the pattern, worst case: cursor glow parked on the text */
+/* contrast: the h1 over the pattern (worst case: cursor glow parked on it),
+   and every tile text on its solid plate (also >= 4.5:1). */
 {
   const { ctx, page } = await openPage();
   await page.waitForTimeout(1900);
   const boxes = await page.evaluate(() => {
     const r = (s) => { const b = document.querySelector(s).getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height }; };
     const col = (s) => getComputedStyle(document.querySelector(s)).color;
-    return { h1: r('h1'), soon: r('.soon'), h1Color: col('h1'), soonColor: col('.soon') };
+    const plates = [...document.querySelectorAll('.tile')].map((t) => ({
+      name: t.querySelector('.tile-title').textContent,
+      bg: getComputedStyle(t.querySelector('.tile-plate')).backgroundColor,
+      title: getComputedStyle(t.querySelector('.tile-title')).color,
+      line: getComputedStyle(t.querySelector('.tile-line')).color,
+      pill: getComputedStyle(t.querySelector('.pill')).color,
+      pillSize: parseFloat(getComputedStyle(t.querySelector('.pill')).fontSize),
+      pillFont: getComputedStyle(t.querySelector('.pill')).fontFamily
+    }));
+    return { h1: r('h1'), h1Color: col('h1'), plates };
   });
-  const lum = (r, g, b) => {
-    const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
-    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
-  };
-  const parse = (c) => c.match(/\d+/g).slice(0, 3).map(Number);
-  for (const [name, box, color] of [['h1', boxes.h1, boxes.h1Color], ['soon', boxes.soon, boxes.soonColor]]) {
-    await page.mouse.move(box.x + box.w / 2, box.y + box.h / 2);
-    await page.waitForTimeout(300);
-    await page.evaluate(() => { document.querySelector('main').style.visibility = 'hidden'; });
-    const shot = (await page.screenshot()).toString('base64');
-    const worst = await page.evaluate(async ({ shot, box }) => {
-      const blob = await (await fetch('data:image/png;base64,' + shot)).blob();
-      const bmp = await createImageBitmap(blob);
-      const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
-      const cx = c.getContext('2d'); cx.drawImage(bmp, 0, 0);
-      const d = cx.getImageData(Math.floor(box.x), Math.floor(box.y), Math.ceil(box.w), Math.ceil(box.h)).data;
-      const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
-      let best = [0, 0, 0], bl = -1;
-      for (let i = 0; i < d.length; i += 4) {
-        const L = lum(d[i], d[i + 1], d[i + 2]);
-        if (L > bl) { bl = L; best = [d[i], d[i + 1], d[i + 2]]; }
-      }
-      return best;
-    }, { shot, box });
-    await page.evaluate(() => { document.querySelector('main').style.visibility = ''; });
-    const L1 = lum(...parse(color)), L2 = lum(...worst);
-    const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-    check(`contrast >= 4.5:1 for ${name} over pattern + cursor glow`, ratio >= 4.5,
-      ratio.toFixed(2) + ':1 (text ' + color + ', worst bg rgb(' + worst.join(',') + '))');
+  for (const p of boxes.plates) {
+    const opaque = /^rgb\(/.test(p.bg); // no alpha: the pattern cannot show through
+    const worst = Math.min(ratio(p.title, p.bg), ratio(p.line, p.bg), ratio(p.pill, p.bg));
+    check(`contrast >= 4.5:1 for ${p.name} plate text (solid, over-pattern safe)`, opaque && worst >= 4.5,
+      worst.toFixed(2) + ':1 on ' + p.bg);
+    check(`${p.name}: label >= 12px in Bricolage Grotesque`, p.pillSize >= 12 && /Bricolage Grotesque/.test(p.pillFont),
+      p.pillSize + 'px ' + p.pillFont);
   }
+  await page.mouse.move(boxes.h1.x + boxes.h1.w / 2, boxes.h1.y + boxes.h1.h / 2);
+  await page.waitForTimeout(300);
+  await page.evaluate(() => { document.querySelector('main').style.visibility = 'hidden'; });
+  const shot = (await page.screenshot()).toString('base64');
+  const worst = await page.evaluate(async ({ shot, box }) => {
+    const blob = await (await fetch('data:image/png;base64,' + shot)).blob();
+    const bmp = await createImageBitmap(blob);
+    const c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+    const cx = c.getContext('2d'); cx.drawImage(bmp, 0, 0);
+    const d = cx.getImageData(Math.floor(box.x), Math.floor(box.y), Math.ceil(box.w), Math.ceil(box.h)).data;
+    const lum = (r, g, b) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    let best = [0, 0, 0], bl = -1;
+    for (let i = 0; i < d.length; i += 4) {
+      const L = lum(d[i], d[i + 1], d[i + 2]);
+      if (L > bl) { bl = L; best = [d[i], d[i + 1], d[i + 2]]; }
+    }
+    return best;
+  }, { shot, box: boxes.h1 });
+  await page.evaluate(() => { document.querySelector('main').style.visibility = ''; });
+  const r = ratio(boxes.h1Color, `rgb(${worst.join(',')})`);
+  check('contrast >= 4.5:1 for h1 over pattern + cursor glow', r >= 4.5,
+    r.toFixed(2) + ':1 (text ' + boxes.h1Color + ', worst bg rgb(' + worst.join(',') + '))');
   await ctx.close();
 }
 
-/* reduced motion: the pattern stands still */
+/* the Pub Club tile: one link wrapping the whole tile, sensible name,
+   clear focus ring; the other two tiles are not links. */
+{
+  const { ctx, page } = await openPage();
+  await page.waitForTimeout(1900);
+  const a = await page.evaluate(() => {
+    const links = [...document.querySelectorAll('a')];
+    const link = links[0];
+    return {
+      count: links.length,
+      href: link.getAttribute('href'),
+      isTile: link.classList.contains('tile-pub'),
+      wrapsAll: !!link.querySelector('.tile-shape canvas') && !!link.querySelector('h2') && !!link.querySelector('.pill') && !!link.querySelector('.tile-line'),
+      label: link.getAttribute('aria-label'),
+      othersLinked: [...document.querySelectorAll('.tile-magi a, .tile-inside a, .tile-magi button, .tile-inside button')].length
+    };
+  });
+  check('exactly one link on the page: the whole Pub Club tile',
+    a.count === 1 && a.href === 'https://pubclub.health' && a.isTile && a.wrapsAll && a.othersLinked === 0, JSON.stringify(a));
+  check('link has a sensible screen-reader name', /Pub Club/.test(a.label) && /literature/.test(a.label), a.label);
+  await page.keyboard.press('Tab');
+  const focus = await page.evaluate(() => {
+    const el = document.activeElement;
+    const cs = getComputedStyle(el);
+    return { isLink: el.matches('a.tile-pub'), width: parseFloat(cs.outlineWidth), style: cs.outlineStyle, color: cs.outlineColor };
+  });
+  check('keyboard focus lands on the tile with a clear focus ring',
+    focus.isLink && focus.style === 'solid' && focus.width >= 3, JSON.stringify(focus));
+  await ctx.close();
+}
+
+/* hover: only the linked tile lifts and shows a pointer; every tile's
+   pattern still reacts to the mouse; the field takes the tile's accent. */
+{
+  const { ctx, page } = await openPage();
+  await page.waitForTimeout(1900);
+  const centers = await page.evaluate(() => [...document.querySelectorAll('.tile')].map((t) => {
+    const b = t.querySelector('.tile-shape').getBoundingClientRect();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  }));
+  const state = () => page.evaluate(() => ({
+    magiCursor: getComputedStyle(document.querySelector('.tile-magi')).cursor,
+    magiTransform: getComputedStyle(document.querySelector('.tile-magi .tile-shape')).transform,
+    pubTransform: getComputedStyle(document.querySelector('.tile-pub .tile-shape')).transform,
+    magiCanvas: document.querySelector('.tile-magi canvas').toDataURL(),
+    field: document.getElementById('field').toDataURL()
+  }));
+  const before = await state();
+  await page.mouse.move(centers[0].x, centers[0].y);
+  await page.waitForTimeout(450);
+  const onMagi = await state();
+  check('unlinked tile: no pointer cursor', onMagi.magiCursor !== 'pointer', onMagi.magiCursor);
+  check('unlinked tile: no hover lift', onMagi.magiTransform === 'none', onMagi.magiTransform);
+  check('unlinked tile: pattern still reacts to the mouse', onMagi.magiCanvas !== before.magiCanvas);
+  await page.mouse.move(centers[1].x, centers[1].y);
+  await page.waitForTimeout(450);
+  const onPub = await state();
+  check('linked tile: hover lift', /matrix\(1,\s*0,\s*0,\s*1,\s*0,\s*-8\)/.test(onPub.pubTransform), onPub.pubTransform);
+  check('field takes the hovered tile accent (round-8 reaction)', onPub.field !== onMagi.field);
+  await page.mouse.move(10, 10);
+  await page.waitForTimeout(900);
+  const off = await state();
+  check('lift settles back when the mouse leaves', off.pubTransform === 'none', off.pubTransform);
+  await ctx.close();
+}
+
+/* reduced motion: every pattern stands still */
 {
   const { ctx, page, log } = await openPage({ reducedMotion: 'reduce' });
   await page.waitForTimeout(600);
-  const before = await page.evaluate(() => [document.getElementById('field').toDataURL(), document.getElementById('band').toDataURL()]);
+  const ids = ['field', 'band'];
+  const snap = () => page.evaluate((ids) => [
+    ...ids.map((id) => document.getElementById(id).toDataURL()),
+    ...[...document.querySelectorAll('.tile canvas')].map((c) => c.toDataURL())
+  ], ids);
+  const before = await snap();
   await page.mouse.move(300, 300);
   await page.mouse.move(900, 500);
+  await page.mouse.move(720, 840); // click the band, not the Pub Club link
   await page.mouse.down(); await page.mouse.up();
   await page.waitForTimeout(600);
-  const after = await page.evaluate(() => [document.getElementById('field').toDataURL(), document.getElementById('band').toDataURL()]);
-  check('reduced motion: pattern stands still (no bloom, glow or ripple)', before[0] === after[0] && before[1] === after[1]);
-  check('reduced motion: text still there', norm(await page.evaluate(() => document.body.innerText)) === norm(EXPECTED_TEXT));
+  const after = await snap();
+  check('reduced motion: all five patterns stand still (no bloom, glow, ripple or sweep)',
+    before.every((b, i) => b === after[i]));
+  check('reduced motion: text still there', norm(await page.evaluate(() => document.body.innerText)) === norm(EXPECTED_HOME));
   check('reduced motion: no console errors', log.console.length === 0, log.console.join(' | '));
   await ctx.close();
 }
 
-/* without JavaScript: text on a plain blue ground */
+/* without JavaScript: title, tile text and the link still work */
 {
   const { ctx, page, log } = await openPage({ javaScriptEnabled: false });
   const m = await page.evaluate(() => ({
     text: document.body.innerText,
     bg: getComputedStyle(document.body).backgroundColor,
-    h1Visible: document.querySelector('h1').getBoundingClientRect().height > 0
+    h1Visible: document.querySelector('h1').getBoundingClientRect().height > 0,
+    href: document.querySelector('a.tile-pub').getAttribute('href'),
+    plates: [...document.querySelectorAll('.tile-plate')].every((p) => p.getBoundingClientRect().height > 0)
   }));
-  check('no JS: both lines still show', norm(m.text) === norm(EXPECTED_TEXT) && m.h1Visible);
+  check('no JS: title and all tile text still show', norm(m.text) === norm(EXPECTED_HOME) && m.h1Visible && m.plates);
+  check('no JS: the Pub Club link still works', m.href === 'https://pubclub.health');
   check('no JS: plain blue ground', m.bg === 'rgb(18, 27, 77)', m.bg);
   check('no JS: no failed requests', log.failed.length === 0, log.failed.join(', '));
   await ctx.close();
 }
 
-/* 404 at a nested old address */
+/* offscreen patterns pause: on a phone the third tile starts below the fold
+   and must not animate until it is scrolled into view */
+{
+  const { ctx, page } = await openPage({ viewport: { width: 390, height: 844 } });
+  await page.waitForTimeout(1900);
+  const off = await page.evaluate(() => {
+    const t = document.querySelector('.tile-inside');
+    return { below: t.getBoundingClientRect().y > window.innerHeight, url: t.querySelector('canvas').toDataURL() };
+  });
+  check('phone: third tile starts below the fold', off.below);
+  await page.mouse.move(200, 200);
+  await page.mouse.move(180, 400);
+  await page.waitForTimeout(700);
+  const still = await page.evaluate(() => document.querySelector('.tile-inside canvas').toDataURL());
+  check('offscreen pattern is paused (no animation while below the fold)', still === off.url);
+  await page.evaluate(() => document.querySelector('.tile-inside').scrollIntoView());
+  await page.waitForTimeout(1900);
+  const painted = await page.evaluate(() => {
+    const c = document.querySelector('.tile-inside canvas');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+    return n;
+  });
+  check('pattern resumes and paints when scrolled into view', painted > 1000, painted + ' px');
+  await ctx.close();
+}
+
+/* smoothness: scrolling and mouse movement with four live patterns */
+{
+  const { ctx, page } = await openPage();
+  await page.waitForTimeout(1900);
+  await page.evaluate(() => {
+    window.__deltas = [];
+    let last = performance.now();
+    window.__collect = true;
+    (function loop(now) {
+      window.__deltas.push(now - last); last = now;
+      if (window.__collect) requestAnimationFrame(loop);
+    })(last);
+  });
+  const ys = await page.evaluate(() => [...document.querySelectorAll('.tile-shape')].map((s) => {
+    const b = s.getBoundingClientRect();
+    return { x: b.x, y: b.y + b.height / 2, w: b.width };
+  }));
+  for (let k = 0; k < 3; k++) {
+    for (const t of ys) await page.mouse.move(t.x + t.w / 2, t.y, { steps: 8 });
+    await page.mouse.move(720, 850, { steps: 6 }); // down to the band
+    await page.mouse.move(720, 120, { steps: 6 }); // and back up
+  }
+  const deltas = await page.evaluate(() => { window.__collect = false; return window.__deltas.slice(2); });
+  deltas.sort((a, b) => a - b);
+  const median = deltas[Math.floor(deltas.length / 2)];
+  const p95 = deltas[Math.floor(deltas.length * 0.95)];
+  check('mouse movement stays smooth with four live patterns', median < 40 && p95 < 120,
+    `median ${median.toFixed(1)} ms, p95 ${p95.toFixed(1)} ms over ${deltas.length} frames`);
+  await ctx.close();
+}
+
+/* 404 at a nested old address: the unchanged coming-soon page */
 {
   const { ctx, page, log, resp } = await openPage({ allow404: true }, BASE + '/posts/2016/03/09/cruelty-of-time-vs-cruelty-of-space/');
   await page.waitForTimeout(1900);
@@ -243,7 +445,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
     fonts: document.fonts.check('16px Lalezar') && document.fonts.check('16px "Bricolage Grotesque"'),
     scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth
   }));
-  check('nested 404: status 404 with the same page', resp.status() === 404 && norm(m.text) === norm(EXPECTED_TEXT));
+  check('nested 404: status 404 with the coming-soon page', resp.status() === 404 && norm(m.text) === norm(EXPECTED_404));
   check('nested 404: fonts load from root-relative paths', m.fonts);
   check('nested 404: no failed asset requests', log.failed.length === 0 && log.http.length === 0, [...log.failed, ...log.http].join(', '));
   check('nested 404: no sideways scroll', m.scrollW <= m.innerW);
@@ -252,7 +454,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
   await ctx.close();
 }
 
-/* 20 seeds: no 6.6.6, and a contact sheet to check by eye for hexagrams */
+/* 20 seeds: no hexagon tilings, and a contact sheet to check by eye */
 const seedInfo = [];
 {
   const { ctx, page } = await openPage();
@@ -295,7 +497,8 @@ try {
   check('hexagram check: no six-pointed stars in any seed', false);
 }
 
-/* PR screenshots: real fonts, 1440 + 390, three different seeds, nested 404 above */
+/* PR screenshots: real fonts, 1440 + 390, three different seeds, plus one
+   with the mouse over a tile (lift + glow + angle sweep + field accent) */
 {
   const picked = [];
   const a = seedInfo.find((s) => s.tiling === '4.8.8');
@@ -314,7 +517,18 @@ try {
       await page.screenshot({ path: join(SHOTS, `home-${width}-seed${seed}.png`) });
     }
   }
-  console.log('shots: ' + picked.map((s) => 'seed ' + s).join(', ') + ' at 1440 and 390, plus nested 404 and the 20-seed contact sheet');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(BASE + '/?seed=' + picked[0], { waitUntil: 'networkidle' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(2000);
+  const pub = await page.evaluate(() => {
+    const b = document.querySelector('.tile-pub .tile-shape').getBoundingClientRect();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  });
+  await page.mouse.move(pub.x, pub.y);
+  await page.waitForTimeout(900); // lift + sweep settled, glow under the cursor
+  await page.screenshot({ path: join(SHOTS, 'home-1440-hover.png') });
+  console.log('shots: ' + picked.map((s) => 'seed ' + s).join(', ') + ' at 1440 and 390, hover, nested 404 and the 20-seed contact sheet');
   await ctx.close();
 }
 
