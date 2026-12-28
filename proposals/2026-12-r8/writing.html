@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing · Ali Moeeny</title>
+<meta name="description" content="Ali Moeeny's writing since 2015, drawn as one star pattern: short essays on the brain, choosing, and moving between two parts of the world.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Lalezar&amp;family=Unbounded:wght@600;900&amp;family=Vazirmatn:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/r5.css">
+<link rel="stylesheet" href="assets/css/writing.css">
+<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 8 feedback" data-ignore-params="review,seed,nowruz,shape"></script>
+</head>
+<body class="page-writing">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-review-id="header">
+  <a class="brand" href="index.html" aria-label="Ali Moeeny, MD, PhD, home">
+    <span class="brand-en">Ali Moeeny, MD, PhD</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work">Work</a>
+    <a href="writing.html" aria-current="page">Writing</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-tools">
+    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip" aria-label="Nowruz mode"><span class="n-ico" aria-hidden="true"></span><span data-nowruz-label>Nowruz</span></button>
+    <button class="chip visit-chip" type="button" data-reroll data-review-id="visit-chip" aria-label="New pattern for this visit"><span class="visit-word">Pattern</span> № <span data-visit-n>—</span> <span aria-hidden="true">↻</span></button>
+  </div>
+</header>
+<div class="frieze" aria-hidden="true"><canvas data-girih="frieze"></canvas></div>
+
+<main id="main">
+  <section class="w-hero" data-review-id="writing-hero">
+    <div class="wrap w-hero-grid">
+      <div class="w-medallion" data-star-cursor data-review-id="archive-pattern">
+        <canvas class="archive-canvas" data-archive="full" role="img" aria-label="The whole archive as one star pattern. One cell per post, spiralling out from the first post in 2015 at the centre. The fifteen picks are glazed by room. A list of every post follows below."></canvas>
+      </div>
+      <div class="w-copy">
+        <p class="kicker">Writing · <span data-archive-span>2015–2026</span></p>
+        <h1 class="poster w-title" data-review-id="writing-title">The archive <span>is a pattern.</span></h1>
+        <figure class="calli-slot w-calli" data-review-id="calli-slot-writing" aria-hidden="true"><span class="calli-label">calligraphy slot · #102</span></figure>
+        <p class="lede">One star per post, spiralling out from the first one at the centre. <span data-archive-count>Fifty-odd</span> posts; the fifteen worth keeping are glazed. Empty cells are posts not written yet.</p>
+        <div class="rooms" role="group" aria-label="Filter by room" data-review-id="rooms">
+          <button class="room-chip" type="button" data-room="" aria-pressed="true">All</button>
+          <button class="room-chip r-mind" type="button" data-room="mind" aria-pressed="false">Mind</button>
+          <button class="room-chip r-life" type="button" data-room="life" aria-pressed="false">Life</button>
+          <button class="room-chip r-world" type="button" data-room="world" aria-pressed="false">World</button>
+        </div>
+        <p class="w-key"><span class="k k-pick"></span> pick, glazed by room <span class="k k-post"></span> other post <span class="k k-empty"></span> not yet written</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band picks-band" data-review-id="picks">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="kicker">The picks</p><h2>Fifteen, under arches.</h2></div>
+        <span class="draft-flag">Essay drafts · #82 #86 #90</span>
+      </div>
+      <ol class="posters" data-posters></ol>
+    </div>
+  </section>
+
+  <section class="band all-band" data-review-id="all-posts">
+    <div class="wrap">
+      <div class="band-head"><div><p class="kicker">Everything</p><h2>By year.</h2></div></div>
+      <div class="years" data-years></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-review-id="footer">
+  <canvas class="foot-girih" data-girih="footer" aria-hidden="true"></canvas>
+  <div class="foot-in wrap">
+    <p class="foot-big">Ali Moeeny, <span class="foot-cred">MD, PhD</span></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://mastodon.social/@alimoeeny">Mastodon</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+    </ul>
+    <p class="foot-meta"><span>Today: <span data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span data-visit-n></span></span><span>Round 8 proposal · not live</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/archive.js"></script>
+<script src="assets/js/archive-pattern.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/writing.js"></script>
+<script src="assets/js/arch.js"></script>
+</body>
+</html>

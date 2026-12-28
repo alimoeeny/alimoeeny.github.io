@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pub Club · Ali Moeeny</title>
+<meta name="description" content="Pub Club: ask a clinical question in plain words and get an answer built from the research papers, every claim pinned to its source.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Lalezar&amp;family=Noto+Nastaliq+Urdu:wght@700&amp;family=Unbounded:wght@600;900&amp;family=Vazirmatn:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/r5.css">
+<link rel="stylesheet" href="assets/css/pubclub.css">
+<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 5 feedback" data-ignore-params="review,seed,nowruz"></script>
+</head>
+<body class="page-pub">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-review-id="header">
+  <a class="brand" href="index.html" aria-label="Ali Moeeny, home">
+    <span class="brand-en">Ali Moeeny</span>
+    <span class="brand-fa" lang="fa">علی معینی</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="writing.html">Writing</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-tools">
+    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip" aria-label="Nowruz mode"><span aria-hidden="true">🌱</span> <span data-nowruz-label>Nowruz</span></button>
+    <button class="chip visit-chip" type="button" data-reroll data-review-id="visit-chip" aria-label="New pattern for this visit"><span class="visit-word">Pattern</span> № <span data-visit-n lang="fa">—</span> <span aria-hidden="true">↻</span></button>
+  </div>
+</header>
+<div class="frieze" aria-hidden="true"><canvas data-girih="frieze"></canvas></div>
+
+<main id="main">
+  <section class="pub-hero" data-review-id="pub-hero">
+    <div class="wrap pub-hero-grid">
+      <div class="pub-hero-copy">
+        <p class="kicker">Live · <span class="confirm">pubclub URL</span></p>
+        <h1 class="poster pub-title" data-review-id="pub-title">Pub <span>Club</span></h1>
+        <p class="lede">A reading room for clinical questions. Ask in plain words; get an answer built from the papers, with every claim pinned to its source.</p>
+        <p><a class="btn dark" href="#wall">See the sources</a></p>
+      </div>
+      <div class="room" data-review-id="reading-room" data-star-cursor>
+        <span class="arch-shape room-arch"><span class="af"><span class="ab"><span class="ai"><canvas class="room-girih" aria-hidden="true"></canvas></span></span></span><span class="sabzeh" aria-hidden="true"></span></span>
+        <div class="room-in">
+          <div class="q-tabs" role="tablist" aria-label="Example questions"></div>
+          <div class="q-box"><span class="q-ico" aria-hidden="true">?</span><span class="q-text" data-q></span><span class="caret" aria-hidden="true"></span></div>
+          <div class="answer" data-a aria-live="polite"></div>
+          <p class="illus">Illustrative example. <span class="confirm">Swap in Pub Club's public example answers</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wall-band" id="wall" data-review-id="citation-wall">
+    <div class="wrap">
+      <div class="band-head">
+        <div><p class="kicker">The wall</p><h2>Every claim has a tile.</h2></div>
+        <div class="sorts" role="group" aria-label="Sort sources">
+          <span class="sort-label">Sort</span>
+          <button class="chip" type="button" data-sort="design" aria-pressed="true">Study design</button>
+          <button class="chip" type="button" data-sort="year" aria-pressed="false">Year</button>
+          <button class="chip" type="button" data-sort="cited" aria-pressed="false">Cited here</button>
+        </div>
+      </div>
+      <p class="wall-help">Hover a citation in the answer to light up its paper. Hover a tile to see where it is used.</p>
+      <ol class="wall" data-wall></ol>
+      <ul class="legend" aria-label="Study designs"></ul>
+    </div>
+  </section>
+
+  <section class="band dark how" data-review-id="pub-how">
+    <div class="wrap">
+      <div class="band-head"><div><p class="kicker">How it reads</p><h2>Question → papers → answer.</h2></div></div>
+      <ol class="how-steps">
+        <li class="tile-card" data-reveal><span class="how-n" lang="fa">۱</span><h3 class="poster">Ask</h3><p>A clinical question in your own words. No search syntax.</p></li>
+        <li class="tile-card" data-reveal><span class="how-n" lang="fa">۲</span><h3 class="poster">Read</h3><p>It finds the relevant papers and reads them, weighing trials above anecdotes.</p></li>
+        <li class="tile-card" data-reveal><span class="how-n" lang="fa">۳</span><h3 class="poster">Cite</h3><p>The answer is written from those papers, and every sentence points back to one.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-review-id="footer">
+  <canvas class="foot-girih" data-girih="footer" aria-hidden="true"></canvas>
+  <div class="foot-in wrap">
+    <p class="foot-big">Salaam. <span class="fa-gold" lang="fa">سلام</span></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://mastodon.social/@alimoeeny">Mastodon</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+    </ul>
+    <p class="foot-meta"><span>Today: <span lang="fa" data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span lang="fa" data-visit-n></span></span><span>Round 5 proposal · not live</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pubclub.js"></script>
+</body>
+</html>

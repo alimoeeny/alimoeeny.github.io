@@ -1,48 +1,35 @@
-# Astro Starter Kit: Basics
+# ali.moeeny.com
+
+The site is a single "coming soon" page: **Ali Moeeny, MD PhD** — **Coming soon**.
+
+## What is here
+
+- `site/` — everything that ships: plain HTML, CSS and JavaScript, no framework
+  and no dependencies. `index.html` is the page; `404.html` is the same page, so
+  every old address shows it too. Fonts are self-hosted in `site/fonts/`
+  (Lalezar + Bricolage Grotesque, SIL OFL). The geometric pattern engine is
+  `site/js/pattern.js`; prior art and licences are in `site/CREDITS.md`.
+- `public/CNAME` — the custom domain, copied into the build unchanged.
+- `tests/` — the build script, a preview server and the acceptance tests.
+- The old source (`src/`, `_posts/`, the Jekyll files, `proposals/`) is still in
+  the repo but no longer ships. Removing it is a later step.
+
+## Preview
 
 ```sh
-npm create astro@latest -- --template basics
+npm ci
+npm run build     # empties dist/, copies site/ into it, adds public/CNAME
+npm run preview   # serves dist/ at http://localhost:4173/
 ```
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+`npm test` runs the acceptance tests (needs the sandbox Playwright/Chromium):
+exact visible text, no foreign requests, no emoji, CNAME present, four widths
+without sideways scroll, contrast over the pattern, reduced motion, no-JS
+fallback, the nested 404, and a 20-seed check that no six-pointed stars appear.
+Screenshots land in `tests/shots/`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## How it goes live
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The deploy workflow (`.github/`, unchanged) runs `npm ci && npm run build` and
+publishes `dist/`. Merging into `develop` publishes nothing; only Ali moves
+`develop` to `master`, which deploys to ali.moeeny.com.

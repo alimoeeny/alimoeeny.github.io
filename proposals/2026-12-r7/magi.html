@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magi · Ali Moeeny</title>
+<meta name="description" content="Magi, from HappyPathology: clinical labs still take orders by fax. Magi reads them and hands the lab clean, structured data.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&amp;family=Caveat:wght@600&amp;family=Lalezar&amp;family=Unbounded:wght@600;900&amp;family=Vazirmatn:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="assets/css/r5.css">
+<link rel="stylesheet" href="assets/css/magi.css">
+<script src="assets/js/review.js" defer data-repo="alimoeeny/alimoeeny.github.io" data-labels="feedback,project:website" data-title="Website round 7 feedback" data-ignore-params="review,seed,nowruz"></script>
+</head>
+<body class="page-magi">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-review-id="header">
+  <a class="brand" href="index.html" aria-label="Ali Moeeny, MD, PhD, home">
+    <span class="brand-en">Ali Moeeny,</span>
+    <span class="brand-cred">MD, PhD</span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html#work" aria-current="page">Work</a>
+    <a href="writing.html">Writing</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-tools">
+    <button class="chip nowruz-chip" type="button" data-nowruz-toggle aria-pressed="false" data-review-id="nowruz-chip" aria-label="Nowruz mode"><span aria-hidden="true">🌱</span> <span data-nowruz-label>Nowruz</span></button>
+    <button class="chip visit-chip" type="button" data-reroll data-review-id="visit-chip" aria-label="New pattern for this visit"><span class="visit-word">Pattern</span> № <span data-visit-n>—</span> <span aria-hidden="true">↻</span></button>
+  </div>
+</header>
+<div class="frieze" aria-hidden="true"><canvas data-girih="frieze"></canvas></div>
+
+<main id="main">
+  <section class="magi-hero" data-review-id="magi-hero" data-star-cursor>
+    <canvas class="magi-hero-girih" aria-hidden="true"></canvas>
+    <div class="wrap magi-hero-grid">
+      <div>
+        <p class="kicker">Building · HappyPathology</p>
+        <h1 class="poster magi-title" data-review-id="magi-title">Magi</h1>
+        <p class="magi-sub poster">Lab faxes in. <span>Structured orders out.</span></p>
+        <p class="lede">Most clinical labs still take orders like it's 1996. Magi reads the fax, the scan or the PDF, and hands the lab a clean, structured order in the system it already uses.</p>
+        <p class="magi-cta"><a class="btn" href="https://happypathology.com">happypathology.com ↗</a> <a class="link-arrow on-dark" href="#story">Watch one fax</a></p>
+      </div>
+      <div class="magi-arch" aria-hidden="true">
+        <span class="arch-shape"><span class="af"><span class="ab"><span class="ai"><canvas class="magi-arch-girih"></canvas></span></span></span><span class="sabzeh"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- fax → data: the tiling turns from a plain grid into stars as the order becomes data -->
+  <section class="story" id="story" data-review-id="story" aria-label="How one fax becomes data">
+    <div class="stage" data-step="0">
+      <canvas class="stage-girih" aria-hidden="true"></canvas>
+      <div class="stage-grid wrap">
+        <ol class="captions" aria-live="polite">
+          <li data-cap="1"><span class="cap-n">1</span><b>It arrives as a fax.</b> Skewed, grey, half handwritten. Someone used to read every one.</li>
+          <li data-cap="2"><span class="cap-n">2</span><b>Magi reads it.</b> Patient, provider, tests, diagnosis, specimen, each found on the page.</li>
+          <li data-cap="3"><span class="cap-n">3</span><b>It becomes data.</b> Normalised and coded, with how sure Magi is about each field.</li>
+          <li data-cap="4"><span class="cap-n">4</span><b>It goes where the lab works.</b> No re-entry. Already searchable.</li>
+        </ol>
+
+        <div class="fax" data-review-id="fax" role="img" aria-label="An illustrative lab requisition fax with synthetic patient data">
+          <div class="fax-head"><span>12/02/2026 09:12</span><span>FROM: (555) 014-3388</span><span>P.001/001</span></div>
+          <div class="fax-title">LABORATORY REQUISITION</div>
+          <div class="fax-row"><span class="fax-k">Patient</span><span class="fax-v hw" data-f="1">Doe, Jane A.</span></div>
+          <div class="fax-row two"><span><span class="fax-k">DOB</span><span class="fax-v hw" data-f="2">3/14/61</span></span><span><span class="fax-k">Sex</span><span class="fax-v hw">F</span></span></div>
+          <div class="fax-row"><span class="fax-k">Insurance ID</span><span class="fax-v hw" data-f="3">XQZ 448210-07</span></div>
+          <div class="fax-row"><span class="fax-k">Ordering provider</span><span class="fax-v" data-f="4">R. PATEL MD · NPI 1234567893</span></div>
+          <div class="fax-tests" data-f="5">
+            <span class="fax-k">Tests</span>
+            <span class="tick on">CBC w/ diff</span><span class="tick on">CMP</span><span class="tick">Lipid panel</span><span class="tick on">HbA1c</span><span class="tick">TSH</span><span class="tick">UA</span>
+          </div>
+          <div class="fax-row"><span class="fax-k">Dx (ICD-10)</span><span class="fax-v hw" data-f="6">E11.9</span></div>
+          <div class="fax-row two"><span><span class="fax-k">Collected</span><span class="fax-v hw" data-f="7">12/2 8:40a</span></span><span><span class="fax-k">Priority</span><span class="fax-v hw" data-f="8">routine</span></span></div>
+          <div class="fax-sign hw">R Patel</div>
+          <div class="fax-scan" aria-hidden="true"></div>
+          <p class="fax-note">Illustrative fax · synthetic data</p>
+        </div>
+
+        <div class="record" data-review-id="record" aria-label="The structured order Magi produces">
+          <div class="record-head"><span class="poster">Order</span><span class="pill rec-status">reading…</span></div>
+          <dl class="rec">
+            <div data-r="1"><dt>patient.name</dt><dd>Jane A. Doe <i>0.99</i></dd></div>
+            <div data-r="2"><dt>patient.birth_date</dt><dd>1961-03-14 <i>0.97</i></dd></div>
+            <div data-r="3"><dt>coverage.member_id</dt><dd>XQZ-448210-07 <i>0.95</i></dd></div>
+            <div data-r="4"><dt>requester</dt><dd>R. Patel, MD · NPI 1234567893 <i>1.00</i></dd></div>
+            <div data-r="5"><dt>tests</dt><dd><span class="code">57021-8</span> CBC w/ auto diff<br><span class="code">24323-8</span> Comprehensive metabolic<br><span class="code">4548-4</span> Hemoglobin A1c <i>0.98</i></dd></div>
+            <div data-r="6"><dt>reason.icd10</dt><dd><span class="code">E11.9</span> Type 2 diabetes, no complications <i>0.99</i></dd></div>
+            <div data-r="7"><dt>specimen.collected</dt><dd>2026-12-02 08:40 <i>0.93</i></dd></div>
+            <div data-r="8"><dt>priority</dt><dd>routine <i>0.99</i></dd></div>
+          </dl>
+          <div class="routed" aria-hidden="true"><span>✓</span> Sent to the lab's system · no re-entry</div>
+        </div>
+      </div>
+      <div class="stage-progress" aria-hidden="true"><span></span></div>
+    </div>
+  </section>
+
+  <section class="band problem" data-review-id="problem">
+    <div class="wrap">
+      <p class="kicker">The problem</p>
+      <div class="problem-grid">
+        <div class="tile-card p1" data-reveal><span class="poster">Someone reads the fax.</span></div>
+        <div class="tile-card p2" data-reveal><span class="poster">Someone types it in.</span></div>
+        <div class="tile-card p3" data-reveal><span class="poster">Someone checks it.</span></div>
+      </div>
+      <p class="problem-every poster" data-reveal>For <em>every</em> order. Growth meant hiring more people to type.</p>
+    </div>
+  </section>
+
+  <section class="band dark does" data-review-id="does">
+    <div class="wrap">
+      <div class="band-head"><div><p class="kicker">What Magi does</p><h2>Reads. Structures. Routes.</h2></div></div>
+      <div class="does-grid">
+        <div class="does-card" data-reveal><span class="does-star" aria-hidden="true">✶</span><h3 class="poster">Reads</h3><p>Paper, fax and PDF orders, including the handwritten parts.</p></div>
+        <div class="does-card" data-reveal><span class="does-star" aria-hidden="true">✷</span><h3 class="poster">Structures</h3><p>Turns each order into organised clinical data, with codes the lab can use.</p></div>
+        <div class="does-card" data-reveal><span class="does-star" aria-hidden="true">✸</span><h3 class="poster">Routes</h3><p>Sends it to the systems the lab already uses. Nobody types it twice.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band saffron status" data-review-id="magi-status">
+    <div class="wrap status-in">
+      <div>
+        <p class="kicker">Where it is</p>
+        <p class="poster status-line">Building, with labs. <span class="confirm">Talking to pathology and clinical labs now.</span></p>
+      </div>
+      <a class="btn dark" href="https://happypathology.com">Talk to HappyPathology ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" data-review-id="footer">
+  <canvas class="foot-girih" data-girih="footer" aria-hidden="true"></canvas>
+  <div class="foot-in wrap">
+    <p class="foot-big">Ali Moeeny, <span class="foot-cred">MD, PhD</span></p>
+    <ul class="foot-links">
+      <li><a href="https://github.com/alimoeeny">GitHub</a></li>
+      <li><a href="https://mastodon.social/@alimoeeny">Mastodon</a></li>
+      <li><a href="https://letterboxd.com/alimoeeny/">Letterboxd</a></li>
+    </ul>
+    <p class="foot-meta"><span>Today: <span data-today-fa></span></span><span>Tehran <span data-tehran-time></span></span><span>Pattern № <span data-visit-n></span></span><span>Round 7 proposal · not live</span></p>
+  </div>
+</footer>
+
+<script src="assets/js/girih.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/magi.js"></script>
+<script src="assets/js/arch.js"></script>
+</body>
+</html>

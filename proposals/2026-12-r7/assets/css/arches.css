@@ -1,0 +1,20 @@
+/* arches.html (#9): round 5's arch in every outline from round 6's arch.js, side by side. */
+.ar-head { background: var(--night); color: var(--bone); padding: clamp(48px, 6vw, 90px) 0 clamp(32px, 4vw, 56px); border-bottom: var(--edge); }
+.ar-head .kicker { color: var(--saffron); }
+.ar-title { font-size: clamp(64px, 8vw, 128px); margin: 14px 0 18px; }
+.ar-head .lede { max-width: 52ch; }
+.ar-head code { font: 600 .85em ui-monospace, Menlo, monospace; background: rgba(245, 236, 215, .14); padding: 1px 6px; }
+.ar-pick { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; font: 700 12px/1 var(--f-tech); letter-spacing: .1em; text-transform: uppercase; }
+.ar-pick select { font: 400 22px/1 var(--f-poster); padding: 10px 12px 7px; border: var(--edge); background: var(--saffron); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+.ar-sheet { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 28px; }
+.ar-card { display: flex; flex-direction: column; gap: 10px; }
+.ar-card .arch-shape { height: 300px; }
+.ar-card .ai { background: var(--night); }
+.ar-card h3 { font: 400 30px/1 var(--f-poster); margin: 8px 0 0; }
+.ar-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.ar-card code { font: 600 13px ui-monospace, Menlo, monospace; }
+.ar-card .btn { align-self: start; font-size: 19px; padding: 11px 16px 8px; }
+.ar-card.current .btn { background: var(--turq); }
+.ar-card.current h3::after { content: " ✦"; color: var(--pom); }
+.band.dark .ar-card p { color: var(--bone); }
