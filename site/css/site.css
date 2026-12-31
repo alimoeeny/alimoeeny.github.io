@@ -75,12 +75,20 @@ canvas { display: block; }
   z-index: 0;
 }
 
-/* vignette so the type keeps >= 4.5:1 over the pattern, even under the cursor glow */
+/* vignette so the type keeps >= 4.5:1 over the pattern, even under the cursor
+   glow. Base values are the develop coming-soon scrim (the 404 page keeps
+   them); the home page strengthens it slightly for the large poster title. */
 .scrim {
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  background: radial-gradient(90% 75% at 50% 44%,
+    rgba(18, 27, 77, .90) 0 34%,
+    rgba(18, 27, 77, .55) 62%,
+    rgba(18, 27, 77, 0) 100%);
+}
+body.home .scrim {
   background: radial-gradient(90% 75% at 50% 42%,
     rgba(18, 27, 77, .92) 0 40%,
     rgba(18, 27, 77, .55) 66%,
@@ -99,8 +107,33 @@ main {
   padding: clamp(20px, 5vh, 56px) 24px;
 }
 
-/* the name: poster type (Lalezar), Firoozeh on the dark ground */
+/* The name on the 404 / coming-soon page: small, Bricolage, bone, exactly as
+   on develop. The home page overrides it below (body.home) with the large
+   Lalezar poster title. Keeping the base style here means the shared
+   stylesheet does not restyle the 404 page. */
 h1 {
+  margin: 0 0 clamp(12px, 2.4vh, 24px);
+  font-family: var(--f-body);
+  font-weight: 600;
+  font-size: clamp(16px, 2vw, 22px);
+  line-height: 1.3;
+  letter-spacing: .01em;
+  color: var(--bone);
+}
+
+/* "Coming soon" on the 404 page: large Firoozeh (Lalezar), as on develop. */
+.soon {
+  margin: 0;
+  font-family: var(--f-poster);
+  font-weight: 400;
+  font-size: clamp(54px, 12vw, 140px);
+  line-height: .95;
+  letter-spacing: .005em;
+  color: var(--turq-lt);
+}
+
+/* the home page name: poster type (Lalezar), Firoozeh on the dark ground */
+body.home h1 {
   margin: 0 0 clamp(18px, 3.4vh, 34px);
   font-family: var(--f-poster);
   font-weight: 400;
