@@ -95,7 +95,7 @@ check('favicon bytes match the live red one',
   readFileSync(join(ROOT, 'site', 'favicon.ico')).equals(readFileSync(join(ROOT, 'public', 'favicon.ico'))) &&
   readFileSync(join(ROOT, 'site', 'favicon.png')).equals(readFileSync(join(ROOT, 'public', 'favicon.png'))));
 check('tile copy is exact (titles, labels, lines, order)',
-  /<span class="pill">Building<\/span>\s*<h2 class="tile-title">Magi<\/h2>\s*<p class="tile-line">Lab faxes in\. Clean, structured orders out\.<\/p>/.test(html) &&
+  /<span class="pill">Building<\/span>\s*<h2 class="tile-title">Magi<\/h2>\s*<p class="tile-line">Clinical workflow automation<\/p>/.test(html) &&
   /<span class="pill">Live<\/span>\s*<h2 class="tile-title">Pub Club<\/h2>\s*<p class="tile-line">Ask the literature\. Get answers that cite their papers\.<\/p>/.test(html) &&
   /<span class="pill">Soon<\/span>\s*<h2 class="tile-title">inside<\/h2>\s*<p class="tile-line">A small game\.<\/p>/.test(html) &&
   html.indexOf('>Magi<') < html.indexOf('>Pub Club<') && html.indexOf('>Pub Club<') < html.indexOf('>inside<'));
@@ -124,7 +124,7 @@ const browser = await chromium.launch({ executablePath: EXE, args: ['--no-sandbo
 
 /* visible text: the title + the three tiles, nothing more. Labels render
    uppercase (the round-8 pill style); innerText reports the rendered case. */
-const EXPECTED_HOME = 'Ali Moeeny, MD PhD\nBUILDING\nMagi\nLab faxes in. Clean, structured orders out.\nLIVE\nPub Club\nAsk the literature. Get answers that cite their papers.\nSOON\ninside\nA small game.';
+const EXPECTED_HOME = 'Ali Moeeny, MD PhD\nBUILDING\nMagi\nClinical workflow automation\nLIVE\nPub Club\nAsk the literature. Get answers that cite their papers.\nSOON\ninside\nA small game.';
 const EXPECTED_404 = 'Ali Moeeny, MD PhD\nComing soon';
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 
