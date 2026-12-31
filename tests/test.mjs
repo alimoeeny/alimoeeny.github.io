@@ -440,7 +440,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
    develop typography — small Bricolage name (h1) + large Lalezar "Coming
    soon" (.soon). The shared stylesheet must not restyle it (Ali's review):
    check the computed font and size of both at 1440 and 390 px. */
-for (const [width, height] of [[1440, 900], [390, 844]]) {
+for (const [width, height, h1Size, soonSize] of [[1440, 900, 36, 176], [390, 844, 19, 58]]) {
   const { ctx, page, log, resp } = await openPage({ allow404: true, viewport: { width, height } }, BASE + '/posts/2016/03/09/cruelty-of-time-vs-cruelty-of-space/');
   await page.waitForTimeout(1900);
   const m = await page.evaluate(() => {
@@ -456,11 +456,11 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   check(`404 ${width}px: fonts load from root-relative paths`, m.fonts);
   check(`404 ${width}px: no failed asset requests`, log.failed.length === 0 && log.http.length === 0, [...log.failed, ...log.http].join(', '));
   check(`404 ${width}px: no sideways scroll`, m.scrollW <= m.innerW);
-  check(`404 ${width}px: name h1 is small Bricolage (as on develop)`,
-    /Bricolage Grotesque/.test(m.h1.family) && !/Lalezar/.test(m.h1.family.split(',')[0]) && m.h1.size <= 30 && m.h1.size >= 12,
+  check(`404 ${width}px: name h1 is ${h1Size}px Bricolage Grotesque (as on develop)`,
+    m.h1.family.split(',')[0].replaceAll('"', '') === 'Bricolage Grotesque' && m.h1.size === h1Size,
     JSON.stringify(m.h1));
-  check(`404 ${width}px: Coming soon .soon is large Lalezar Firoozeh (as on develop)`,
-    m.soonExists && /Lalezar/.test(m.soon.family) && m.soon.size >= (width >= 700 ? 80 : 40) && m.soon.color === 'rgb(127, 214, 207)',
+  check(`404 ${width}px: Coming soon .soon is ${soonSize}px Lalezar Firoozeh (as on develop)`,
+    m.soonExists && m.soon.family.split(',')[0] === 'Lalezar' && m.soon.size === soonSize && m.soon.color === 'rgb(127, 214, 207)',
     JSON.stringify(m.soon));
   check(`404 ${width}px: soon is much larger than the name`, m.soon.size > m.h1.size * 2, m.soon.size + 'px vs ' + m.h1.size + 'px');
   await page.mouse.move(width * 0.72, height * 0.3); await page.waitForTimeout(300);

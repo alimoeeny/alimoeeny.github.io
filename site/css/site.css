@@ -104,29 +104,28 @@ main {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(20px, 5vh, 56px) 24px;
+  padding: clamp(24px, 6vh, 64px) 24px;
 }
+body.home main { padding: clamp(20px, 5vh, 56px) 24px; }
 
-/* The name on the 404 / coming-soon page: small, Bricolage, bone, exactly as
-   on develop. The home page overrides it below (body.home) with the large
-   Lalezar poster title. Keeping the base style here means the shared
-   stylesheet does not restyle the 404 page. */
+/* one line, one font, one colour */
 h1 {
-  margin: 0 0 clamp(12px, 2.4vh, 24px);
+  margin: 0;
   font-family: var(--f-body);
   font-weight: 600;
-  font-size: clamp(16px, 2vw, 22px);
-  line-height: 1.3;
+  font-size: clamp(19px, 4.6vw, 36px);
+  line-height: 1.25;
   letter-spacing: .01em;
   color: var(--bone);
+  white-space: nowrap;
 }
 
-/* "Coming soon" on the 404 page: large Firoozeh (Lalezar), as on develop. */
+/* the poster line: Lalezar, large, Firoozeh on the dark ground */
 .soon {
-  margin: 0;
+  margin: clamp(10px, 2.4vh, 26px) 0 0;
   font-family: var(--f-poster);
   font-weight: 400;
-  font-size: clamp(54px, 12vw, 140px);
+  font-size: clamp(58px, 13vw, 176px);
   line-height: .95;
   letter-spacing: .005em;
   color: var(--turq-lt);
@@ -141,6 +140,7 @@ body.home h1 {
   line-height: .95;
   letter-spacing: .005em;
   color: var(--turq-lt);
+  white-space: normal;
 }
 
 /* ---------- the three project tiles (round-8 home hero) ---------- */
