@@ -436,21 +436,35 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
   await ctx.close();
 }
 
-/* 404 at a nested old address: the unchanged coming-soon page */
-{
-  const { ctx, page, log, resp } = await openPage({ allow404: true }, BASE + '/posts/2016/03/09/cruelty-of-time-vs-cruelty-of-space/');
+/* 404 at a nested old address: the unchanged coming-soon page, with the
+   develop typography — small Bricolage name (h1) + large Lalezar "Coming
+   soon" (.soon). The shared stylesheet must not restyle it (Ali's review):
+   check the computed font and size of both at 1440 and 390 px. */
+for (const [width, height] of [[1440, 900], [390, 844]]) {
+  const { ctx, page, log, resp } = await openPage({ allow404: true, viewport: { width, height } }, BASE + '/posts/2016/03/09/cruelty-of-time-vs-cruelty-of-space/');
   await page.waitForTimeout(1900);
-  const m = await page.evaluate(() => ({
-    text: document.body.innerText,
-    fonts: document.fonts.check('16px Lalezar') && document.fonts.check('16px "Bricolage Grotesque"'),
-    scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth
-  }));
-  check('nested 404: status 404 with the coming-soon page', resp.status() === 404 && norm(m.text) === norm(EXPECTED_404));
-  check('nested 404: fonts load from root-relative paths', m.fonts);
-  check('nested 404: no failed asset requests', log.failed.length === 0 && log.http.length === 0, [...log.failed, ...log.http].join(', '));
-  check('nested 404: no sideways scroll', m.scrollW <= m.innerW);
-  await page.mouse.move(1040, 270); await page.waitForTimeout(300);
-  await page.screenshot({ path: join(SHOTS, '404-nested-1440.png') });
+  const m = await page.evaluate(() => {
+    const cs = (s) => { const c = getComputedStyle(document.querySelector(s)); return { family: c.fontFamily, size: parseFloat(c.fontSize), weight: c.fontWeight, color: c.color }; };
+    return {
+      text: document.body.innerText,
+      fonts: document.fonts.check('16px Lalezar') && document.fonts.check('16px "Bricolage Grotesque"'),
+      scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
+      h1: cs('h1'), soon: cs('.soon'), soonExists: !!document.querySelector('.soon')
+    };
+  });
+  check(`404 ${width}px: status 404 with the coming-soon page`, resp.status() === 404 && norm(m.text) === norm(EXPECTED_404));
+  check(`404 ${width}px: fonts load from root-relative paths`, m.fonts);
+  check(`404 ${width}px: no failed asset requests`, log.failed.length === 0 && log.http.length === 0, [...log.failed, ...log.http].join(', '));
+  check(`404 ${width}px: no sideways scroll`, m.scrollW <= m.innerW);
+  check(`404 ${width}px: name h1 is small Bricolage (as on develop)`,
+    /Bricolage Grotesque/.test(m.h1.family) && !/Lalezar/.test(m.h1.family.split(',')[0]) && m.h1.size <= 30 && m.h1.size >= 12,
+    JSON.stringify(m.h1));
+  check(`404 ${width}px: Coming soon .soon is large Lalezar Firoozeh (as on develop)`,
+    m.soonExists && /Lalezar/.test(m.soon.family) && m.soon.size >= (width >= 700 ? 80 : 40) && m.soon.color === 'rgb(127, 214, 207)',
+    JSON.stringify(m.soon));
+  check(`404 ${width}px: soon is much larger than the name`, m.soon.size > m.h1.size * 2, m.soon.size + 'px vs ' + m.h1.size + 'px');
+  await page.mouse.move(width * 0.72, height * 0.3); await page.waitForTimeout(300);
+  await page.screenshot({ path: join(SHOTS, `404-nested-${width}.png`) });
   await ctx.close();
 }
 
