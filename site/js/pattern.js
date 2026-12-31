@@ -1,8 +1,10 @@
 /*
- * pattern.js — the live geometric pattern for the coming-soon page.
- * Trimmed from proposals/2026-12-r8/assets/js/girih.js for issue #127:
- * line field + tile band only, no review mode, no Nowruz, no star cursor,
- * no isolated star icons. Tilings: 4.8.8 and 4.4 only. 6.6.6 is excluded
+ * pattern.js — the live geometric pattern for the home page.
+ * Trimmed from proposals/2026-12-r8/assets/js/girih.js for issues #127/#132:
+ * line field + tile band + the three project tiles (hover sweep and accent
+ * recolour kept from the round-8 home hero), no review mode, no Nowruz, no
+ * star cursor, no isolated star icons. Tilings: 4.8.8 and 4.4 only. 6.6.6 is
+ * excluded
  * because its cells close into six-pointed stars (hexagrams, #120 A5);
  * 4.6.12 is excluded for the same reason: its hexagonal cells close into
  * hexagrams at the round-8 contact angles (verified geometrically by
@@ -256,9 +258,11 @@
     } else {
       segPath(ctx, geo.segs);
       ctx.lineCap = 'round';
-      ctx.strokeStyle = col.line;
+      ctx.strokeStyle = style.accent || col.line;
+      ctx.globalAlpha = style.accent ? 0.55 : 1;
       ctx.lineWidth = style.width || 1.15;
       ctx.stroke();
+      ctx.globalAlpha = 1;
     }
   }
 
@@ -283,6 +287,7 @@
     var mouse = { x: -1e5, y: -1e5, on: false };
     var ripples = [];
     var bloomT0 = opt.bloom && !reduce ? -1 : 0;
+    var accent = null, pending = null;
     var raf = 0, visible = true, needLayer = true;
 
     function resize() {
@@ -303,7 +308,7 @@
       col = readColors(canvas);
       if (layer.width !== canvas.width || layer.height !== canvas.height) { layer.width = canvas.width; layer.height = canvas.height; }
       lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      paint(lctx, geo, W, H, col, { mode: opt.mode, perm: prm.perm, strap: opt.strap, width: opt.width });
+      paint(lctx, geo, W, H, col, { mode: opt.mode, perm: prm.perm, strap: opt.strap, width: opt.width, accent: accent });
       needLayer = false;
     }
 
@@ -360,7 +365,7 @@
         }
       }
       ctx.lineCap = 'round';
-      ctx.strokeStyle = col.glow;
+      ctx.strokeStyle = accent || col.glow;
       var prevOp = ctx.globalCompositeOperation;
       if (opt.mode === 'line') ctx.globalCompositeOperation = 'lighter';
       for (var b = 0; b < 4; b++) {
@@ -378,7 +383,28 @@
       ctx.globalCompositeOperation = prevOp;
       if (busy && visible) kick();
     }
-    function kick() { if (!raf) raf = root.requestAnimationFrame(frame); }
+    /* offscreen canvases are paused: no frames are scheduled while hidden;
+       the IntersectionObserver kicks once when the canvas comes back */
+    function kick() { if (!raf && visible) raf = root.requestAnimationFrame(frame); }
+
+    /* hover/focus sweep: ease the contact angle (round-8 home hero) */
+    function setAngle(a) {
+      if (Math.abs(a - angle) < 0.15) return;
+      pending = a;
+      root.requestAnimationFrame(function () {
+        if (pending == null) return;
+        angle = pending; pending = null;
+        if (W) rebuild();
+      });
+    }
+    /* recolour the field under a hovered tile (round-8 accent) */
+    function setAccent(c) {
+      c = c || null;
+      if (c === accent) return;
+      accent = c;
+      needLayer = true;
+      kick();
+    }
 
     function local(ev) {
       var r = canvas.getBoundingClientRect();
@@ -386,7 +412,7 @@
     }
     var target = opt.track || canvas;
     function onMove(ev) {
-      if (ev.pointerType === 'touch') return;
+      if (ev.pointerType === 'touch' || !visible) return;
       var p = local(ev);
       mouse.x = p.x; mouse.y = p.y; mouse.on = p.inside;
       kick();
@@ -410,13 +436,18 @@
     var ro = root.ResizeObserver ? new ResizeObserver(function () { resize(); }) : null;
     if (ro) ro.observe(canvas); else root.addEventListener('resize', resize);
     var io = root.IntersectionObserver ? new IntersectionObserver(function (es) {
-      visible = es[es.length - 1].isIntersecting; if (visible) kick();
+      visible = es[es.length - 1].isIntersecting;
+      if (!visible) mouse.on = false;
+      if (visible) kick();
     }) : null;
     if (io) io.observe(canvas);
 
     resize();
     return {
+      get angle() { return angle; },
       get params() { return { tiling: name, angle: angle, delta: delta, seed: seed }; },
+      setAngle: setAngle,
+      accent: setAccent,
       ripple: ripple,
       destroy: function () {
         if (ro) ro.disconnect(); if (io) io.disconnect();

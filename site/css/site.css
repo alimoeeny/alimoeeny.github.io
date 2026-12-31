@@ -1,5 +1,7 @@
-/* Coming-soon page — palette and poster type from proposals/2026-12-r8,
+/* Home page — palette and poster type from proposals/2026-12-r8,
    corrected by #120: Iranian modern, geometry as texture, no emblems.
+   The three project tiles come from the round-8 home hero (octagon frames,
+   per-tile colours, live glazed patterns that react to the mouse).
    Two self-hosted fonts only (OFL, see /fonts and /CREDITS.md). */
 
 @font-face {
@@ -29,6 +31,7 @@
   --bone: #f5ecd7;
   --gold: #d8a93b;
   --gold-lt: #f4c95d;
+  --blossom: #f3a6b8;   /* round-8 pink (inside) */
 
   --f-poster: 'Lalezar', 'Bricolage Grotesque', Impact, 'Arial Narrow', sans-serif;
   --f-body: 'Bricolage Grotesque', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -72,7 +75,9 @@ canvas { display: block; }
   z-index: 0;
 }
 
-/* vignette so the type keeps >= 4.5:1 over the pattern, even under the cursor glow */
+/* vignette so the type keeps >= 4.5:1 over the pattern, even under the cursor
+   glow. Base values are the develop coming-soon scrim (the 404 page keeps
+   them); the home page strengthens it slightly for the large poster title. */
 .scrim {
   position: fixed;
   inset: 0;
@@ -81,6 +86,12 @@ canvas { display: block; }
   background: radial-gradient(90% 75% at 50% 44%,
     rgba(18, 27, 77, .90) 0 34%,
     rgba(18, 27, 77, .55) 62%,
+    rgba(18, 27, 77, 0) 100%);
+}
+body.home .scrim {
+  background: radial-gradient(90% 75% at 50% 42%,
+    rgba(18, 27, 77, .92) 0 40%,
+    rgba(18, 27, 77, .55) 66%,
     rgba(18, 27, 77, 0) 100%);
 }
 
@@ -95,6 +106,7 @@ main {
   text-align: center;
   padding: clamp(24px, 6vh, 64px) 24px;
 }
+body.home main { padding: clamp(20px, 5vh, 56px) 24px; }
 
 /* one line, one font, one colour */
 h1 {
@@ -119,6 +131,134 @@ h1 {
   color: var(--turq-lt);
 }
 
+/* the home page name: poster type (Lalezar), Firoozeh on the dark ground */
+body.home h1 {
+  margin: 0 0 clamp(18px, 3.4vh, 34px);
+  font-family: var(--f-poster);
+  font-weight: 400;
+  font-size: clamp(38px, 7.2vw, 92px);
+  line-height: .95;
+  letter-spacing: .005em;
+  color: var(--turq-lt);
+  white-space: normal;
+}
+
+/* ---------- the three project tiles (round-8 home hero) ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  align-items: start;
+  /* near-square tiles; on short viewports the row shrinks so the title,
+     all three tiles and the band fit without scrolling */
+  width: min(100%, clamp(620px, calc(222vh - 668px), 1240px));
+  width: min(100%, clamp(620px, calc(222svh - 668px), 1240px));
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--bone);
+}
+
+/* per-tile colours, as in round 8: Magi turquoise, Pub Club khaki yellow,
+   inside pink. The plate carries the colour; the glazed pattern inside the
+   frame uses the same family. */
+.tile-magi {
+  --plate: var(--turq);
+  --tile-1: var(--cobalt);
+  --tile-2: var(--turq);
+  --tile-3: var(--turq-lt);
+  --tile-4: var(--bone);
+  --g-glow: #7fd6cf;
+}
+.tile-pub {
+  --plate: var(--saffron);
+  --tile-1: var(--saffron);
+  --tile-2: var(--gold-lt);
+  --tile-3: var(--ink);
+  --tile-4: var(--bone);
+  --g-glow: #f4c95d;
+}
+.tile-inside {
+  --plate: var(--blossom);
+  --tile-1: var(--blossom);
+  --tile-2: #f08aa5;
+  --tile-3: var(--pom);
+  --tile-4: var(--bone);
+  --g-glow: #f08aa5;
+}
+
+/* the frame: an octagon close to square (1:1), three concentric layers —
+   ink frame, bone band, interior with the live glazed pattern. The corner
+   cut is a percentage of each layer, so the layers stay concentric at any
+   size without JavaScript. No arch, door or medallion. */
+.tile-shape {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  filter: drop-shadow(8px 8px 0 var(--ink));
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), filter .25s cubic-bezier(.2, .8, .2, 1);
+}
+.tile-shape .tf,
+.tile-shape .tb,
+.tile-shape .ti {
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+}
+.tile-shape .tf { display: block; height: 100%; padding: 9px; background: var(--ink); }
+.tile-shape .tb { display: block; height: 100%; padding: 7px; background: var(--bone); }
+.tile-shape .ti { position: relative; display: block; height: 100%; overflow: hidden; background: var(--night); }
+.tile-shape .ti canvas { position: absolute; inset: 0; width: 100%; height: 100%; --g-ground: var(--night); }
+
+/* the plate: label, title, line — solid colour, ink type, >= 4.5:1 */
+.tile-plate {
+  position: relative;
+  z-index: 2;
+  margin: -38px 10px 0;
+  padding: 14px 14px 12px;
+  background: var(--plate);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  text-align: left;
+}
+.pill {
+  display: inline-block;
+  font: 700 12px/1 var(--f-body);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 6px 9px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+.tile-title {
+  margin: 0;
+  font-family: var(--f-poster);
+  font-weight: 400;
+  font-size: clamp(28px, 3.4vw, 50px);
+  line-height: .9;
+  letter-spacing: .005em;
+}
+.tile-line { margin: 0; font-size: 15px; line-height: 1.35; }
+
+/* only a real link lifts on hover/focus and shows a pointer. A tile without
+   a link must not look or act like one; its pattern may still react. */
+a.tile { cursor: pointer; }
+a.tile:hover .tile-shape,
+a.tile:focus-visible .tile-shape {
+  transform: translateY(-8px);
+  filter: drop-shadow(12px 14px 0 var(--ink));
+}
+a.tile:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 4px;
+}
+
 /* a strip of the coloured tile pattern: texture, full bleed, no frame */
 .band {
   position: relative;
@@ -132,6 +272,20 @@ h1 {
   --g-ground: var(--ink);
 }
 
+/* phones: one column, no sideways scrolling */
+@media (max-width: 699px) {
+  .tiles {
+    grid-template-columns: 1fr;
+    width: min(100%, 420px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .tile-shape { transition: none; }
+  a.tile:hover .tile-shape,
+  a.tile:focus-visible .tile-shape {
+    transform: none;
+    filter: drop-shadow(8px 8px 0 var(--ink));
+  }
 }
