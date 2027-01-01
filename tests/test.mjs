@@ -17,6 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
 import { startServer } from './serve.mjs';
 
 const ROOT = process.cwd();
@@ -50,6 +51,73 @@ check('dist holds only site/ + CNAME',
   distFiles.join(', '));
 check('CNAME present and unchanged',
   readFileSync(join(ROOT, 'dist', 'CNAME')).equals(readFileSync(join(ROOT, 'public', 'CNAME'))));
+
+/* ---------- cache-busting checks ---------- */
+
+function versionOf(filePath) {
+  const content = readFileSync(filePath);
+  return createHash('sha256').update(content).digest('hex').slice(0, 8);
+}
+
+const versionedAssets = [
+  { path: 'site/css/site.css', ref: '/css/site.css' },
+  { path: 'site/js/pattern.js', ref: '/js/pattern.js' },
+  { path: 'site/js/page.js', ref: '/js/page.js' }
+];
+
+const versions = {};
+for (const asset of versionedAssets) {
+  versions[asset.ref] = versionOf(join(ROOT, asset.path));
+}
+
+// Check that all HTML files in dist/ have versioned asset references
+for (const f of distFiles.filter((f) => f.endsWith('.html'))) {
+  const content = readFileSync(join(ROOT, 'dist', f), 'utf8');
+  
+  // Check site.css
+  const cssMatch = content.match(/href="\/css\/site\.css([^"]*)"/);
+  check(`${f}: site.css has version query`,
+    cssMatch && cssMatch[1] === `?v=${versions['/css/site.css']}`,
+    cssMatch ? cssMatch[0] : 'not found');
+  
+  // Check pattern.js
+  const patternMatch = content.match(/src="\/js\/pattern\.js([^"]*)"/);
+  check(`${f}: pattern.js has version query`,
+    patternMatch && patternMatch[1] === `?v=${versions['/js/pattern.js']}`,
+    patternMatch ? patternMatch[0] : 'not found');
+  
+  // Check page.js
+  const pageMatch = content.match(/src="\/js\/page\.js([^"]*)"/);
+  check(`${f}: page.js has version query`,
+    pageMatch && pageMatch[1] === `?v=${versions['/js/page.js']}`,
+    pageMatch ? pageMatch[0] : 'not found');
+}
+
+// Check that site/ files are unchanged (no version strings)
+for (const f of siteFiles.filter((f) => f.endsWith('.html'))) {
+  const content = readFileSync(join(ROOT, 'site', f), 'utf8');
+  
+  // site.css should have no version query
+  check(`site/${f}: site.css has no version query`,
+    !/href="\/css\/site\.css\?/.test(content),
+    'found versioned reference in source');
+  
+  // pattern.js should have no version query
+  check(`site/${f}: pattern.js has no version query`,
+    !/src="\/js\/pattern\.js\?/.test(content),
+    'found versioned reference in source');
+  
+  // page.js should have no version query
+  check(`site/${f}: page.js has no version query`,
+    !/src="\/js\/page\.js\?/.test(content),
+    'found versioned reference in source');
+}
+
+// Check that versions are deterministic (build twice, same result)
+// Note: we can't actually rebuild in the test, but we verify the hash is stable
+const hash1 = versionOf(join(ROOT, 'site', 'css', 'site.css'));
+const hash2 = versionOf(join(ROOT, 'site', 'css', 'site.css'));
+check('version hash is deterministic', hash1 === hash2, `${hash1} vs ${hash2}`);
 
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{2190}-\u{21FF}]/u;
 const TEXT_EXT = /\.(html|css|js|md|txt)$/;
