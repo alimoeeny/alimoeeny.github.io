@@ -1,4 +1,4 @@
-// test.mjs — acceptance tests for the home page (issue #132) and the
+// test.mjs — acceptance tests for the home page (issues #132, #143) and the
 // unchanged coming-soon 404 page (issue #127).
 //   npm test          (runs the build first, then serves dist/ locally)
 //
@@ -7,7 +7,7 @@
 // scrolling, clipped text, contrast under 4.5:1, more than one h1, patterns
 // exposed to screen readers, motion under prefers-reduced-motion, missing
 // text/link without JavaScript, console errors, a page over 200 KB,
-// six-pointed-star tilings, a non-link tile that looks or acts like a link,
+// six-pointed-star tilings, a project tile that is not a link to its site,
 // patterns that keep animating off screen.
 //
 // Browser tests use the sandbox Playwright at /opt/overseer/playwright
@@ -132,26 +132,41 @@ function stripComments(code, kind) {
   if (kind === 'html') return code.replace(/<!--[\s\S]*?-->/g, '');
   return code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 }
-/* the only allowed reference to another host: the Pub Club tile's link.
-   It is a navigation target, not a resource the page loads. */
-const PUB_HREF = 'href="https://pubclub.health"';
-let foreign = [], forbidden = [], badPaths = [], pubLinks = 0;
+/* the only allowed references to another host: the three project tiles'
+   links (#143 links Magi and inside next to the existing Pub Club link).
+   They are navigation targets, not resources the page loads. */
+const PROJECT_LINKS = {
+  'href="https://pubclub.health"': 'https://pubclub.health',
+  'href="https://magi-medical.com"': 'https://magi-medical.com',
+  'href="https://inside.earshot.studio/"': 'https://inside.earshot.studio/'
+};
+const ALLOWED_EXTERNAL = new Set(Object.values(PROJECT_LINKS));
+let foreign = [], forbidden = [], badPaths = [];
+const linkCounts = Object.fromEntries(Object.values(PROJECT_LINKS).map((u) => [u, 0]));
 const FORBIDDEN = [/\barch\b/i, /pointed/i, /\bGod\b/, /Prophet/, /mobarak/i, /Amiri/, /Vazirmatn/, /6\.6\.6/, /4\.6\.12/, /star-cursor/i, /nowruz/i, /girih\b/i, /kashi/i];
 for (const f of siteFiles.filter((f) => /\.(html|css|js)$/.test(f))) {
   const raw = readFileSync(join(ROOT, 'site', f), 'utf8');
-  pubLinks += raw.split(PUB_HREF).length - 1;
-  const code = stripComments(raw, f.endsWith('.html') ? 'html' : 'js').split(PUB_HREF).join('');
+  let code = stripComments(raw, f.endsWith('.html') ? 'html' : 'js');
+  for (const [href, url] of Object.entries(PROJECT_LINKS)) {
+    linkCounts[url] += raw.split(href).length - 1;
+    code = code.split(href).join('');
+  }
   if (/https?:\/\//.test(code) || /(?:src|href)\s*=\s*["']\/\//.test(code) || /url\(\s*['"]?\/\//.test(code)) foreign.push(f);
   for (const re of FORBIDDEN) if (re.test(code)) forbidden.push(f + ':' + re);
   if (f.endsWith('.html')) {
     for (const m of raw.matchAll(/(?:src|href)\s*=\s*["']([^"']+)["']/g)) {
-      if (m[1] === 'https://pubclub.health') continue;
+      if (ALLOWED_EXTERNAL.has(m[1])) continue;
       if (!m[1].startsWith('/')) badPaths.push(f + ':' + m[1]);
     }
   }
 }
-check('no reference to any other host in shipped code (except the Pub Club link)', foreign.length === 0, foreign.join(', '));
-check('exactly one Pub Club link, in index.html', pubLinks === 1 && readFileSync(join(ROOT, 'site', 'index.html'), 'utf8').includes(PUB_HREF), String(pubLinks));
+check('no reference to any other host in shipped code (except the three project links)', foreign.length === 0, foreign.join(', '));
+check('exactly one link per project tile, in index.html',
+  linkCounts['https://pubclub.health'] === 1 &&
+  linkCounts['https://magi-medical.com'] === 1 &&
+  linkCounts['https://inside.earshot.studio/'] === 1 &&
+  readFileSync(join(ROOT, 'site', 'index.html'), 'utf8').includes('href="https://pubclub.health"'),
+  JSON.stringify(linkCounts));
 check('no religious-read / review-mode leftovers (#120)', forbidden.length === 0, forbidden.join(', '));
 check('all asset paths are root-relative (nested old addresses work)', badPaths.length === 0, badPaths.join(', '));
 
@@ -339,39 +354,55 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
   await ctx.close();
 }
 
-/* the Pub Club tile: one link wrapping the whole tile, sensible name,
-   clear focus ring; the other two tiles are not links. */
+/* the three project tiles (#143): one link each wrapping the whole tile,
+   sensible names and targets, clear focus ring; no other links or buttons
+   on the page. */
 {
   const { ctx, page } = await openPage();
   await page.waitForTimeout(1900);
-  const a = await page.evaluate(() => {
+  const m = await page.evaluate(() => {
     const links = [...document.querySelectorAll('a')];
-    const link = links[0];
     return {
       count: links.length,
-      href: link.getAttribute('href'),
-      isTile: link.classList.contains('tile-pub'),
-      wrapsAll: !!link.querySelector('.tile-shape canvas') && !!link.querySelector('h2') && !!link.querySelector('.pill') && !!link.querySelector('.tile-line'),
-      label: link.getAttribute('aria-label'),
-      othersLinked: [...document.querySelectorAll('.tile-magi a, .tile-inside a, .tile-magi button, .tile-inside button')].length
+      otherLinks: links.filter((l) => !l.classList.contains('tile')).length,
+      tiles: [...document.querySelectorAll('.tile')].map((t) => ({
+        name: t.querySelector('.tile-title').textContent,
+        isLink: t.matches('a.tile'),
+        href: t.getAttribute('href'),
+        wrapsAll: !!t.querySelector('.tile-shape canvas') && !!t.querySelector('h2') && !!t.querySelector('.pill') && !!t.querySelector('.tile-line'),
+        label: t.getAttribute('aria-label')
+      })),
+      nestedControls: document.querySelectorAll('.tile a, .tile button').length
     };
   });
-  check('exactly one link on the page: the whole Pub Club tile',
-    a.count === 1 && a.href === 'https://pubclub.health' && a.isTile && a.wrapsAll && a.othersLinked === 0, JSON.stringify(a));
-  check('link has a sensible screen-reader name', /Pub Club/.test(a.label) && /literature/.test(a.label), a.label);
+  const byName = Object.fromEntries(m.tiles.map((t) => [t.name, t]));
+  check('exactly three links on the page: the three project tiles, each wrapping the whole tile',
+    m.count === 3 && m.otherLinks === 0 && m.nestedControls === 0 && m.tiles.every((t) => t.isLink && t.wrapsAll), JSON.stringify(m));
+  check('Magi tile links to https://magi-medical.com (#143)',
+    byName['Magi'] && byName['Magi'].href === 'https://magi-medical.com', JSON.stringify(byName['Magi']));
+  check('inside tile links to https://inside.earshot.studio/ (#143)',
+    byName['inside'] && byName['inside'].href === 'https://inside.earshot.studio/', JSON.stringify(byName['inside']));
+  check('Pub Club tile still links to https://pubclub.health',
+    byName['Pub Club'] && byName['Pub Club'].href === 'https://pubclub.health', JSON.stringify(byName['Pub Club']));
+  check('each tile link has a sensible screen-reader name',
+    /Magi/.test(byName['Magi'].label) && /Clinical workflow automation/.test(byName['Magi'].label) &&
+    /Pub Club/.test(byName['Pub Club'].label) && /literature/.test(byName['Pub Club'].label) &&
+    /inside/.test(byName['inside'].label) && /small game/.test(byName['inside'].label),
+    JSON.stringify(m.tiles.map((t) => t.label)));
   await page.keyboard.press('Tab');
   const focus = await page.evaluate(() => {
     const el = document.activeElement;
     const cs = getComputedStyle(el);
-    return { isLink: el.matches('a.tile-pub'), width: parseFloat(cs.outlineWidth), style: cs.outlineStyle, color: cs.outlineColor };
+    return { isTile: el.matches('a.tile'), isFirst: el.classList.contains('tile-magi'), width: parseFloat(cs.outlineWidth), style: cs.outlineStyle, color: cs.outlineColor };
   });
-  check('keyboard focus lands on the tile with a clear focus ring',
-    focus.isLink && focus.style === 'solid' && focus.width >= 3, JSON.stringify(focus));
+  check('keyboard focus lands on the first tile with a clear focus ring',
+    focus.isTile && focus.isFirst && focus.style === 'solid' && focus.width >= 3, JSON.stringify(focus));
   await ctx.close();
 }
 
-/* hover: only the linked tile lifts and shows a pointer; every tile's
-   pattern still reacts to the mouse; the field takes the tile's accent. */
+/* hover: all three tiles are links (#143) — pointer cursor and lift on
+   hover; every tile's pattern still reacts to the mouse; the field takes the
+   hovered tile's accent; lifts settle back when the mouse leaves. */
 {
   const { ctx, page } = await openPage();
   await page.waitForTimeout(1900);
@@ -380,28 +411,29 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
     return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
   }));
   const state = () => page.evaluate(() => ({
-    magiCursor: getComputedStyle(document.querySelector('.tile-magi')).cursor,
-    magiTransform: getComputedStyle(document.querySelector('.tile-magi .tile-shape')).transform,
-    pubTransform: getComputedStyle(document.querySelector('.tile-pub .tile-shape')).transform,
-    magiCanvas: document.querySelector('.tile-magi canvas').toDataURL(),
+    cursors: [...document.querySelectorAll('.tile')].map((t) => getComputedStyle(t).cursor),
+    lifts: [...document.querySelectorAll('.tile .tile-shape')].map((s) => getComputedStyle(s).transform),
+    canvases: [...document.querySelectorAll('.tile canvas')].map((c) => c.toDataURL()),
     field: document.getElementById('field').toDataURL()
   }));
+  const names = ['Magi', 'Pub Club', 'inside'];
   const before = await state();
-  await page.mouse.move(centers[0].x, centers[0].y);
-  await page.waitForTimeout(450);
-  const onMagi = await state();
-  check('unlinked tile: no pointer cursor', onMagi.magiCursor !== 'pointer', onMagi.magiCursor);
-  check('unlinked tile: no hover lift', onMagi.magiTransform === 'none', onMagi.magiTransform);
-  check('unlinked tile: pattern still reacts to the mouse', onMagi.magiCanvas !== before.magiCanvas);
-  await page.mouse.move(centers[1].x, centers[1].y);
-  await page.waitForTimeout(450);
-  const onPub = await state();
-  check('linked tile: hover lift', /matrix\(1,\s*0,\s*0,\s*1,\s*0,\s*-8\)/.test(onPub.pubTransform), onPub.pubTransform);
-  check('field takes the hovered tile accent (round-8 reaction)', onPub.field !== onMagi.field);
+  check('no lifts before the mouse arrives', before.lifts.every((t) => t === 'none'), JSON.stringify(before.lifts));
+  const fields = [];
+  for (let i = 0; i < centers.length; i++) {
+    await page.mouse.move(centers[i].x, centers[i].y);
+    await page.waitForTimeout(450);
+    const on = await state();
+    fields.push(on.field);
+    check(`${names[i]} tile: pointer cursor on hover`, on.cursors[i] === 'pointer', on.cursors[i]);
+    check(`${names[i]} tile: hover lift`, /matrix\(1,\s*0,\s*0,\s*1,\s*0,\s*-8\)/.test(on.lifts[i]), on.lifts[i]);
+    check(`${names[i]} tile: pattern still reacts to the mouse`, on.canvases[i] !== before.canvases[i]);
+  }
+  check('field takes the hovered tile accent (round-8 reaction)', new Set(fields).size === fields.length, JSON.stringify(fields.map((f) => f.length)));
   await page.mouse.move(10, 10);
   await page.waitForTimeout(900);
   const off = await state();
-  check('lift settles back when the mouse leaves', off.pubTransform === 'none', off.pubTransform);
+  check('lifts settle back when the mouse leaves', off.lifts.every((t) => t === 'none'), JSON.stringify(off.lifts));
   await ctx.close();
 }
 
@@ -417,7 +449,7 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
   const before = await snap();
   await page.mouse.move(300, 300);
   await page.mouse.move(900, 500);
-  await page.mouse.move(720, 840); // click the band, not the Pub Club link
+  await page.mouse.move(720, 840); // click the band, not a tile link
   await page.mouse.down(); await page.mouse.up();
   await page.waitForTimeout(600);
   const after = await snap();
@@ -428,18 +460,20 @@ for (const [width, height] of [[390, 844], [768, 1024], [1440, 900], [1920, 1080
   await ctx.close();
 }
 
-/* without JavaScript: title, tile text and the link still work */
+/* without JavaScript: title, tile text and the three links still work */
 {
   const { ctx, page, log } = await openPage({ javaScriptEnabled: false });
   const m = await page.evaluate(() => ({
     text: document.body.innerText,
     bg: getComputedStyle(document.body).backgroundColor,
     h1Visible: document.querySelector('h1').getBoundingClientRect().height > 0,
-    href: document.querySelector('a.tile-pub').getAttribute('href'),
+    hrefs: [...document.querySelectorAll('a.tile')].map((t) => t.getAttribute('href')),
     plates: [...document.querySelectorAll('.tile-plate')].every((p) => p.getBoundingClientRect().height > 0)
   }));
   check('no JS: title and all tile text still show', norm(m.text) === norm(EXPECTED_HOME) && m.h1Visible && m.plates);
-  check('no JS: the Pub Club link still works', m.href === 'https://pubclub.health');
+  check('no JS: all three project links still work (#143)',
+    JSON.stringify(m.hrefs) === JSON.stringify(['https://magi-medical.com', 'https://pubclub.health', 'https://inside.earshot.studio/']),
+    JSON.stringify(m.hrefs));
   check('no JS: plain blue ground', m.bg === 'rgb(18, 27, 77)', m.bg);
   check('no JS: no failed requests', log.failed.length === 0, log.failed.join(', '));
   await ctx.close();
